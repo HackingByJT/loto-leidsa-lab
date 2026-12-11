@@ -1,7 +1,7 @@
 /* LotoLeidsa Lab — app.js
    Estadística histórica descriptiva, NO predicción.
    Datos en data.js (LOTO_DRAWS), generados desde el CSV real.
-   Código propietario, todos los derechos reservados. */
+   Licencia Apache 2.0 (ver LICENSE). */
 (function () {
   'use strict';
   var draws = (typeof LOTO_DRAWS !== 'undefined') ? LOTO_DRAWS : [];
