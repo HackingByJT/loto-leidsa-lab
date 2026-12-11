@@ -10,6 +10,57 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 > **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
 > boleto. Ninguna versión de este proyecto predice números ganadores.
 
+## [1.5.0] - 2026-12-11
+
+<!-- Esta sección sirve también como notas de la release v1.5.0 en GitHub. -->
+
+### Resumen de la release
+
+LotoLeidsa Lab v1.5.0 convierte la web en una **app instalable (PWA)** con
+funcionamiento sin conexión y añade **gráficas y exploración por número**
+sobre los mismos 301 sorteos (3 ene 2024 – 9 dic 2026), sin librerías
+externas. No hay cifras estadísticas nuevas ni ninguna afirmación nueva:
+las ventanas móviles y los mapas son descripción del pasado. Historia
+descriptiva, no predicción: cada número tiene probabilidad 15% (6/40) en
+el próximo sorteo y 6/6 sigue siendo 1 en 3.838.380 por boleto.
+
+- **Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+- **Licencia:** Apache 2.0 (sin cambios).
+
+### Añadido
+
+- **PWA instalable y offline:** `web/manifest.webmanifest` (iconos
+  192/512 + maskable generados del logo del proyecto) y service worker
+  `web/sw.js` con caché versionada del app shell y
+  stale-while-revalidate para datos/API/feed, de modo que los sorteos
+  nuevos llegan al volver la conexión. Botón «📲 Instalar app» cuando el
+  navegador ofrece la instalación. En Android: Chrome → Instalar
+  aplicación; en iOS: Safari → Compartir → Añadir a pantalla de inicio.
+- **Mapa de calor de los 40 números** con alternancia frecuencia/atraso y
+  **detalle por número** al tocarlo o con el teclado (veces, %, última
+  vez, atraso, hueco medio/máximo, apariciones por año, co-ocurrencias
+  principales y apariciones recientes), también enlazable con
+  `?numero=N`.
+- **Histograma de la suma** de los 6 números (media observada 120,8
+  frente a la teórica 123) y **ventana móvil** de últimos 30/90 sorteos
+  frente al histórico completo, con aviso de ruido en muestras pequeñas.
+- **Mapa de pares 40×40:** veces que cada pareja salió junta frente al
+  esperado por azar (5,79 por pareja; máximo 20-22 = 15, normal al mirar
+  780 parejas).
+- **Tema claro/oscuro:** sigue `prefers-color-scheme`, con interruptor
+  persistente en el navegador y sin destello de tema incorrecto.
+- **Accesibilidad:** enlace para saltar al contenido, foco visible,
+  navegación por teclado en números y controles, contraste revisado en
+  ambos temas, `prefers-reduced-motion` y tablas como alternativa en
+  texto de cada gráfico.
+
+### Sin cambios
+
+- Los datos (301 sorteos), el análisis, el pipeline de actualización
+  semiautomática, la API/feed y la licencia Apache 2.0. La calculadora
+  sigue etiquetando el coste como asumiendo RD$50 por boleto; verifica el
+  precio actual.
+
 ## [1.4.0] - 2026-12-11
 
 <!-- Esta sección sirve también como notas de la release v1.4.0 en GitHub. -->

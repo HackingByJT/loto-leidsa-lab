@@ -161,6 +161,26 @@ El informe completo, sorteo por sorteo, está en
 
 Abre https://hackingbyjt.github.io/loto-leidsa-lab/ o, en local:
 
+- **Gráficas y exploración (v1.5.0):** mapa de calor de frecuencia/atraso de
+  los 40 números, detalle por número al tocarlo (o con `?numero=22` en la
+  URL), histograma de la suma de los 6 números frente a la media teórica
+  123, ventana móvil de últimos 30/90 sorteos frente al histórico completo
+  y mapa de pares 40×40 (esperado por azar: 5,79 por pareja; la más
+  repetida, 20-22 con 15, es normal al mirar 780 parejas). Todo es
+  descripción del pasado: la probabilidad de cada número en el próximo
+  sorteo sigue siendo 15% (6/40) y la de 6/6, 1 en 3.838.380.
+- **Tema claro/oscuro (v1.5.0):** sigue la preferencia de tu sistema y se
+  puede cambiar con el botón de la cabecera; tu elección se guarda en el
+  navegador.
+- **Instalar como app (PWA, v1.5.0):** la web es instalable y funciona sin
+  conexión tras la primera visita (los datos se refrescan en segundo plano
+  cuando hay red).
+  - **Android (Chrome):** abre la web y toca «📲 Instalar app» si aparece,
+    o menú ⋮ → «Añadir a pantalla de inicio» / «Instalar aplicación».
+  - **iPhone/iPad (Safari):** abre la web, toca Compartir → «Añadir a
+    pantalla de inicio».
+  Instalarla no cambia ninguna probabilidad: historia, no pronóstico.
+
 ```bash
 cd web && python3 -m http.server 8000
 # abre http://localhost:8000
@@ -195,7 +215,7 @@ Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
 ```text
 loto-leidsa-lab/
 ├── README.md
-├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.4.0)
+├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.5.0)
 ├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
 ├── .github/workflows/
@@ -208,9 +228,11 @@ loto-leidsa-lab/
 │   └── favicon.svg
 ├── web/                       Plataforma web (GitHub Pages)
 │   ├── index.html             Cuenta atrás, boleto sugerido, analizador,
-│   │                          boletos guardados y compartir incluidos
-│   ├── styles.css
+│   │                          boletos guardados, compartir y gráficas
+│   ├── styles.css             Tema claro/oscuro y accesibilidad (v1.5.0)
 │   ├── app.js
+│   ├── manifest.webmanifest   PWA instalable (v1.5.0)
+│   ├── sw.js                  Service worker: offline + refresco (v1.5.0)
 │   ├── data.js                Sorteos embebidos (generado por build_data.py)
 │   ├── api/
 │   │   ├── draws.json         API pública: todos los sorteos (v1.3.0)
