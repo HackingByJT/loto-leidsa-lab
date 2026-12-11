@@ -113,6 +113,24 @@ es decir, salir en el 15% de los sorteos.
   χ² observado en percentil 68,1 y backtest caliente en percentil 85,0.
   **Ninguna fórmula encuentra un patrón aprovechable.**
 
+- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** análisis completo
+  de los números extra, con el mismo veredicto de azar. **Más** (1–12,
+  300 valores; falta el de 2024-01-10, nunca inventado): esperado 25,00
+  por número; calientes 5 y 10 = 31 veces (10,33%), frío 9 = 18 (6,00%);
+  χ² = 8,00, gl 11, **p = 0,713**. **Súper Más** (1–15, 301 valores):
+  esperado 20,07; caliente 1 = 31 (10,30%), frío 9 = 13 (4,32%);
+  χ² = 20,68, gl 14, **p = 0,110**. Ningún número es significativo tras
+  Bonferroni (el más extremo, Súper Más 1, z = +2,53, p corregido 0,173);
+  huecos, miércoles vs. sábado (p permutación 0,112 / 0,961), estabilidad
+  anual y backtests de calientes (Más 10,00% y 9,18% vs. 8,33% por azar;
+  Súper Más 8,00% y 7,14% vs. 6,67%) son compatibles con el azar; la
+  pareja Más×Súper Más más repetida salió 6 veces (percentil Monte Carlo
+  74,0) y no hay correlación con la suma principal (r = 0,078 / 0,028).
+  Probabilidades exactas: Más **1/12 = 8,333%**, Súper Más **1/15 =
+  6,667%**, ambos **1/180 = 0,556%**; 6/6+Más = 1 en 46.060.560,
+  6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en 690.908.400.
+  Cada número tiene la misma probabilidad en el próximo sorteo.
+
 El informe completo, sorteo por sorteo, está en
 [`docs/INFORME_LOTO_2024_2026.md`](docs/INFORME_LOTO_2024_2026.md).
 
@@ -128,6 +146,10 @@ El informe completo, sorteo por sorteo, está en
   si esa combinación exacta salió alguna vez en 301 sorteos, su mejor
   coincidencia histórica y la tabla exacta de probabilidades. Es historia,
   no un veredicto de "buen" o "mal" boleto: todos tienen la misma probabilidad.
+  Desde v1.4.0 el boleto sugerido añade el Más (5, empatado con 10 a 31
+  veces; 1/12) y el Súper Más (1, 31 veces; 1/15) más frecuentes, y el
+  analizador acepta Más (1–12) y Súper Más (1–15) opcionales, también en
+  la URL compartida (`?boleto=…&mas=&supermas=`) y en los boletos guardados.
 - **Compartir y guardar (v1.3.0):** el análisis de un boleto se puede
   compartir por URL (con vista previa Open Graph) o copiar como texto, y
   puedes **guardar boletos en tu navegador** (`localStorage`, sin cuenta ni
@@ -161,6 +183,7 @@ cp skills/loto-leidsa/SKILL.md ~/.codex/skills/loto-leidsa/
 python3 tools/analyze.py
 python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 python3 tools/advanced.py   # 10 pruebas avanzadas, ~25 s
+python3 tools/mas_supermas.py   # análisis completo Más y Súper Más (v1.4.0)
 python3 tools/fetch_latest.py --dry-run   # busca/valida el último sorteo, sin escribir
 python3 tools/build_data.py              # regenera web/data.js, web/api/*.json y web/feed.xml
 ```
@@ -172,7 +195,7 @@ Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
 ```text
 loto-leidsa-lab/
 ├── README.md
-├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.3.0)
+├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.4.0)
 ├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
 ├── .github/workflows/

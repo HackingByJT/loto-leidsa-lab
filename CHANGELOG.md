@@ -10,6 +10,56 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 > **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
 > boleto. Ninguna versión de este proyecto predice números ganadores.
 
+## [1.4.0] - 2026-12-11
+
+<!-- Esta sección sirve también como notas de la release v1.4.0 en GitHub. -->
+
+### Resumen de la release
+
+LotoLeidsa Lab v1.4.0 extiende el análisis histórico completo (301 sorteos,
+3 ene 2024 – 9 dic 2026) a los números extra **Más** (1–12, 300 valores;
+el de 2024-01-10 sigue en blanco, nunca inventado) y **Súper Más** (1–15,
+301 valores). El veredicto es el mismo que para los 6 principales: azar,
+sin patrón aprovechable. Historia descriptiva, no predicción: cada Más
+tiene probabilidad 1/12 (8,333%) y cada Súper Más 1/15 (6,667%) en el
+próximo sorteo, y 6/6 sigue siendo 1 en 3.838.380 por boleto.
+
+- **Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+- **Licencia:** Apache 2.0 (sin cambios).
+
+### Añadido
+
+- **Análisis completo de Más y Súper Más** (`tools/mas_supermas.py`,
+  salida en `tools/ejemplo-salida-mas-supermas.txt`): frecuencias,
+  atrasos, chi-cuadrado (Más χ² = 8,00, p = 0,713; Súper Más χ² = 20,68,
+  p = 0,110), Bonferroni (ningún número significativo; el más extremo,
+  Súper Más 1, p corregido 0,173), huecos vs. geométrica, miércoles vs.
+  sábado, estabilidad anual, backtests de calientes, parejas
+  Más×Súper Más (máximo 6 veces, percentil Monte Carlo 74,0),
+  independencia frente a la suma principal y probabilidades exactas
+  combinadas (6/6+Más = 1 en 46.060.560; 6/6+Súper Más = 1 en
+  57.575.700; 6/6+ambos = 1 en 690.908.400).
+- **Sección web «➕ Más y Súper Más»:** tablas de frecuencia con barras,
+  calientes/fríos, atrasos, veredicto chi-cuadrado y tabla de
+  probabilidades exactas, todo derivado de los datos.
+- **Boleto sugerido con extras:** añade el Más (5, empatado con 10 a 31
+  veces) y el Súper Más (1, 31 veces) más frecuentes, con su probabilidad
+  real (1/12 y 1/15): la misma que cualquier otro número.
+- **Analizador con Más/Súper Más opcionales:** frecuencia y atraso de cada
+  extra, combinación exacta histórica incluyendo los extras y probabilidad
+  conjunta exacta. La URL compartida admite `&mas=` y `&supermas=`, y los
+  boletos guardados almacenan los extras (compatibles con los guardados
+  anteriores).
+- **API:** `api/stats.json` gana las secciones `mas`, `supermas` y
+  `probabilidades_combinadas`.
+
+### Sin cambios
+
+- Las cifras de los 6 números principales, el pipeline de actualización
+  semiautomática, la CI y la licencia Apache 2.0. La calculadora sigue
+  etiquetando el coste como asumiendo RD$50 por boleto; verifica el
+  precio actual (no se afirman precios de Más/Súper Más).
+
 ## [1.3.0] - 2026-12-11
 
 <!-- Esta sección sirve también como notas de la release v1.3.0 en GitHub. -->
