@@ -120,6 +120,13 @@ Esto es **estadística histórica descriptiva, NO predicción**.
    o haz la comprobación con el CSV; es historia, no predicción.
 7. **Responde en español**, con tabla breve, conclusión y disclaimer.
 
+8. **Gráficas y detalle por número (v1.5.0, en la web):** mapa de calor
+   frecuencia/atraso, detalle por número (`?numero=N`), histograma de
+   sumas, ventana móvil 30/90 y mapa de pares son descripción del pasado;
+   la ventana móvil tiene mucho ruido y ninguna vista cambia la
+   probabilidad futura (15% por número; 6/6 = 1 en 3.838.380). La web es
+   además una PWA instalable con tema claro/oscuro.
+
 ## Ejemplos
 
 **Usuario:** "¿Qué números salieron más desde 2024?"
