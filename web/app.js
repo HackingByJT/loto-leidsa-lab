@@ -155,6 +155,74 @@
     });
   }
 
+  // Calculadora de probabilidad exacta: P(6/6 con n boletos distintos) = n / C(40,6)
+  var TOTAL_COMBOS = 3838380, TICKET_PRICE = 50;
+  function multiTicketProbability(n) {
+    if (!Number.isInteger(n) || n < 1 || n > TOTAL_COMBOS)
+      return { error: 'Introduce un entero entre 1 y 3.838.380 boletos distintos.' };
+    return { boletos: n, probabilidadPct: n / TOTAL_COMBOS * 100,
+      costo: n * TICKET_PRICE, unoEn: TOTAL_COMBOS / n };
+  }
+  function ticketsForProbability(pct) {
+    var n = Math.ceil(pct / 100 * TOTAL_COMBOS);
+    return { boletos: n, costo: n * TICKET_PRICE };
+  }
+  function fmtInt(x) { return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  if (el('calcular-probabilidad')) {
+    el('calcular-probabilidad').addEventListener('click', function () {
+      var n = Number(el('num-boletos').value);
+      var res = multiTicketProbability(n);
+      el('resultado-calculadora').innerHTML = res.error
+        ? '<p class="error">⚠️ ' + res.error + '</p>'
+        : '<p>Con <strong>' + fmtInt(res.boletos) + '</strong> boleto(s) distinto(s): ' +
+          'probabilidad de pegar los 6 = <strong>' + fmtPct(res.probabilidadPct) + '</strong> ' +
+          '(1 en ' + fmtInt(res.unoEn) + '), costo <strong>RD$' + fmtInt(res.costo) + '</strong>. ' +
+          'Es la misma probabilidad por boleto para cualquier combinación: ' +
+          'solo sube comprando más combinaciones distintas.</p>';
+    });
+  }
+
+  // Simulador Monte Carlo: juega el boleto sugerido en sorteos aleatorios.
+  // Es una simulación del azar, NO una predicción.
+  function simulate(ticket, drawsCount, rng) {
+    rng = rng || Math.random;
+    var dist = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, totalHits = 0, best = 0;
+    var set = {};
+    ticket.forEach(function (x) { set[x] = true; });
+    for (var i = 0; i < drawsCount; i++) {
+      var pool = []; for (var j = 1; j <= 40; j++) pool.push(j);
+      var hits = 0;
+      for (var k = 0; k < 6; k++) {
+        var m = k + Math.floor(rng() * (40 - k)), t = pool[k];
+        pool[k] = pool[m]; pool[m] = t;
+        if (set[pool[k]]) hits++;
+      }
+      dist[hits]++; totalHits += hits; if (hits > best) best = hits;
+    }
+    return { sorteos: drawsCount, dist: dist, media: totalHits / drawsCount,
+      maximo: best, pctAlMenos3: (dist[3] + dist[4] + dist[5] + dist[6]) / drawsCount * 100 };
+  }
+  if (el('simular')) {
+    el('simular').addEventListener('click', function () {
+      var res = simulate(sugerido, 10000);
+      el('resultado-simulacion').innerHTML =
+        '<p>Boleto jugado: <strong>' + sugerido.join(', ') + '</strong> en ' +
+        fmtInt(res.sorteos) + ' sorteos simulados.</p>' +
+        '<div class="table-wrap"><table><thead><tr><th>Aciertos</th><th>Veces</th><th>%</th></tr></thead><tbody>' +
+        [6, 5, 4, 3, 2, 1, 0].map(function (h) {
+          return '<tr><td>' + h + '</td><td>' + fmtInt(res.dist[h]) + '</td><td>' +
+            (res.dist[h] / res.sorteos * 100).toFixed(3) + '%</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<p>Media: <strong>' + res.media.toFixed(3) + ' aciertos/sorteo</strong> ' +
+        '(esperado por azar: 0,900) · Máximo: <strong>' + res.maximo + '</strong> · ' +
+        'Al menos 3 aciertos: <strong>' + res.pctAlMenos3.toFixed(3) + '%</strong> ' +
+        '(teórico: 3,343%).</p>' +
+        '<p class="small">⚠️ Simulación del azar, no predicción: cualquier otro ' +
+        'boleto daría la misma distribución. Pegar los 6 sigue siendo ' +
+        '0,000026% por sorteo.</p>';
+    });
+  }
+
   // Rankings
   var calientes = stats.slice().sort(function (a, b) { return b.veces - a.veces || a.n - b.n; }).slice(0, 5);
   var frios = stats.slice().sort(function (a, b) { return a.veces - b.veces || a.n - b.n; }).slice(0, 5);
@@ -235,6 +303,8 @@
   // Expuesto para pruebas locales
   if (typeof window !== 'undefined') {
     window.LotoLab = { analyzeTicket: analyzeTicket, probabilities: probabilities,
-      randomTicket: randomTicket, sugerido: sugerido, total: total };
+      randomTicket: randomTicket, sugerido: sugerido, total: total,
+      multiTicketProbability: multiTicketProbability,
+      ticketsForProbability: ticketsForProbability, simulate: simulate };
   }
 })();

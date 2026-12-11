@@ -106,6 +106,83 @@
     5 ni 6 aciertos. <strong>No hay patrón predictivo, ni con 301 sorteos.</strong></p>
   </section>
 
+  <section class="card" id="avanzado">
+    <h2>📐 Análisis avanzado: ¿alguna fórmula encuentra un patrón?</h2>
+    <p>Diez pruebas estadísticas sobre los 301 sorteos (reproducibles con
+    <code>python3 tools/advanced.py</code>). Hacer el análisis más preciso
+    <strong>no hace el próximo sorteo más predecible</strong>: cada sorteo es
+    independiente y 6/6 = 0,000026% para cualquier boleto.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Prueba</th><th>Resultado</th><th>Interpretación</th></tr></thead>
+      <tbody>
+        <tr><td>Solapamiento entre sorteos consecutivos</td><td>Media 0,843 (esperada 0,900); χ² p = 0,276</td><td>Compatible con el azar: un sorteo no “hereda” números del anterior.</td></tr>
+        <tr><td>Huecos entre apariciones</td><td>Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,388; χ² p = 0,432</td><td>Los atrasos siguen la geométrica del azar. Estar atrasado no acerca la salida.</td></tr>
+        <tr><td>Miércoles (149) vs. sábado (152)</td><td>χ² = 45,08; p permutación = 0,082</td><td>Sin diferencia significativa entre días.</td></tr>
+        <tr><td>Estabilidad por año</td><td>χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,269. Correlaciones r = −0,28 / 0,05 / 0,07</td><td>Lo caliente un año no se mantiene caliente al siguiente.</td></tr>
+        <tr><td>Pares que salen juntos</td><td>Esperado 5,79 por par; máximo 20-22 = 15 (percentil Monte Carlo 79,7)</td><td>El par más repetido es normal cuando hay 780 pares posibles.</td></tr>
+        <tr><td>Suma y pares/impares</td><td>Suma media 120,8 (esperada 123,0; p = 0,141); pares χ² p = 0,461</td><td>Compatible con el azar.</td></tr>
+        <tr><td>Más (1–12) y Súper Más (1–15)</td><td>χ² p = 0,713 y p = 0,110</td><td>También compatibles con el azar.</td></tr>
+        <tr><td>El número más caliente (22 = 62)</td><td>z = +2,72; p = 0,0065, pero Bonferroni (40 números) p = 0,261</td><td>Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.</td></tr>
+        <tr><td>Contracción bayesiana</td><td>22: 20,6% observado → 19,2% con prior hacia 15%; 34: 11,0% → 12,0%</td><td>La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.</td></tr>
+        <tr><td>Monte Carlo (10.000 periodos de 301 sorteos)</td><td>χ² observado en percentil 68,1; frecuencia máxima 62 en percentil 87,0; backtest caliente en percentil 85,0</td><td>Nada extremo: periodos puramente aleatorios producen lo mismo o más.</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Veredicto:</strong> ninguna prueba encuentra un patrón aprovechable.
+    La precisión está en medir bien el azar, no en predecirlo.</p>
+  </section>
+
+  <section class="card" id="calculadora">
+    <h2>🧮 Calculadora de probabilidad exacta</h2>
+    <p>Con <em>n</em> boletos distintos, la probabilidad de pegar los 6 con al
+    menos uno es exactamente <strong>n / 3.838.380</strong>. No hay fórmula
+    que mejore eso: solo comprar más combinaciones.</p>
+    <label for="num-boletos">Número de boletos distintos:</label>
+    <input type="number" id="num-boletos" min="1" max="3838380" step="1" value="1">
+    <button id="calcular-probabilidad" type="button">Calcular</button>
+    <div id="resultado-calculadora" aria-live="polite"></div>
+    <h3>¿Cuántos boletos para una probabilidad dada? (a RD$50 por boleto)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Probabilidad de 6/6</th><th>Boletos distintos</th><th>Costo</th></tr></thead>
+      <tbody>
+        <tr><td>1%</td><td>38.384</td><td>RD$1.919.200</td></tr>
+        <tr><td>10%</td><td>383.838</td><td>RD$19.191.900</td></tr>
+        <tr><td>50%</td><td>1.919.190</td><td>RD$95.959.500</td></tr>
+        <tr><td>90%</td><td>3.454.542</td><td>RD$172.727.100</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="simulador">
+    <h2>🎲 Simulador Monte Carlo (simulación del azar, no predicción)</h2>
+    <p>Simula 10.000 sorteos aleatorios y juega el boleto sugerido
+    [2, 3, 10, 20, 22, 35] en todos. Sirve para ver cómo se comporta el azar:
+    la media debe rondar 0,90 aciertos por sorteo y pegar 6 es
+    0,000026% por sorteo, igual que con cualquier boleto.</p>
+    <button id="simular" type="button">Simular 10.000 sorteos</button>
+    <div id="resultado-simulacion" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="formulas">
+    <h2>∑ Fórmulas usadas (con los números puestos)</h2>
+    <ul>
+      <li><strong>Combinaciones posibles:</strong> C(40,6) = 40!/(6!·34!) = 3.838.380.</li>
+      <li><strong>Probabilidad de k aciertos (hipergeométrica):</strong>
+        P(k) = C(6,k)·C(34,6−k) / C(40,6). Para k = 6: 1/3.838.380 = 0,000026%.</li>
+      <li><strong>Aciertos esperados por boleto:</strong> 6 × 6/40 = 0,90 por sorteo.</li>
+      <li><strong>Frecuencia esperada por número:</strong> sorteos × 6/40 = 301 × 0,15 = 45,15 veces.</li>
+      <li><strong>Chi-cuadrado de uniformidad:</strong> χ² = Σ (observado − esperado)² / esperado
+        = 37,06 con 39 grados de libertad, p = 0,559.</li>
+      <li><strong>Hueco medio entre apariciones:</strong> 1/p con p = 6/40 = 0,15 → 6,67 sorteos (observado: 6,54).</li>
+      <li><strong>Solapamiento esperado entre sorteos consecutivos:</strong> 6 × 6/40 = 0,90 números (observado: 0,843).</li>
+      <li><strong>Probabilidad con n boletos distintos:</strong> P = n / 3.838.380.
+        Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100.</li>
+      <li><strong>Corrección de Bonferroni:</strong> al probar 40 números, el umbral
+        es p &lt; 0,05/40 = 0,00125. El 22 tiene p = 0,0065: no lo supera.</li>
+    </ul>
+    <p class="small">⚠️ Historia, no pronóstico: estas fórmulas calculan
+    probabilidades exactas del azar; ninguna convierte el pasado en predicción.</p>
+  </section>
+
   <section class="card">
     <h2>🔎 Buscar un sorteo por fecha</h2>
     <label for="fecha">Fecha (miércoles o sábado):</label>
