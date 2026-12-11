@@ -12,7 +12,7 @@ Uso:
 Aviso: esto es estadística histórica descriptiva, NO predicción.
 Cada sorteo es independiente y acertar los 6 números con un boleto
 es 1 en 3.838.380 (0,000026%), igual para cualquier boleto.
-Código propietario, todos los derechos reservados (ver LICENSE).
+Licencia Apache 2.0 (ver LICENSE).
 """
 import csv
 import math

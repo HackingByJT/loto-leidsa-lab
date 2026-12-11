@@ -27,4 +27,4 @@ Ver `ejemplo-salida.txt` (301 sorteos). Debe coincidir con el informe:
 
 Estadística histórica descriptiva, no predicción. 6/6 = 1 en 3.838.380
 (0,000026%) por boleto, igual para cualquier boleto.
-Código propietario, todos los derechos reservados (ver `../LICENSE`).
+Licencia Apache 2.0 (ver `../LICENSE`).
