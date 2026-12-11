@@ -1,6 +1,6 @@
 ---
 name: loto-leidsa
-description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026. Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar su boleto, o pregunte si se puede predecir el boleto ganador. No predice números.
+description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026 (v1.3.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce la web (cuenta atrás dinámica, boletos guardados, compartir por URL), la API pública JSON, el feed Atom y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
 ---
 
 # Loto Leidsa — Skill de análisis histórico
@@ -20,7 +20,7 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   5/6 = 0,005315%, 4/6 = 0,219%, 3/6 = 3,118%, al menos 3 = 3,343%,
   aciertos esperados por sorteo = 0,90.
 - Un "90% de exactitud" es imposible: costaría 3.454.542 × RD$50 =
-  RD$172.727.100.
+  RD$172.727.100 (asumiendo RD$50 por boleto; verifica el precio actual).
 - **Toda respuesta incluye el disclaimer** historia/no pronóstico. Si piden
   un "boleto sugerido", puedes dar los 6 más frecuentes históricos
   [2, 3, 10, 20, 22, 35] o uno al azar, **siempre** con su probabilidad real
@@ -38,6 +38,26 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   Súper Más 1–15 (el Más de 2024-01-10 está en blanco, no verificado).
   No mezcles Más/Súper Más con los 6 principales.
 - Código y contenido bajo licencia Apache 2.0 (ver LICENSE).
+- **API pública y feed (v1.3.0):**
+  https://hackingbyjt.github.io/loto-leidsa-lab/api/draws.json (sorteos),
+  https://hackingbyjt.github.io/loto-leidsa-lab/api/stats.json
+  (estadísticas descriptivas) y
+  https://hackingbyjt.github.io/loto-leidsa-lab/feed.xml (Atom, últimos
+  resultados). Son los mismos datos del CSV, regenerados por
+  `tools/build_data.py`; historia descriptiva, no predicción.
+- **Actualización de datos (v1.3.0, semiautomática):** un workflow
+  programado ejecuta `tools/fetch_latest.py`, que toma el JSON público de
+  La Banca (labanca.do, CC BY 4.0, con atribución), lo cruza con una
+  segunda fuente, lo valida y abre una **pull request para revisión
+  humana**; nada se publica sin revisar. Nunca se hace scraping de
+  leidsa.com y el resultado que vale es el oficial de Leidsa. Si te
+  preguntan por un sorteo posterior al 9 dic 2026 y no está en el CSV/la
+  API, dilo y no lo inventes.
+- **Web v1.3.0:** cuenta atrás dinámica al próximo sorteo (mié/sáb
+  8:55 p. m. hora RD), boletos guardados en el navegador (`localStorage`)
+  para comparar y comprobar contra una fecha del historial, y compartir
+  boleto/análisis por URL (Open Graph) o copiando el texto. Guardar o
+  compartir un boleto no cambia su probabilidad (1 en 3.838.380).
 
 ## Valores verificados (recalcúlalos si tienes el CSV)
 
@@ -61,7 +81,8 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   significativo tras Bonferroni (p = 0,261); Monte Carlo 10.000 periodos:
   χ² percentil 68,1, backtest caliente percentil 85,0. Sin patrón.
 - Probabilidad con n boletos distintos: P = n/3.838.380 (90% exige
-  3.454.542 boletos, RD$172.727.100 a RD$50).
+  3.454.542 boletos, RD$172.727.100 asumiendo RD$50 por boleto;
+  verifica el precio actual).
 
 ## Procedimiento
 
@@ -77,7 +98,10 @@ Esto es **estadística histórica descriptiva, NO predicción**.
    la tabla exacta de probabilidades. Sin veredicto de bueno/malo.
 5. **Pruebas avanzadas / calculadora:** usa `tools/advanced.py` y las
    fórmulas de la web; ninguna convierte la historia en predicción.
-6. **Responde en español**, con tabla breve, conclusión y disclaimer.
+6. **Guardar/comparar/comprobar boletos:** remite a la web (boletos en
+   `localStorage`, comparación y comprobación contra una fecha histórica)
+   o haz la comprobación con el CSV; es historia, no predicción.
+7. **Responde en español**, con tabla breve, conclusión y disclaimer.
 
 ## Ejemplos
 
