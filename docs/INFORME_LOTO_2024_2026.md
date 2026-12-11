@@ -1,0 +1,466 @@
+# Loto de Leidsa — Informe histórico ampliado 2024–2026
+
+## ¿Aparece un patrón al ampliar desde 2024? No.
+
+**Periodo:** 3 de enero de 2024 a 9 de diciembre de 2026.
+**Sorteos:** 301 de 307 fechas miércoles/sábado esperadas (**98,0% de cobertura**).
+Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 98/98.
+Sin sorteo: 25 dic 2024 (Navidad), 1 ene 2025 (Año Nuevo), 22 y 25 oct 2025
+(suspensión oficial de Leidsa por emergencia de lluvias), 24 y 31 dic 2025.
+No se inventó ningún sorteo. Dataset: `data/loto_leidsa_2024-01-01_a_2026-12-09.csv`.
+
+> **Estadística histórica descriptiva, NO predicción.** Cada sorteo es
+> independiente. Ningún número ni boleto tiene más probabilidad en el
+> próximo sorteo. 6/6 = 1 en 3.838.380 = **0,000026%** para cualquier boleto.
+
+## Conclusión
+
+- **Chi-cuadrado de uniformidad (301 sorteos): χ² = 37,06, 39 gl,
+  p = 0,559.** La distribución es plenamente compatible con el azar.
+  En el informe anterior de 12 meses (103 sorteos) p era 0,178; al casi
+  triplicar los datos, la desviación se acercó más a lo esperado por azar,
+  no apareció ningún patrón.
+- Por año también: 2024 χ² = 42,58, p = 0,320;
+  2025 χ² = 37,60, p = 0,534;
+  2026 χ² = 43,97, p = 0,269.
+- **Backtests** (elegir con el pasado, probar en el futuro; azar = 0,90
+  aciertos/sorteo):
+  - Entrenar 2024 (103) → probar 2025 (100): caliente [7, 15, 20, 22, 25, 33]
+    = **0,76**, fría [4, 16, 21, 26, 30, 34] = 0,94, control 1-2-3-4-5-6 = 1,07,
+    control 5,10,15,20,25,30 = 0,89. La caliente quedó por debajo del azar.
+    Correlación de frecuencias 2024→2025: **r = −0,28** (lo caliente tendió
+    a enfriarse).
+  - Entrenar 2024–2025 (203) → probar 2026 (98): caliente [2, 3, 6, 7, 20, 22]
+    = **0,98**, fría [4, 21, 26, 34, 37, 39] = 0,92, controles 0,87 y 1,01.
+    Correlación: r = 0,10 (débil).
+  - Ninguna estrategia llegó a 5 ni 6 aciertos en ningún backtest; el máximo
+    fue 4, también alcanzado por controles fijos.
+- El 10, aparentemente anómalo en 12 meses (29/103 = 28,2%), en 301 sorteos
+  suma 56 (18,6%, esperado 45,15): la anomalía se diluyó, como predice el azar.
+- **Veredicto:** ampliar desde 2024 no revela patrón predictivo alguno.
+  "Afinar el predictor" con más historia confirma lo contrario: no hay
+  señal que afinar. Lo único honesto es historia + probabilidades exactas.
+
+## Frecuencias (301 sorteos; esperado 45,15 por número, 15%)
+
+Más frecuentes: **22 = 62 (20,6%)**, 35 = 57, 10 = 56, 3 = 54, 2 = 53, 20 = 53.
+Menos frecuentes: **34 = 33 (11,0%)**, 16 = 34, 37 = 36, 5 = 37, 4 = 38, 18 = 38.
+
+| Nº | Veces | % sorteos | Desviación | Última vez | Atraso (sorteos) |
+|---:|---:|---:|---:|---|---:|
+| 1 | 47 | 15.6% | +1.9 | 2026-11-18 | 6 |
+| 2 | 53 | 17.6% | +7.9 | 2026-12-02 | 2 |
+| 3 | 54 | 17.9% | +8.9 | 2026-11-25 | 4 |
+| 4 | 38 | 12.6% | -7.1 | 2026-11-25 | 4 |
+| 5 | 37 | 12.3% | -8.1 | 2026-12-05 | 1 |
+| 6 | 48 | 15.9% | +2.9 | 2026-11-11 | 8 |
+| 7 | 51 | 16.9% | +5.9 | 2026-11-11 | 8 |
+| 8 | 40 | 13.3% | -5.1 | 2026-11-18 | 6 |
+| 9 | 47 | 15.6% | +1.9 | 2026-12-05 | 1 |
+| 10 | 56 | 18.6% | +10.9 | 2026-11-18 | 6 |
+| 11 | 45 | 15.0% | -0.1 | 2026-12-09 | 0 |
+| 12 | 42 | 14.0% | -3.1 | 2026-11-21 | 5 |
+| 13 | 50 | 16.6% | +4.9 | 2026-11-28 | 3 |
+| 14 | 51 | 16.9% | +5.9 | 2026-10-31 | 11 |
+| 15 | 50 | 16.6% | +4.9 | 2026-11-28 | 3 |
+| 16 | 34 | 11.3% | -11.1 | 2026-08-26 | 30 |
+| 17 | 42 | 14.0% | -3.1 | 2026-10-28 | 12 |
+| 18 | 38 | 12.6% | -7.1 | 2026-12-05 | 1 |
+| 19 | 46 | 15.3% | +0.9 | 2026-12-02 | 2 |
+| 20 | 53 | 17.6% | +7.9 | 2026-11-14 | 7 |
+| 21 | 39 | 13.0% | -6.1 | 2026-12-09 | 0 |
+| 22 | 62 | 20.6% | +16.9 | 2026-12-02 | 2 |
+| 23 | 44 | 14.6% | -1.1 | 2026-11-25 | 4 |
+| 24 | 49 | 16.3% | +3.9 | 2026-12-05 | 1 |
+| 25 | 46 | 15.3% | +0.9 | 2026-10-14 | 16 |
+| 26 | 40 | 13.3% | -5.1 | 2026-11-21 | 5 |
+| 27 | 44 | 14.6% | -1.1 | 2026-11-28 | 3 |
+| 28 | 40 | 13.3% | -5.1 | 2026-11-28 | 3 |
+| 29 | 46 | 15.3% | +0.9 | 2026-12-09 | 0 |
+| 30 | 45 | 15.0% | -0.1 | 2026-10-21 | 14 |
+| 31 | 44 | 14.6% | -1.1 | 2026-12-05 | 1 |
+| 32 | 49 | 16.3% | +3.9 | 2026-11-18 | 6 |
+| 33 | 38 | 12.6% | -7.1 | 2026-09-30 | 20 |
+| 34 | 33 | 11.0% | -12.1 | 2026-11-21 | 5 |
+| 35 | 57 | 18.9% | +11.9 | 2026-12-09 | 0 |
+| 36 | 43 | 14.3% | -2.1 | 2026-12-09 | 0 |
+| 37 | 36 | 12.0% | -9.1 | 2026-11-14 | 7 |
+| 38 | 47 | 15.6% | +1.9 | 2026-10-31 | 11 |
+| 39 | 43 | 14.3% | -2.1 | 2026-12-09 | 0 |
+| 40 | 39 | 13.0% | -6.1 | 2026-12-02 | 2 |
+
+## Más atrasados al 9 dic 2026 (atraso ≠ más probabilidad)
+
+| Nº | Última vez | Sorteos sin salir | Días |
+|---:|---|---:|---:|
+| 16 | 2026-08-26 | 30 | 105 |
+| 33 | 2026-09-30 | 20 | 70 |
+| 25 | 2026-10-14 | 16 | 56 |
+| 30 | 2026-10-21 | 14 | 49 |
+| 17 | 2026-10-28 | 12 | 42 |
+| 14 | 2026-10-31 | 11 | 39 |
+| 38 | 2026-10-31 | 11 | 39 |
+| 6 | 2026-11-11 | 8 | 28 |
+| 7 | 2026-11-11 | 8 | 28 |
+| 20 | 2026-11-14 | 7 | 25 |
+
+## Otros patrones (compatibles con azar)
+
+- Suma media por sorteo: 120,8 (esperada 123,0), mín 51, máx 207.
+- Números pares por sorteo (0–6): [3, 24, 78, 90, 82, 22, 2];
+  esperado aprox. [3.0, 24.3, 72.2, 101.9, 72.2, 24.3, 3.0].
+- Pares más repetidos: 20-22 (15), 10-15 (14), 14-32 (13), 22-39 (13), 2-15 (12), 14-17 (12), 3-22 (12), 11-31 (11), 24-38 (11), 1-15 (11).
+  Esperado por par: 5,79 veces; salieron 776 de 780 pares distintos.
+- Bola Más (300 sorteos con dato, esperado 25,0): [30, 20, 21, 26, 31, 24, 26, 25, 18, 31, 22, 26].
+- Bola Súper Más (301 sorteos, esperado 20,1): [31, 18, 22, 22, 30, 19, 14, 18, 13, 15, 15, 21, 23, 16, 24].
+
+## Boleto sugerido y probabilidad real de éxito
+
+Los 6 más frecuentes de 2024–2026 son **[2, 3, 10, 20, 22, 35]**. Es una
+referencia histórica, no una predicción: su probabilidad es idéntica a la
+de cualquier boleto (incluido uno al azar, que la web también genera):
+
+| Aciertos | Probabilidad exacta |
+|---:|---:|
+| 6 | 0.000026% (1 en 3.838.380) |
+| 5 | 0.005315% |
+| 4 | 0.219% |
+| 3 | 3.118% |
+| Al menos 3 | 3.343% |
+| 2 | 18.123% |
+| 1 | 43.496% |
+| 0 | 35.038% |
+
+Aciertos esperados por sorteo: 0,90. La web incluye además un **analizador
+de boleto**: introduces tus 6 números y obtienes su historia (frecuencia,
+atraso, suma, pares/impares, co-ocurrencias, si salió alguna vez, mejor
+coincidencia en 301 sorteos) y esta misma tabla de probabilidades.
+
+## Fuentes, discrepancias y limitaciones
+
+Agregadores: elnumerodehoy.com, deultimominuto.com, elboletoganador.com,
+loterianacional.com.do, lotodatard.com, labanca.do, revistamercado.do,
+loteriashoy.net, turifamax.com, premios.do, fvdigital.do, enloteria.com,
+loterias.com.do, telodije.club / safrareport.com (3 sorteos de junio 2026),
+entre otros. Cruce con ≥2 fuentes cuando fue posible. Excepciones:
+5 sorteos de 2024 (6, 9, 13, 16 mar y 20 abr) verificados solo en
+deultimominuto.com por huecos en el historial de elboletoganador.com;
+el Más de 2024-01-10 no pudo verificarse (en blanco); 22 y 26 mar 2025
+cruzados vía snippet indexado tras un error 429, más lotodatard/fvdigital.
+Discrepancias resueltas por mayoría de fuentes: 2024-12-11 (35, no 33),
+2025-11-12 (Más 1, no 8), 2026-08-22 (se descartó un 46 fuera de rango de
+una fuente). Una fuente (apuestasrepublicadominicana.com) fue rechazada por
+no fiable. Las fuentes no son la web oficial de Leidsa; el resultado que
+vale es siempre el oficial. El análisis es descriptivo, no pronóstico.
+
+## Licencia
+
+Propietaria, todos los derechos reservados. Copyright 2026 Enmanuel /
+HackingByJT. Ver `LICENSE`: no se concede permiso de uso, copia,
+modificación ni distribución sin permiso previo y por escrito.
+
+## Todos los sorteos (301)
+
+| Fecha | Números | Más | Súper Más | Fuente |
+|---|---|---:|---:|---|
+| 2024-01-03 | 11, 24, 27, 31, 33, 38 | 11 | 13 | deultimominuto.com;elboletoganador.com |
+| 2024-01-06 | 01, 02, 12, 15, 29, 38 | 10 | 1 | deultimominuto.com;elboletoganador.com |
+| 2024-01-10 | 08, 14, 15, 20, 32, 33 | — | 11 | elboletoganador.com;enloteria.com (supermas) |
+| 2024-01-13 | 18, 22, 24, 26, 28, 33 | 8 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-01-17 | 13, 16, 27, 29, 32, 34 | 7 | 8 | deultimominuto.com;elboletoganador.com;enloteria.com |
+| 2024-01-20 | 07, 15, 17, 26, 28, 35 | 2 | 4 | loterias.com.do;elboletoganador.com;enloteria.com;nacionalloteria.com |
+| 2024-01-24 | 01, 06, 19, 22, 26, 31 | 9 | 11 | deultimominuto.com;elboletoganador.com |
+| 2024-01-27 | 09, 11, 12, 20, 29, 33 | 7 | 15 | deultimominuto.com;elboletoganador.com;enloteria.com (mas) |
+| 2024-01-31 | 20, 22, 24, 30, 33, 38 | 2 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-02-03 | 01, 07, 09, 23, 28, 37 | 2 | 7 | deultimominuto.com;elboletoganador.com |
+| 2024-02-07 | 07, 11, 24, 25, 28, 38 | 11 | 6 | deultimominuto.com;elboletoganador.com |
+| 2024-02-10 | 05, 12, 14, 17, 30, 40 | 7 | 7 | deultimominuto.com;elboletoganador.com |
+| 2024-02-14 | 09, 11, 15, 22, 27, 39 | 8 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-02-17 | 03, 14, 15, 17, 18, 37 | 11 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-02-21 | 07, 13, 20, 28, 30, 33 | 4 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-02-24 | 02, 10, 15, 18, 31, 39 | 10 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-02-28 | 07, 08, 15, 17, 25, 30 | 5 | 11 | deultimominuto.com;elboletoganador.com |
+| 2024-03-02 | 06, 09, 14, 17, 36, 37 | 10 | 1 | deultimominuto.com;elboletoganador.com |
+| 2024-03-06 | 22, 24, 29, 33, 36, 38 | 12 | 5 | deultimominuto.com |
+| 2024-03-09 | 05, 07, 18, 33, 38, 40 | 12 | 1 | deultimominuto.com |
+| 2024-03-13 | 08, 14, 22, 26, 35, 40 | 3 | 1 | deultimominuto.com |
+| 2024-03-16 | 10, 11, 12, 15, 32, 37 | 7 | 8 | deultimominuto.com |
+| 2024-03-20 | 04, 15, 17, 19, 25, 33 | 5 | 7 | deultimominuto.com;elboletoganador.com |
+| 2024-03-23 | 07, 10, 13, 18, 20, 39 | 3 | 15 | deultimominuto.com;elboletoganador.com |
+| 2024-03-27 | 06, 17, 24, 32, 34, 40 | 5 | 1 | deultimominuto.com;elboletoganador.com |
+| 2024-03-30 | 11, 19, 31, 37, 38, 40 | 7 | 15 | deultimominuto.com;elboletoganador.com |
+| 2024-04-03 | 01, 06, 07, 15, 25, 28 | 1 | 9 | deultimominuto.com;elboletoganador.com |
+| 2024-04-06 | 03, 09, 14, 23, 25, 27 | 4 | 6 | deultimominuto.com;elboletoganador.com |
+| 2024-04-10 | 02, 08, 11, 19, 23, 29 | 8 | 13 | deultimominuto.com;elboletoganador.com |
+| 2024-04-13 | 03, 07, 09, 12, 15, 28 | 3 | 13 | deultimominuto.com;elboletoganador.com |
+| 2024-04-17 | 01, 15, 17, 23, 34, 39 | 2 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-04-20 | 02, 06, 07, 15, 21, 29 | 9 | 9 | deultimominuto.com |
+| 2024-04-24 | 06, 08, 09, 17, 30, 38 | 4 | 9 | deultimominuto.com;elboletoganador.com |
+| 2024-04-27 | 02, 08, 11, 13, 20, 24 | 5 | 3 | deultimominuto.com;elboletoganador.com |
+| 2024-05-01 | 12, 18, 19, 20, 37, 40 | 12 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-05-04 | 05, 12, 22, 23, 27, 31 | 1 | 3 | deultimominuto.com;elboletoganador.com |
+| 2024-05-08 | 11, 12, 28, 29, 35, 40 | 11 | 9 | deultimominuto.com;elboletoganador.com |
+| 2024-05-11 | 02, 03, 27, 29, 33, 37 | 11 | 12 | deultimominuto.com;elboletoganador.com |
+| 2024-05-15 | 01, 02, 18, 20, 21, 28 | 1 | 13 | deultimominuto.com;elboletoganador.com |
+| 2024-05-18 | 05, 09, 13, 15, 18, 22 | 4 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-05-22 | 01, 04, 09, 21, 25, 26 | 1 | 1 | deultimominuto.com;elboletoganador.com |
+| 2024-05-25 | 05, 10, 12, 15, 29, 38 | 1 | 9 | deultimominuto.com;elboletoganador.com |
+| 2024-05-29 | 03, 18, 21, 22, 28, 40 | 5 | 13 | deultimominuto.com;elboletoganador.com |
+| 2024-06-01 | 05, 07, 17, 27, 29, 40 | 3 | 1 | deultimominuto.com;elboletoganador.com |
+| 2024-06-05 | 08, 19, 20, 27, 29, 36 | 8 | 4 | deultimominuto.com;elboletoganador.com |
+| 2024-06-08 | 05, 06, 07, 08, 30, 33 | 2 | 9 | deultimominuto.com;elboletoganador.com |
+| 2024-06-12 | 01, 06, 11, 22, 32, 39 | 7 | 12 | deultimominuto.com;elboletoganador.com |
+| 2024-06-15 | 03, 06, 12, 14, 18, 27 | 5 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-06-19 | 02, 14, 22, 33, 35, 39 | 1 | 15 | deultimominuto.com;elboletoganador.com |
+| 2024-06-22 | 06, 16, 25, 26, 27, 33 | 6 | 10 | deultimominuto.com;elboletoganador.com |
+| 2024-06-26 | 02, 03, 04, 12, 23, 30 | 8 | 7 | deultimominuto.com;elboletoganador.com |
+| 2024-06-29 | 06, 08, 13, 25, 35, 39 | 6 | 5 | deultimominuto.com;elboletoganador.com;fvdigital.do (mas/supermas) |
+| 2024-07-03 | 01, 03, 11, 20, 28, 31 | 10 | 5 | deultimominuto.com;elboletoganador.com;fvdigital.do |
+| 2024-07-06 | 12, 17, 19, 23, 34, 35 | 8 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-07-10 | 03, 05, 07, 21, 29, 30 | 4 | 13 | deultimominuto.com;elboletoganador.com |
+| 2024-07-13 | 13, 16, 29, 31, 32, 33 | 6 | 6 | deultimominuto.com;elboletoganador.com |
+| 2024-07-17 | 06, 09, 10, 11, 32, 39 | 4 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-07-20 | 07, 14, 19, 23, 36, 37 | 7 | 10 | deultimominuto.com;elboletoganador.com |
+| 2024-07-24 | 10, 15, 18, 24, 31, 34 | 2 | 14 | deultimominuto.com;elboletoganador.com;fvdigital.do |
+| 2024-07-27 | 01, 07, 13, 15, 21, 29 | 5 | 4 | deultimominuto.com;elboletoganador.com |
+| 2024-07-31 | 01, 08, 12, 19, 20, 22 | 10 | 3 | deultimominuto.com;elboletoganador.com |
+| 2024-08-03 | 06, 14, 20, 24, 25, 34 | 4 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-08-07 | 01, 04, 15, 18, 24, 37 | 11 | 6 | deultimominuto.com;elboletoganador.com |
+| 2024-08-10 | 07, 10, 18, 19, 20, 28 | 11 | 12 | deultimominuto.com;elboletoganador.com |
+| 2024-08-14 | 06, 23, 24, 25, 30, 38 | 4 | 4 | deultimominuto.com;elboletoganador.com |
+| 2024-08-17 | 07, 14, 15, 19, 27, 35 | 7 | 10 | deultimominuto.com;elboletoganador.com |
+| 2024-08-21 | 06, 07, 25, 31, 32, 33 | 12 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-08-24 | 03, 09, 11, 18, 34, 35 | 12 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-08-28 | 07, 13, 25, 26, 31, 40 | 1 | 13 | deultimominuto.com;elboletoganador.com |
+| 2024-08-31 | 04, 20, 22, 23, 36, 37 | 9 | 8 | deultimominuto.com;elboletoganador.com |
+| 2024-09-04 | 04, 10, 13, 21, 25, 33 | 11 | 8 | loterias.com.do;elboletoganador.com;conectate.com.do |
+| 2024-09-07 | 02, 03, 07, 08, 09, 34 | 12 | 6 | loterias.com.do;elboletoganador.com;nacionalloteria.com |
+| 2024-09-11 | 13, 20, 25, 33, 36, 39 | 10 | 11 | loterias.com.do;elboletoganador.com;conectate.com.do |
+| 2024-09-14 | 09, 10, 14, 21, 22, 30 | 1 | 4 | deultimominuto.com;elboletoganador.com;fvdigital.do |
+| 2024-09-18 | 01, 02, 05, 14, 25, 37 | 6 | 1 | deultimominuto.com;elboletoganador.com |
+| 2024-09-21 | 01, 03, 11, 12, 28, 30 | 10 | 15 | deultimominuto.com;elboletoganador.com |
+| 2024-09-25 | 01, 05, 17, 24, 31, 33 | 1 | 4 | deultimominuto.com;elboletoganador.com |
+| 2024-09-28 | 04, 21, 25, 27, 36, 39 | 12 | 12 | deultimominuto.com;elboletoganador.com |
+| 2024-10-02 | 07, 09, 19, 20, 31, 35 | 10 | 12 | deultimominuto.com;elboletoganador.com |
+| 2024-10-05 | 02, 13, 14, 27, 32, 33 | 6 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-10-09 | 03, 11, 16, 19, 35, 36 | 8 | 14 | deultimominuto.com;elboletoganador.com |
+| 2024-10-12 | 09, 15, 20, 22, 37, 39 | 2 | 1 | deultimominuto.com;elboletoganador.com |
+| 2024-10-16 | 08, 23, 25, 29, 32, 38 | 8 | 6 | deultimominuto.com;elboletoganador.com |
+| 2024-10-19 | 05, 20, 23, 24, 33, 38 | 10 | 14 | deultimominuto.com;elboletoganador.com |
+| 2024-10-23 | 10, 11, 20, 22, 31, 36 | 5 | 7 | deultimominuto.com;elboletoganador.com |
+| 2024-10-26 | 01, 07, 20, 23, 26, 40 | 5 | 14 | deultimominuto.com;elboletoganador.com |
+| 2024-10-30 | 03, 06, 13, 19, 23, 34 | 6 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-11-02 | 05, 10, 23, 25, 33, 38 | 5 | 6 | deultimominuto.com;elboletoganador.com |
+| 2024-11-06 | 13, 22, 24, 33, 36, 38 | 8 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-11-09 | 03, 19, 20, 25, 28, 37 | 2 | 4 | deultimominuto.com;elboletoganador.com |
+| 2024-11-13 | 12, 23, 31, 35, 37, 39 | 8 | 15 | loterias.com.do;elboletoganador.com;enloteria.com |
+| 2024-11-16 | 03, 23, 32, 33, 35, 39 | 10 | 12 | deultimominuto.com;elboletoganador.com |
+| 2024-11-20 | 22, 24, 25, 29, 32, 37 | 8 | 12 | deultimominuto.com;elboletoganador.com |
+| 2024-11-23 | 03, 09, 13, 21, 22, 23 | 10 | 15 | deultimominuto.com;elboletoganador.com |
+| 2024-11-27 | 13, 23, 24, 32, 33, 34 | 5 | 15 | deultimominuto.com;elboletoganador.com |
+| 2024-11-30 | 16, 17, 24, 31, 35, 38 | 3 | 15 | deultimominuto.com;elboletoganador.com |
+| 2024-12-04 | 01, 08, 10, 27, 35, 39 | 6 | 3 | deultimominuto.com;elboletoganador.com |
+| 2024-12-07 | 02, 06, 08, 13, 24, 37 | 2 | 2 | deultimominuto.com;elboletoganador.com |
+| 2024-12-11 | 07, 17, 18, 22, 24, 35 | 9 | 4 | deultimominuto.com;premios.do |
+| 2024-12-14 | 19, 20, 22, 26, 27, 32 | 6 | 5 | deultimominuto.com;elboletoganador.com |
+| 2024-12-18 | 08, 11, 19, 25, 26, 38 | 7 | 14 | deultimominuto.com;elboletoganador.com |
+| 2024-12-21 | 07, 14, 16, 17, 32, 36 | 5 | 3 | deultimominuto.com;elboletoganador.com |
+| 2024-12-28 | 03, 04, 10, 11, 22, 37 | 2 | 14 | deultimominuto.com;elboletoganador.com |
+| 2025-01-04 | 01, 08, 10, 16, 22, 37 | 12 | 8 | elnumerodehoy.com+deultimominuto.com |
+| 2025-01-08 | 03, 09, 15, 17, 36, 38 | 6 | 6 | elnumerodehoy.com+deultimominuto.com |
+| 2025-01-11 | 03, 27, 31, 34, 35, 40 | 2 | 11 | elnumerodehoy.com+deultimominuto.com |
+| 2025-01-15 | 06, 07, 12, 13, 32, 36 | 7 | 6 | elnumerodehoy.com+deultimominuto.com |
+| 2025-01-18 | 10, 12, 15, 16, 26, 31 | 3 | 10 | elnumerodehoy.com+deultimominuto.com |
+| 2025-01-22 | 06, 10, 16, 27, 30, 35 | 4 | 12 | elnumerodehoy.com+deultimominuto.com |
+| 2025-01-25 | 03, 23, 32, 38, 39, 40 | 6 | 13 | elnumerodehoy.com+deultimominuto.com |
+| 2025-01-29 | 01, 03, 06, 08, 22, 36 | 8 | 15 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-01 | 02, 10, 14, 20, 32, 39 | 1 | 5 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-05 | 03, 05, 14, 23, 25, 36 | 5 | 13 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-08 | 01, 03, 04, 05, 09, 29 | 1 | 2 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-12 | 02, 03, 04, 20, 22, 25 | 9 | 13 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-15 | 06, 07, 16, 17, 34, 36 | 4 | 14 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-19 | 07, 12, 22, 30, 32, 34 | 8 | 4 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-22 | 05, 08, 16, 25, 30, 37 | 11 | 8 | elnumerodehoy.com+deultimominuto.com |
+| 2025-02-26 | 01, 03, 05, 22, 30, 35 | 7 | 2 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-01 | 09, 15, 17, 20, 24, 29 | 7 | 6 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-05 | 02, 13, 16, 17, 18, 19 | 1 | 6 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-08 | 18, 19, 23, 26, 28, 40 | 11 | 11 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-12 | 01, 02, 05, 21, 28, 38 | 8 | 10 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-15 | 13, 15, 25, 28, 35, 39 | 4 | 12 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-19 | 01, 02, 16, 20, 26, 35 | 5 | 1 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-22 | 02, 21, 24, 28, 35, 40 | 10 | 3 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-26 | 02, 10, 13, 15, 24, 36 | 10 | 10 | elnumerodehoy.com+deultimominuto.com |
+| 2025-03-29 | 10, 17, 19, 22, 36, 39 | 6 | 14 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-02 | 13, 16, 18, 23, 29, 38 | 5 | 2 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-05 | 02, 06, 12, 13, 30, 39 | 2 | 7 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-09 | 04, 11, 12, 17, 27, 38 | 2 | 5 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-12 | 01, 09, 20, 23, 26, 38 | 2 | 6 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-16 | 11, 16, 17, 18, 20, 31 | 9 | 9 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-19 | 05, 12, 13, 15, 21, 30 | 7 | 1 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-23 | 03, 06, 09, 11, 32, 34 | 5 | 13 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-26 | 02, 04, 05, 08, 27, 30 | 11 | 1 | elnumerodehoy.com+deultimominuto.com |
+| 2025-04-30 | 10, 14, 18, 28, 37, 38 | 10 | 2 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-03 | 01, 21, 22, 26, 27, 36 | 6 | 3 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-07 | 05, 18, 19, 22, 27, 32 | 3 | 15 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-10 | 06, 07, 10, 11, 19, 38 | 9 | 4 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-14 | 03, 05, 20, 22, 24, 40 | 7 | 8 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-17 | 05, 08, 13, 16, 29, 40 | 3 | 5 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-21 | 01, 07, 09, 13, 30, 33 | 5 | 3 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-24 | 08, 11, 17, 21, 31, 32 | 10 | 1 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-28 | 01, 06, 08, 23, 26, 32 | 11 | 15 | elnumerodehoy.com+deultimominuto.com |
+| 2025-05-31 | 11, 16, 19, 20, 24, 26 | 11 | 6 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-04 | 06, 09, 13, 20, 24, 40 | 12 | 1 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-07 | 06, 16, 27, 28, 30, 36 | 3 | 4 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-11 | 12, 16, 21, 22, 31, 37 | 9 | 8 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-14 | 03, 04, 14, 19, 22, 32 | 1 | 8 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-18 | 16, 30, 31, 32, 35, 36 | 11 | 5 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-21 | 04, 06, 07, 16, 30, 34 | 5 | 15 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-25 | 12, 14, 15, 27, 30, 36 | 10 | 5 | elnumerodehoy.com+deultimominuto.com |
+| 2025-06-28 | 04, 12, 16, 21, 30, 31 | 2 | 11 | elnumerodehoy.com+deultimominuto.com |
+| 2025-07-02 | 03, 07, 16, 18, 19, 31 | 9 | 1 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-05 | 10, 15, 21, 23, 30, 35 | 5 | 6 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-09 | 01, 02, 11, 12, 30, 36 | 8 | 14 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-12 | 07, 16, 25, 27, 35, 40 | 7 | 1 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-16 | 02, 06, 15, 26, 34, 35 | 12 | 5 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-19 | 04, 14, 22, 25, 30, 39 | 8 | 11 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-23 | 14, 20, 32, 33, 35, 38 | 1 | 4 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-26 | 01, 04, 19, 26, 31, 35 | 1 | 13 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-07-30 | 03, 16, 22, 23, 25, 31 | 4 | 14 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-02 | 07, 10, 15, 21, 22, 29 | 4 | 3 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-06 | 14, 17, 18, 20, 38, 40 | 7 | 8 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-09 | 04, 05, 09, 33, 38, 40 | 4 | 1 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-13 | 07, 11, 22, 26, 29, 40 | 6 | 1 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-16 | 02, 08, 18, 19, 24, 34 | 5 | 13 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-20 | 02, 17, 18, 24, 26, 38 | 1 | 10 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-23 | 05, 21, 30, 35, 37, 39 | 8 | 11 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-27 | 03, 06, 24, 28, 38, 39 | 4 | 3 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-08-30 | 03, 06, 09, 23, 32, 40 | 3 | 4 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-03 | 03, 08, 14, 17, 32, 35 | 10 | 12 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-06 | 14, 19, 28, 30, 31, 40 | 7 | 9 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-10 | 02, 08, 09, 19, 21, 27 | 10 | 9 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-13 | 06, 14, 20, 21, 33, 35 | 1 | 7 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-17 | 01, 23, 26, 29, 35, 36 | 3 | 11 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-20 | 03, 10, 11, 12, 13, 25 | 4 | 12 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-24 | 03, 09, 25, 30, 31, 38 | 5 | 6 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-09-27 | 02, 09, 10, 14, 27, 32 | 10 | 4 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-10-01 | 03, 13, 16, 27, 34, 38 | 1 | 15 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-10-04 | 02, 12, 18, 22, 36, 40 | 12 | 3 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-10-08 | 12, 19, 24, 28, 34, 36 | 4 | 10 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-10-11 | 02, 04, 09, 27, 35, 40 | 6 | 8 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-10-15 | 06, 14, 24, 31, 35, 36 | 9 | 2 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-10-18 | 07, 14, 17, 18, 23, 36 | 4 | 1 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-10-29 | 02, 03, 11, 25, 29, 32 | 8 | 7 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-01 | 05, 06, 09, 13, 16, 39 | 1 | 5 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-05 | 19, 23, 27, 31, 36, 38 | 12 | 3 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-08 | 02, 03, 08, 13, 22, 27 | 1 | 1 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-12 | 01, 02, 06, 11, 15, 31 | 1 | 3 | turifamax.com+deultimominuto.com+lotodatard.com |
+| 2025-11-15 | 12, 14, 20, 22, 28, 31 | 2 | 8 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-19 | 13, 18, 19, 23, 31, 37 | 6 | 12 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-22 | 07, 10, 12, 18, 21, 26 | 2 | 4 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-26 | 01, 05, 10, 11, 28, 35 | 9 | 12 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-11-29 | 03, 04, 21, 25, 26, 27 | 5 | 1 | elnumerodehoy.com+turifamax.com+lotodatard.com |
+| 2025-12-03 | 05, 08, 19, 21, 26, 32 | 6 | 12 | elnumerodehoy.com+turifamax.com+deultimominuto.com+lotodatard.com |
+| 2025-12-06 | 03, 07, 17, 33, 37, 39 | 4 | 4 | elnumerodehoy.com+deultimominuto.com+lotodatard.com |
+| 2025-12-10 | 04, 12, 13, 23, 24, 38 | 8 | 1 | elnumerodehoy.com + turifamax |
+| 2025-12-13 | 09, 10, 23, 24, 31, 33 | 4 | 15 | elnumerodehoy.com + turifamax |
+| 2025-12-17 | 01, 02, 15, 29, 34, 40 | 12 | 12 | elnumerodehoy.com + premios.do |
+| 2025-12-20 | 09, 20, 28, 31, 35, 40 | 7 | 6 | elnumerodehoy.com + premios.do |
+| 2025-12-27 | 02, 10, 13, 15, 22, 30 | 11 | 5 | elnumerodehoy.com + turifamax |
+| 2026-01-03 | 22, 24, 28, 35, 39, 40 | 5 | 2 | elnumerodehoy.com + loteriasdominicanahoy |
+| 2026-01-07 | 07, 12, 13, 19, 28, 29 | 10 | 13 | elnumerodehoy.com + turifamax |
+| 2026-01-10 | 02, 03, 14, 17, 24, 35 | 12 | 5 | loteriasdominicanahoy + lotodatard.com |
+| 2026-01-14 | 04, 11, 19, 22, 31, 39 | 12 | 8 | elnumerodehoy.com + turifamax |
+| 2026-01-17 | 04, 13, 15, 23, 26, 29 | 6 | 14 | loterianacional.com.do + lotodatard.com |
+| 2026-01-21 | 01, 03, 06, 09, 25, 37 | 12 | 2 | loterianacional.com.do + lotodatard.com |
+| 2026-01-24 | 01, 08, 11, 20, 22, 38 | 6 | 14 | loterianacional.com.do + lotodatard.com |
+| 2026-01-28 | 01, 07, 08, 15, 35, 40 | 7 | 5 | loterianacional.com.do + lotodatard.com |
+| 2026-01-31 | 04, 09, 10, 18, 32, 38 | 12 | 1 | loterianacional.com.do + lotodatard.com |
+| 2026-02-04 | 02, 03, 04, 06, 20, 37 | 5 | 1 | loterianacional.com.do + lotodatard.com |
+| 2026-02-07 | 14, 22, 27, 38, 39, 40 | 11 | 10 | loterianacional.com.do + lotodatard.com |
+| 2026-02-11 | 04, 07, 08, 16, 21, 30 | 10 | 4 | loterianacional.com.do + lotodatard.com |
+| 2026-02-14 | 10, 20, 25, 29, 32, 37 | 6 | 3 | loterianacional.com.do + lotodatard.com |
+| 2026-02-18 | 10, 14, 26, 29, 32, 36 | 11 | 12 | loterianacional.com.do + lotodatard.com |
+| 2026-02-21 | 08, 10, 14, 17, 25, 36 | 10 | 8 | loterianacional.com.do + lotodatard.com |
+| 2026-02-25 | 01, 07, 10, 15, 33, 35 | 8 | 12 | loterianacional.com.do + lotodatard.com |
+| 2026-02-28 | 17, 20, 28, 30, 36, 39 | 8 | 8 | loterianacional.com.do + lotodatard.com |
+| 2026-03-04 | 03, 04, 19, 21, 22, 29 | 7 | 10 | loterianacional.com.do + lotodatard.com |
+| 2026-03-07 | 07, 10, 12, 34, 38, 39 | 3 | 13 | loterianacional.com.do + lotodatard.com |
+| 2026-03-11 | 01, 04, 13, 26, 37, 40 | 12 | 1 | loterianacional.com.do + lotodatard.com |
+| 2026-03-14 | 02, 07, 16, 24, 32, 39 | 12 | 11 | loterianacional.com.do + lotodatard.com |
+| 2026-03-18 | 02, 12, 15, 21, 23, 28 | 7 | 10 | loterianacional.com.do + lotodatard.com |
+| 2026-03-21 | 07, 08, 16, 17, 21, 39 | 10 | 7 | loterianacional.com.do + lotodatard.com |
+| 2026-03-25 | 10, 14, 15, 20, 22, 35 | 4 | 5 | loterianacional.com.do + lotodatard.com |
+| 2026-03-28 | 09, 10, 19, 27, 30, 32 | 12 | 2 | loterianacional.com.do + lotodatard.com |
+| 2026-04-01 | 11, 13, 15, 21, 30, 40 | 1 | 1 | loterianacional.com.do |
+| 2026-04-04 | 13, 20, 22, 30, 32, 35 | 3 | 5 | loterianacional.com.do |
+| 2026-04-08 | 02, 14, 28, 29, 31, 33 | 12 | 1 | loterianacional.com.do |
+| 2026-04-11 | 02, 05, 11, 31, 34, 39 | 8 | 13 | loterianacional.com.do |
+| 2026-04-15 | 11, 15, 17, 23, 29, 35 | 12 | 3 | loterianacional.com.do |
+| 2026-04-18 | 02, 07, 14, 24, 32, 35 | 1 | 14 | loterianacional.com.do |
+| 2026-04-22 | 02, 06, 09, 21, 22, 24 | 10 | 14 | loterianacional.com.do |
+| 2026-04-25 | 01, 13, 14, 15, 25, 30 | 11 | 10 | loterianacional.com.do |
+| 2026-04-29 | 02, 09, 12, 15, 26, 32 | 1 | 1 | loterianacional.com.do |
+| 2026-05-02 | 06, 13, 17, 21, 29, 35 | 2 | 12 | loterianacional.com.do |
+| 2026-05-06 | 02, 03, 08, 10, 13, 19 | 4 | 10 | loterianacional.com.do |
+| 2026-05-09 | 01, 04, 27, 28, 30, 36 | 1 | 8 | loterianacional.com.do |
+| 2026-05-13 | 04, 10, 25, 26, 33, 34 | 10 | 2 | loterianacional.com.do |
+| 2026-05-16 | 03, 14, 18, 20, 29, 32 | 9 | 12 | loterianacional.com.do |
+| 2026-05-20 | 01, 10, 14, 22, 30, 33 | 5 | 13 | loterianacional.com.do |
+| 2026-05-23 | 02, 05, 10, 29, 30, 38 | 2 | 8 | loterianacional.com.do |
+| 2026-05-27 | 02, 10, 15, 22, 34, 40 | 9 | 3 | loterianacional.com.do |
+| 2026-05-30 | 01, 14, 18, 29, 32, 34 | 10 | 3 | loterianacional.com.do + telodije.club |
+| 2026-06-03 | 02, 23, 29, 32, 36, 38 | 6 | 4 | loterianacional.com.do |
+| 2026-06-06 | 07, 14, 24, 25, 35, 36 | 8 | 15 | loterianacional.com.do |
+| 2026-06-10 | 06, 12, 18, 22, 29, 39 | 10 | 9 | loterianacional.com.do |
+| 2026-06-13 | 09, 18, 19, 25, 36, 38 | 3 | 15 | revistamercado.do + telodije.club |
+| 2026-06-17 | 22, 26, 30, 36, 38, 39 | 5 | 11 | telodije.club + safrareport.com + revistamercado.do |
+| 2026-06-20 | 01, 07, 17, 20, 23, 34 | 5 | 14 | telodije.club + safrareport.com |
+| 2026-06-24 | 03, 20, 28, 29, 30, 34 | 10 | 5 | revistamercado.do + telodije.club |
+| 2026-06-27 | 03, 05, 06, 10, 13, 35 | 7 | 11 | loterianacional.com.do + telodije.club |
+| 2026-07-01 | 06, 07, 14, 24, 33, 34 | 5 | 13 | loterianacional.com.do + revistamercado.do |
+| 2026-07-04 | 02, 06, 10, 25, 27, 35 | 6 | 6 | loterianacional.com.do |
+| 2026-07-08 | 09, 11, 13, 32, 36, 37 | 3 | 13 | loterianacional.com.do |
+| 2026-07-11 | 08, 20, 21, 25, 28, 39 | 12 | 12 | loterianacional.com.do + loteriashoy.net |
+| 2026-07-15 | 08, 15, 16, 24, 31, 37 | 3 | 11 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-07-18 | 04, 05, 14, 15, 22, 23 | 1 | 9 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-07-22 | 13, 19, 20, 22, 27, 39 | 3 | 1 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-07-25 | 03, 10, 12, 21, 26, 39 | 10 | 15 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-07-29 | 02, 12, 16, 25, 33, 35 | 3 | 15 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-01 | 07, 14, 16, 21, 27, 29 | 1 | 3 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-05 | 09, 10, 24, 32, 35, 37 | 1 | 13 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-08 | 02, 09, 15, 26, 29, 31 | 8 | 8 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-12 | 26, 32, 35, 37, 38, 39 | 6 | 6 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-15 | 04, 06, 10, 15, 23, 24 | 9 | 15 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-19 | 05, 10, 14, 19, 23, 30 | 7 | 3 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-22 | 11, 14, 17, 19, 28, 40 | 7 | 13 | labanca.do + elnumerodehoy.com + revistamercado.do |
+| 2026-08-26 | 01, 05, 12, 16, 25, 27 | 7 | 4 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-08-29 | 10, 11, 17, 24, 25, 31 | 10 | 10 | labanca.do + elnumerodehoy.com + revistamercado.do |
+| 2026-09-02 | 02, 11, 14, 19, 28, 38 | 12 | 5 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-05 | 01, 03, 06, 20, 34, 35 | 5 | 11 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-09 | 03, 04, 18, 20, 22, 31 | 6 | 7 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-12 | 05, 08, 09, 21, 24, 28 | 3 | 3 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-16 | 04, 08, 13, 17, 19, 32 | 4 | 4 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-19 | 05, 13, 22, 36, 37, 38 | 5 | 2 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-23 | 06, 10, 14, 17, 22, 32 | 5 | 6 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-26 | 11, 26, 27, 31, 33, 39 | 7 | 3 | loterianacional.com.do + elnumerodehoy.com |
+| 2026-09-30 | 04, 06, 10, 31, 33, 38 | 12 | 15 | loterianacional.com.do + elnumerodehoy.com + labanca.do |
+| 2026-10-03 | 04, 12, 14, 17, 27, 37 | 1 | 1 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-07 | 09, 22, 25, 34, 36, 39 | 4 | 12 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-10 | 12, 20, 22, 26, 30, 40 | 1 | 7 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-14 | 11, 25, 29, 35, 36, 40 | 9 | 10 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-17 | 05, 07, 09, 26, 32, 38 | 12 | 7 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-21 | 09, 10, 17, 24, 29, 30 | 11 | 7 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-24 | 10, 18, 27, 29, 35, 39 | 10 | 15 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-28 | 13, 17, 18, 20, 28, 37 | 11 | 13 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-10-31 | 08, 11, 13, 14, 23, 38 | 2 | 9 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-04 | 10, 15, 26, 28, 34, 36 | 4 | 7 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-07 | 01, 08, 15, 20, 27, 35 | 3 | 4 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-11 | 03, 06, 07, 19, 24, 34 | 9 | 9 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-14 | 10, 20, 24, 27, 37, 39 | 11 | 4 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-18 | 01, 08, 09, 10, 26, 32 | 9 | 14 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-21 | 04, 12, 24, 26, 34, 35 | 8 | 5 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-25 | 03, 04, 11, 23, 35, 40 | 11 | 15 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-11-28 | 13, 15, 21, 22, 27, 28 | 3 | 15 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-12-02 | 02, 11, 19, 22, 29, 40 | 4 | 3 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-12-05 | 05, 09, 18, 21, 24, 31 | 6 | 13 | elnumerodehoy.com + loterianacional.com.do |
+| 2026-12-09 | 11, 21, 29, 35, 36, 39 | 9 | 1 | elnumerodehoy.com + loterianacional.com.do |
