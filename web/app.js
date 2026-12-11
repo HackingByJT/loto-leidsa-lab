@@ -43,8 +43,125 @@
     if (p < 0.01) return p.toFixed(6) + '%';
     return p.toFixed(3) + '%';
   }
-  function ballsHtml(nums) {
-    return nums.map(function (x) { return '<span class="ball">' + x + '</span>'; }).join('');
+  function ballsHtml(nums, hits) {
+    return nums.map(function (x) {
+      var cls = hits && hits.indexOf(x) >= 0 ? 'ball hit' : 'ball';
+      return '<span class="' + cls + '">' + x + '</span>';
+    }).join('');
+  }
+  function escapeHtml(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDec(x, digits) { return x.toFixed(digits).replace('.', ','); }
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+    'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function parseIsoDate(iso) { // 'YYYY-MM-DD' como fecha UTC (sin zona)
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
+  }
+  function isoOf(dateUtc) { return dateUtc.toISOString().slice(0, 10); }
+  function fechaLarga(iso) {
+    var d = parseIsoDate(iso);
+    if (!d) return iso;
+    return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] +
+      ' de ' + d.getUTCFullYear();
+  }
+  function fechaCorta(iso) {
+    var d = parseIsoDate(iso);
+    if (!d) return iso;
+    return d.getUTCDate() + ' ' + MESES_CORTOS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
+  // Chi-cuadrado de uniformidad y p-valor exacto vía gamma incompleta regularizada.
+  function logGamma(x) { // Lanczos
+    var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+      771.32342877765313, -176.61502916214059, 12.507343278686905,
+      -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (x < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * x)) - logGamma(1 - x);
+    x -= 1;
+    var a = c[0], t = x + 7.5;
+    for (var i = 1; i < 9; i++) a += c[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+  function gammaincc(a, x) { // Q(a,x) = Gamma(a,x)/Gamma(a), serie / fracción continua
+    if (x < 0 || a <= 0) return NaN;
+    if (x === 0) return 1;
+    var gln = logGamma(a), i, sum, del, ap;
+    if (x < a + 1) { // serie para P(a,x); Q = 1 - P
+      ap = a; sum = 1 / a; del = sum;
+      for (i = 0; i < 1000; i++) {
+        ap += 1; del *= x / ap; sum += del;
+        if (Math.abs(del) < Math.abs(sum) * 1e-15) break;
+      }
+      return 1 - sum * Math.exp(-x + a * Math.log(x) - gln);
+    }
+    var tiny = 1e-300, b = x + 1 - a, c = 1 / tiny, d = 1 / b, h = d;
+    for (i = 1; i < 1000; i++) { // fracción continua para Q(a,x)
+      var an = -i * (i - a);
+      b += 2; d = an * d + b; if (Math.abs(d) < tiny) d = tiny;
+      c = b + an / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; del = d * c; h *= del;
+      if (Math.abs(del - 1) < 1e-15) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - gln) * h;
+  }
+  function chiSquare() {
+    if (!total) return { chi2: NaN, df: 39, p: NaN };
+    var chi2 = 0;
+    for (var n = 1; n <= 40; n++) chi2 += Math.pow(freq[n] - expected, 2) / expected;
+    return { chi2: chi2, df: 39, p: gammaincc(39 / 2, chi2 / 2) };
+  }
+
+  // Próximo sorteo: miércoles (3) y sábado (6) 20:55 America/Santo_Domingo.
+  // Rep. Dom. es UTC-4 todo el año (sin horario de verano): aritmética UTC pura.
+  var AST_OFFSET_MS = 4 * 3600000;
+  function nextDrawDate(now) {
+    var nowMs = now === undefined ? Date.now()
+      : (now instanceof Date ? now.getTime() : new Date(now).getTime());
+    var astWall = nowMs - AST_OFFSET_MS; // hora de pared AST leída con campos UTC
+    var wall = new Date(astWall);
+    var midnight = Date.UTC(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate());
+    for (var offset = 0; offset <= 7; offset++) {
+      var dayMs = midnight + offset * 86400000;
+      var dow = new Date(dayMs).getUTCDay();
+      if (dow !== 3 && dow !== 6) continue;
+      var candidateWall = dayMs + (20 * 60 + 55) * 60000; // 20:55 AST
+      if (candidateWall > astWall) return new Date(candidateWall + AST_OFFSET_MS);
+    }
+    return null; // inalcanzable: siempre hay mié/sáb en 7 días
+  }
+  function fechaSorteoLarga(date) { // fecha AST de un instante, en español
+    var wall = new Date(date.getTime() - AST_OFFSET_MS);
+    return DIAS[wall.getUTCDay()] + ' ' + wall.getUTCDate() + ' de ' +
+      MESES[wall.getUTCMonth()] + ' de ' + wall.getUTCFullYear();
+  }
+
+  // Boleto compartido por URL: ?boleto=2,3,10,20,22,35
+  function parseBoletoParam(search) {
+    var raw = null;
+    if (typeof URLSearchParams !== 'undefined') {
+      raw = new URLSearchParams(search || '').get('boleto');
+    } else {
+      var m = /[?&]boleto=([^&]*)/.exec(search || '');
+      raw = m ? decodeURIComponent(m[1]) : null;
+    }
+    if (raw === null) return null;
+    var parts = raw.split(/[,;\s]+/).filter(function (x) { return x !== ''; });
+    var nums = parts.map(function (x) { return /^\d+$/.test(x) ? Number(x) : NaN; });
+    if (nums.length !== 6 || nums.some(function (x) { return !Number.isInteger(x) || x < 1 || x > 40; }) ||
+        new Set(nums).size !== 6) {
+      return { error: 'El boleto del enlace no es válido: deben ser 6 números distintos entre 1 y 40.' };
+    }
+    return { numeros: nums.slice().sort(function (a, b) { return a - b; }) };
+  }
+  function buildShareUrl(nums, base) {
+    var url = base;
+    if (!url && typeof location !== 'undefined') url = location.origin + location.pathname;
+    return url + '?boleto=' + nums.slice().sort(function (a, b) { return a - b; }).join(',') + '#analizador';
   }
 
   // Boleto sugerido: 6 más frecuentes históricos (misma probabilidad que todos)
@@ -54,6 +171,48 @@
     el('boleto-sugerido').innerHTML = ballsHtml(sugerido) +
       ' <span class="small">(' + sugerido.join(', ') + ' — 6/6 = 0,000026%, igual que cualquier boleto)</span>';
   }
+  // Titulares derivados de data.js (nada de conteos fijos en el HTML)
+  (function fillHeadlines() {
+    if (!total) return;
+    var first = draws[0], last = draws[total - 1];
+    var setText = function (id, text) { if (el(id)) el(id).textContent = text; };
+    setText('periodo', fechaLarga(first.fecha).replace(/^\S+ /, '') + ' a ' +
+      fechaLarga(last.fecha).replace(/^\S+ /, ''));
+    setText('analizador-total', total);
+    setText('todos-total', total);
+    setText('frecuencia-esperada', fmtDec(expected, 2));
+    setText('sugerido-periodo', first.fecha.slice(0, 4) + '–' + last.fecha.slice(0, 4));
+    setText('simulador-boleto', sugerido.join(', '));
+    setText('formula-frecuencia', total + ' × 0,15 = ' + fmtDec(expected, 2) + ' veces');
+    var chi = chiSquare();
+    var chiText = 'χ² = ' + fmtDec(chi.chi2, 2) + ', ' + chi.df + ' gl, p = ' + fmtDec(chi.p, 3);
+    setText('chi-cuadrado', chiText);
+    setText('formula-chi', chiText + ' (p calculado con la gamma incompleta regularizada)');
+    // Fechas esperadas mié/sáb entre el primer y el último sorteo
+    var have = {};
+    draws.forEach(function (d) { have[d.fecha] = true; });
+    var missing = [], expectedCount = 0;
+    var cursor = parseIsoDate(first.fecha), end = parseIsoDate(last.fecha);
+    while (cursor <= end) {
+      var dow = cursor.getUTCDay();
+      if (dow === 3 || dow === 6) {
+        expectedCount++;
+        if (!have[isoOf(cursor)]) missing.push(fechaCorta(isoOf(cursor)));
+      }
+      cursor = new Date(cursor.getTime() + 86400000);
+    }
+    setText('sorteos-esperados', expectedCount);
+    setText('cobertura-pct', fmtDec(total / expectedCount * 100, 1) + '%');
+    setText('fechas-sin-sorteo', missing.length ? missing.join(', ') : 'ninguna');
+    var pad2 = function (x) { return x === null || x === undefined ? '—' : (x < 10 ? '0' + x : '' + x); };
+    setText('ultimo-sorteo', 'Último sorteo del dataset: ' + fechaLarga(last.fecha) + ' — ' +
+      last.numeros.join(', ') + ' · Más ' + pad2(last.mas) + ' · Súper Más ' + pad2(last.supermas) + '.');
+    var fechaInput = el('fecha');
+    if (fechaInput) {
+      fechaInput.min = first.fecha; fechaInput.max = last.fecha; fechaInput.value = last.fecha;
+    }
+  })();
+
   function randomTicket() {
     var pool = []; for (var i = 1; i <= 40; i++) pool.push(i);
     for (var j = pool.length - 1; j > 0; j--) {
@@ -147,11 +306,263 @@
       'su probabilidad en el próximo sorteo (6/6 = 0,000026%).</p>';
     return html;
   }
+  var lastAnalysis = null;
+  function readTicketInputs() {
+    var inputs = document.querySelectorAll('.boleto-num'), nums = [];
+    for (var i = 0; i < inputs.length; i++)
+      nums.push(inputs[i].value === '' ? NaN : Number(inputs[i].value));
+    return nums;
+  }
+  function setTicketInputs(nums) {
+    var inputs = document.querySelectorAll('.boleto-num');
+    for (var i = 0; i < inputs.length && i < nums.length; i++) inputs[i].value = nums[i];
+  }
+  function runAnalysis(nums) {
+    var res = analyzeTicket(nums);
+    lastAnalysis = res.error ? null : res;
+    if (el('resultado-analisis')) el('resultado-analisis').innerHTML = renderAnalysis(res);
+    return res;
+  }
   if (el('analizar-boleto')) {
     el('analizar-boleto').addEventListener('click', function () {
-      var inputs = document.querySelectorAll('.boleto-num'), nums = [];
-      for (var i = 0; i < inputs.length; i++) nums.push(inputs[i].value === '' ? NaN : Number(inputs[i].value));
-      el('resultado-analisis').innerHTML = renderAnalysis(analyzeTicket(nums));
+      runAnalysis(readTicketInputs());
+    });
+  }
+
+  // Compartir / copiar (con degradación elegante si no hay portapapeles)
+  function setFeedback(id, msg, isError) {
+    var box = el(id);
+    if (!box) return;
+    box.textContent = msg;
+    box.className = 'feedback' + (isError ? ' error' : ' ok');
+  }
+  function copyText(text, feedbackId, okMsg) {
+    var done = function () { setFeedback(feedbackId, okMsg, false); };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+      } catch (e) { /* sigue al prompt */ }
+      if (typeof prompt !== 'undefined') {
+        prompt('Copia este texto:', text);
+        setFeedback(feedbackId, 'Copia el texto del cuadro que se abrió.', false);
+      } else {
+        setFeedback(feedbackId, 'No se pudo copiar automáticamente en este navegador.', true);
+      }
+    };
+    if (typeof navigator !== 'undefined' && navigator.clipboard &&
+        navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+  function analysisSummaryText(res, url) {
+    return 'LotoLeidsa Lab — análisis histórico de mi boleto\n' +
+      'Boleto: ' + res.numeros.join(', ') + '\n' +
+      'Suma: ' + res.suma + ' · Pares: ' + res.pares + ', impares: ' + res.impares + '\n' +
+      'Mejor coincidencia histórica: ' + res.bestMatch + ' aciertos en ' + res.total + ' sorteos' +
+      (res.exactDates.length ? ' (salió completo el ' + res.exactDates.join(', ') + ')' :
+        ' (nunca salió completo en el dataset)') + '\n' +
+      'Probabilidad exacta de 6/6: 1 en 3.838.380 (0,000026%), igual que cualquier boleto.\n' +
+      'Historia, no pronóstico: el pasado no cambia la probabilidad del próximo sorteo.\n' +
+      (url || buildShareUrl(res.numeros));
+  }
+  if (el('compartir-boleto')) {
+    el('compartir-boleto').addEventListener('click', function () {
+      var res = analyzeTicket(readTicketInputs());
+      if (res.error) {
+        setFeedback('compartir-feedback', '⚠️ ' + res.error + ' Completa el boleto antes de compartirlo.', true);
+        return;
+      }
+      copyText(buildShareUrl(res.numeros), 'compartir-feedback',
+        '✅ Enlace copiado: quien lo abra verá este boleto analizado. Misma probabilidad que cualquier boleto.');
+    });
+  }
+  if (el('copiar-analisis')) {
+    el('copiar-analisis').addEventListener('click', function () {
+      var res = lastAnalysis || runAnalysis(readTicketInputs());
+      if (!res || res.error) {
+        setFeedback('compartir-feedback', '⚠️ Introduce primero un boleto válido de 6 números distintos (1–40).', true);
+        return;
+      }
+      copyText(analysisSummaryText(res), 'compartir-feedback', '✅ Análisis copiado en texto plano.');
+    });
+  }
+  // Boleto recibido por enlace (?boleto=...): rellenar y analizar al cargar
+  if (typeof location !== 'undefined' && location.search) {
+    var fromUrl = parseBoletoParam(location.search);
+    if (fromUrl && fromUrl.error) {
+      setFeedback('compartir-feedback', '⚠️ ' + fromUrl.error, true);
+    } else if (fromUrl) {
+      setTicketInputs(fromUrl.numeros);
+      runAnalysis(fromUrl.numeros);
+      setFeedback('compartir-feedback',
+        'Boleto cargado desde el enlace y analizado abajo. Historia, no pronóstico: 6/6 = 1 en 3.838.380.', false);
+    }
+  }
+
+  // Boletos guardados en localStorage (solo este navegador, orden de inserción)
+  var STORAGE_KEY = 'lotoleidsa.tickets.v1';
+  var MAX_SAVED = 50;
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (t) {
+        return t && typeof t.name === 'string' && Array.isArray(t.numeros) &&
+          !analyzeTicket(t.numeros).error;
+      }).map(function (t) {
+        return { name: t.name.slice(0, 60),
+          numeros: t.numeros.slice().sort(function (a, b) { return a - b; }) };
+      });
+    } catch (e) { return null; } // null = almacenamiento no disponible
+  }
+  function persistSaved(list) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); return true; }
+    catch (e) { return false; }
+  }
+  function ticketSummary(nums) { // descriptivo; ningún boleto tiene ventaja
+    var sum = 0, evens = 0, freqSum = 0, best = 0;
+    nums.forEach(function (x) {
+      sum += x; if (x % 2 === 0) evens++; freqSum += freq[x];
+    });
+    draws.forEach(function (d) {
+      var h = nums.filter(function (x) { return d.numeros.indexOf(x) >= 0; }).length;
+      if (h > best) best = h;
+    });
+    return { suma: sum, pares: evens, frecuenciaMedia: freqSum / 6,
+      mejorCoincidencia: best, aciertosEsperados: 0.90 };
+  }
+  function renderSaved() {
+    var list = loadSaved();
+    var ul = el('lista-guardados'), comp = el('comparacion-guardados');
+    if (!ul || !comp) return;
+    if (list === null) {
+      ul.innerHTML = '';
+      comp.innerHTML = '<p class="small">El almacenamiento local no está disponible en este ' +
+        'navegador (p. ej. modo privado), así que no se pueden guardar boletos.</p>';
+      return;
+    }
+    if (!list.length) {
+      ul.innerHTML = '<li class="small">Todavía no has guardado ningún boleto.</li>';
+      comp.innerHTML = '';
+      return;
+    }
+    ul.innerHTML = list.map(function (t, i) {
+      return '<li><strong>' + escapeHtml(t.name) + '</strong> ' + ballsHtml(t.numeros) +
+        ' <span class="small">(' + t.numeros.join(', ') + ')</span>' +
+        ' <button type="button" class="secondary" data-accion="cargar" data-indice="' + i +
+        '" aria-label="Cargar y analizar el boleto ' + escapeHtml(t.name) + '">Cargar</button>' +
+        ' <button type="button" class="secondary" data-accion="borrar" data-indice="' + i +
+        '" aria-label="Borrar el boleto guardado ' + escapeHtml(t.name) + '">Borrar</button></li>';
+    }).join('');
+    comp.innerHTML = '<h4>Comparación descriptiva (sin ranking: ninguno tiene más probabilidad)</h4>' +
+      '<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Números</th><th>Suma</th>' +
+      '<th>Pares</th><th>Frecuencia media histórica</th><th>Mejor coincidencia histórica</th>' +
+      '<th>Aciertos esperados/sorteo</th></tr></thead><tbody>' +
+      list.map(function (t) {
+        var s = ticketSummary(t.numeros);
+        return '<tr><td>' + escapeHtml(t.name) + '</td><td>' + t.numeros.join(', ') +
+          '</td><td>' + s.suma + '</td><td>' + s.pares + '</td><td>' +
+          fmtDec(s.frecuenciaMedia, 1) + ' veces</td><td>' + s.mejorCoincidencia +
+          '</td><td>0,90</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="small">Todos tienen la misma probabilidad exacta: 6/6 = 1 en 3.838.380. ' +
+      'Las diferencias de la tabla son solo historia.</p>';
+  }
+  if (el('guardar-boleto')) {
+    el('guardar-boleto').addEventListener('click', function () {
+      var res = analyzeTicket(readTicketInputs());
+      if (res.error) {
+        setFeedback('guardados-feedback', '⚠️ ' + res.error + ' Completa el boleto antes de guardarlo.', true);
+        return;
+      }
+      var list = loadSaved();
+      if (list === null) {
+        setFeedback('guardados-feedback',
+          '⚠️ El almacenamiento local no está disponible (p. ej. modo privado); no se pudo guardar.', true);
+        return;
+      }
+      if (list.length >= MAX_SAVED) {
+        setFeedback('guardados-feedback', '⚠️ Ya tienes ' + MAX_SAVED + ' boletos guardados; borra alguno primero.', true);
+        return;
+      }
+      var name = el('nombre-boleto') ? el('nombre-boleto').value.trim().slice(0, 60) : '';
+      if (!name) name = 'Boleto ' + (list.length + 1);
+      list.push({ name: name, numeros: res.numeros });
+      if (!persistSaved(list)) {
+        setFeedback('guardados-feedback', '⚠️ No se pudo guardar (almacenamiento no disponible o lleno).', true);
+        return;
+      }
+      if (el('nombre-boleto')) el('nombre-boleto').value = '';
+      renderSaved();
+      setFeedback('guardados-feedback', '✅ Guardado «' + name + '» en este navegador. ' +
+        'Recuerda: misma probabilidad que cualquier boleto (6/6 = 1 en 3.838.380).', false);
+    });
+  }
+  if (el('lista-guardados')) {
+    el('lista-guardados').addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('button[data-accion]') : null;
+      if (!btn) return;
+      var list = loadSaved() || [];
+      var idx = Number(btn.getAttribute('data-indice'));
+      var ticket = list[idx];
+      if (!ticket) return;
+      if (btn.getAttribute('data-accion') === 'cargar') {
+        setTicketInputs(ticket.numeros);
+        runAnalysis(ticket.numeros);
+        setFeedback('guardados-feedback', 'Boleto «' + ticket.name + '» cargado y analizado arriba.', false);
+        if (el('analizador') && el('analizador').scrollIntoView)
+          el('analizador').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (btn.getAttribute('data-accion') === 'borrar') {
+        list.splice(idx, 1);
+        if (persistSaved(list)) {
+          renderSaved();
+          setFeedback('guardados-feedback', 'Boleto «' + ticket.name + '» borrado.', false);
+        } else {
+          setFeedback('guardados-feedback', '⚠️ No se pudo borrar (almacenamiento no disponible).', true);
+        }
+      }
+    });
+  }
+  renderSaved();
+
+  // Comprobar el boleto actual contra un sorteo concreto del dataset
+  var fechaSelect = el('fecha-comprobar');
+  if (fechaSelect) {
+    fechaSelect.innerHTML = draws.slice().reverse().map(function (d) {
+      return '<option value="' + d.fecha + '">' + d.fecha + ' — ' + d.numeros.join(', ') + '</option>';
+    }).join('');
+  }
+  if (el('comprobar-fecha')) {
+    el('comprobar-fecha').addEventListener('click', function () {
+      var box = el('resultado-comprobacion');
+      var res = analyzeTicket(readTicketInputs());
+      if (res.error) {
+        box.innerHTML = '<p class="error">⚠️ ' + res.error + ' Completa el boleto antes de comprobarlo.</p>';
+        return;
+      }
+      var fecha = fechaSelect ? fechaSelect.value : '';
+      var draw = draws.find(function (d) { return d.fecha === fecha; });
+      if (!draw) {
+        box.innerHTML = '<p class="error">⚠️ No hay sorteo registrado el ' + escapeHtml(fecha) + ' en este dataset.</p>';
+        return;
+      }
+      var hits = res.numeros.filter(function (x) { return draw.numeros.indexOf(x) >= 0; });
+      box.innerHTML = '<p><strong>' + fechaLarga(draw.fecha) + ':</strong> ' +
+        ballsHtml(draw.numeros, hits) + ' · Más ' +
+        (draw.mas === null ? '—' : draw.mas) + ' · Súper Más ' +
+        (draw.supermas === null ? '—' : draw.supermas) + '</p>' +
+        '<p>Tu boleto (' + res.numeros.join(', ') + ') habría tenido <strong>' + hits.length +
+        ' acierto(s)</strong>' + (hits.length ? ': ' + hits.join(', ') : '') + '.</p>' +
+        '<p class="small">Historia, no pronóstico: ese resultado pasado no cambia tu ' +
+        'probabilidad en el próximo sorteo (6/6 = 1 en 3.838.380, igual que cualquier boleto).</p>';
     });
   }
 
@@ -178,7 +589,8 @@
           'probabilidad de pegar los 6 = <strong>' + fmtPct(res.probabilidadPct) + '</strong> ' +
           '(1 en ' + fmtInt(res.unoEn) + '), costo <strong>RD$' + fmtInt(res.costo) + '</strong>. ' +
           'Es la misma probabilidad por boleto para cualquier combinación: ' +
-          'solo sube comprando más combinaciones distintas.</p>';
+          'solo sube comprando más combinaciones distintas. ' +
+          '(Costo asumiendo RD$50 por boleto; verifica el precio actual.)</p>';
     });
   }
 
@@ -226,16 +638,16 @@
   // Rankings
   var calientes = stats.slice().sort(function (a, b) { return b.veces - a.veces || a.n - b.n; }).slice(0, 5);
   var frios = stats.slice().sort(function (a, b) { return a.veces - b.veces || a.n - b.n; }).slice(0, 5);
-  el('top-calientes').innerHTML = calientes.map(function (s) {
+  if (el('top-calientes')) el('top-calientes').innerHTML = calientes.map(function (s) {
     return '<li><strong>' + s.n + '</strong> — ' + s.veces + ' veces (' + s.pct.toFixed(1) + '% de los sorteos)</li>';
   }).join('');
-  el('top-frios').innerHTML = frios.map(function (s) {
+  if (el('top-frios')) el('top-frios').innerHTML = frios.map(function (s) {
     return '<li><strong>' + s.n + '</strong> — ' + s.veces + ' veces (' + s.pct.toFixed(1) + '% de los sorteos)</li>';
   }).join('');
 
   // Tabla de frecuencia
   var maxFreq = Math.max.apply(null, stats.map(function (s) { return s.veces; }));
-  el('tabla-frecuencia').querySelector('tbody').innerHTML = stats.map(function (s) {
+  if (el('tabla-frecuencia')) el('tabla-frecuencia').querySelector('tbody').innerHTML = stats.map(function (s) {
     var w = Math.round(s.veces / maxFreq * 100);
     return '<tr><td><strong>' + s.n + '</strong></td><td>' + s.veces + '</td><td>' +
       s.pct.toFixed(1) + '%</td><td>' + (s.desv >= 0 ? '+' : '') + s.desv.toFixed(1) +
@@ -268,7 +680,7 @@
   }
 
   // Tabla de todos los sorteos (más reciente primero)
-  el('tabla-sorteos').querySelector('tbody').innerHTML = draws.slice().reverse().map(function (d) {
+  if (el('tabla-sorteos')) el('tabla-sorteos').querySelector('tbody').innerHTML = draws.slice().reverse().map(function (d) {
     return '<tr><td>' + d.fecha + '</td><td>' + ballsHtml(d.numeros) + '</td><td>' +
       (d.mas === null ? '—' : d.mas) + '</td><td>' + (d.supermas === null ? '—' : d.supermas) + '</td></tr>';
   }).join('');
@@ -280,23 +692,24 @@
     el('resultado-busqueda').innerHTML = d
       ? '<strong>' + d.fecha + ':</strong> ' + d.numeros.join(', ') + ' · Más ' +
         (d.mas === null ? '—' : d.mas) + ' · Súper Más ' + (d.supermas === null ? '—' : d.supermas)
-      : 'No hay sorteo registrado el ' + f + ' en este dataset (3 ene 2024 – 9 dic 2026).';
+      : 'No hay sorteo registrado el ' + f + ' en este dataset' +
+        (total ? ' (' + fechaCorta(draws[0].fecha) + ' – ' + fechaCorta(draws[total - 1].fecha) + ').' : '.');
   }
-  el('buscar').addEventListener('click', buscar);
+  if (el('buscar')) el('buscar').addEventListener('click', buscar);
 
-  // Cuenta atrás al próximo sorteo: sábado 12 dic 2026, 20:55 America/Santo_Domingo (UTC-4)
-  var target = new Date('2026-12-12T20:55:00-04:00').getTime();
+  // Cuenta atrás dinámica: próximo mié/sáb 20:55 America/Santo_Domingo (UTC-4).
+  // Al pasar un sorteo, nextDrawDate salta automáticamente al siguiente.
   function tick() {
-    var diff = target - Date.now(), box = el('countdown');
+    var box = el('countdown');
     if (!box) return;
-    if (diff <= 0) {
-      box.textContent = 'El sorteo del sábado 12 de diciembre de 2026, 8:55 p. m., ya pasó o está en curso. Consulta el resultado oficial de Leidsa.';
-      return;
-    }
+    var now = new Date();
+    var target = nextDrawDate(now);
+    var diff = target.getTime() - now.getTime();
     var dias = Math.floor(diff / 86400000), horas = Math.floor(diff % 86400000 / 3600000);
     var mins = Math.floor(diff % 3600000 / 60000), segs = Math.floor(diff % 60000 / 1000);
-    box.textContent = 'Próximo sorteo: sábado 12 de diciembre de 2026, 8:55 p. m. (hora de Rep. Dom.) — faltan ' +
-      dias + ' días, ' + horas + ' h, ' + mins + ' min, ' + segs + ' s.';
+    box.textContent = 'Próximo sorteo: ' + fechaSorteoLarga(target) +
+      ', 8:55 p. m. (hora de Rep. Dom.) — faltan ' +
+      dias + (dias === 1 ? ' día, ' : ' días, ') + horas + ' h, ' + mins + ' min, ' + segs + ' s.';
   }
   tick(); setInterval(tick, 1000);
 
@@ -305,6 +718,10 @@
     window.LotoLab = { analyzeTicket: analyzeTicket, probabilities: probabilities,
       randomTicket: randomTicket, sugerido: sugerido, total: total,
       multiTicketProbability: multiTicketProbability,
-      ticketsForProbability: ticketsForProbability, simulate: simulate };
+      ticketsForProbability: ticketsForProbability, simulate: simulate,
+      nextDrawDate: nextDrawDate, parseBoletoParam: parseBoletoParam,
+      buildShareUrl: buildShareUrl, analysisSummaryText: analysisSummaryText,
+      ticketSummary: ticketSummary, chiSquare: chiSquare, gammaincc: gammaincc,
+      STORAGE_KEY: STORAGE_KEY };
   }
 })();

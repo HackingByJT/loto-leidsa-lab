@@ -34,3 +34,21 @@ a { color:#0369a1; }
 #num-boletos { width:160px; text-align:center; }
 #formulas li { margin:6px 0; }
 code { background:#f1f5f9; padding:1px 5px; border-radius:4px; }
+
+/* v1.3.0: compartir, guardados y comprobación */
+.buttons-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.buttons-row label { font-weight:bold; }
+button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); padding:5px 10px; font-size:.9rem; }
+button.secondary:hover { background:#f1f5f9; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.feedback { min-height:1.2em; margin:6px 0; font-size:.95rem; }
+.feedback.ok { color:#166534; }
+.feedback.error { color:#b91c1c; font-weight:bold; }
+#nombre-boleto { width:200px; max-width:100%; }
+.saved-list { list-style:none; padding:0; margin:8px 0; }
+.saved-list li { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:6px 0; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.ball.hit { background:#166534; box-shadow:0 0 0 2px var(--gold); }
+select { font-size:1rem; padding:8px 10px; margin:4px 4px 4px 0; max-width:100%; }
+#fecha-comprobar { max-width:min(420px, 100%); }
+footer a { white-space:nowrap; }
+@media (max-width:640px) { footer a { white-space:normal; } }
