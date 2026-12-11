@@ -28,11 +28,13 @@ Incluye:
 
 - 🌐 **Plataforma web estática** (`web/`) — frecuencias, atrasos, buscador por
   fecha, todos los sorteos, backtests, **boleto sugerido con su probabilidad
-  real de éxito** y **analizador de boleto** (pon tus 6 números y mira su
-  historia). Sin dependencias externas ni build. Se publica en GitHub Pages.
+  real de éxito**, **analizador de boleto**, **análisis estadístico avanzado**,
+  **calculadora de probabilidad exacta**, **simulador Monte Carlo** y
+  **sección de fórmulas**. Sin dependencias externas ni build. GitHub Pages.
 - 🧠 **Skill para Claude Code y Codex** (`skills/loto-leidsa/SKILL.md`).
 - 🔌 **Plugin de Claude Code** (`.claude-plugin/`).
-- 🐍 **CLI reproducible** (`tools/analyze.py`, solo biblioteca estándar).
+- 🐍 **CLI reproducible** (`tools/analyze.py` + `tools/advanced.py`, solo
+  biblioteca estándar).
 - 📊 **Datos** (`data/`) — los 301 sorteos en CSV, con fuentes.
 
 ## Qué NO es
@@ -74,6 +76,15 @@ es decir, salir en el 15% de los sorteos.
   justo lo que se espera del azar.
 - Suma media por sorteo: 120,8 (esperada: 123,0). Pares/impares y
   pares de números: compatibles con el azar.
+- **Análisis avanzado (v1.2.0, `tools/advanced.py`):** solapamiento entre
+  sorteos consecutivos media 0,843 (esperada 0,900; p = 0,276); huecos entre
+  apariciones media 6,54 (esperada 6,67; KS p ≈ 0,388); miércoles vs. sábado
+  p permutación = 0,082; correlaciones anuales r = −0,28 / 0,05 / 0,07;
+  par más repetido 20-22 = 15 (percentil Monte Carlo 79,7); Más p = 0,713,
+  Súper Más p = 0,110; el 22 (z = +2,72, p = 0,0065) deja de ser
+  significativo tras Bonferroni (p = 0,261); Monte Carlo de 10.000 periodos:
+  χ² observado en percentil 68,1 y backtest caliente en percentil 85,0.
+  **Ninguna fórmula encuentra un patrón aprovechable.**
 
 El informe completo, sorteo por sorteo, está en
 [`docs/INFORME_LOTO_2024_2026.md`](docs/INFORME_LOTO_2024_2026.md).
@@ -116,6 +127,7 @@ cp skills/loto-leidsa/SKILL.md ~/.codex/skills/loto-leidsa/
 ```bash
 python3 tools/analyze.py
 python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
+python3 tools/advanced.py   # 10 pruebas avanzadas, ~25 s
 ```
 
 ## Estructura del repo
@@ -138,8 +150,8 @@ loto-leidsa-lab/
 │   └── assets/                Banner, logo y favicon para Pages
 ├── skills/loto-leidsa/SKILL.md
 ├── .claude/skills/loto-leidsa/SKILL.md
-├── .claude-plugin/            plugin.json + marketplace.json (v1.1.0)
-├── tools/                     analyze.py + README + ejemplo-salida.txt
+├── .claude-plugin/            plugin.json + marketplace.json (v1.2.0)
+├── tools/                     analyze.py + advanced.py + ejemplos
 ├── data/
 │   ├── loto_leidsa_2024-01-01_a_2026-12-09.csv
 │   └── README.md
