@@ -53,6 +53,15 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   probar 2026: caliente 0,98, fría 0,92, controles 0,87 y 1,01 (r = 0,10).
   Ninguna estrategia llegó a 5 ni 6 aciertos.
 - Suma media por sorteo: 120,8 (esperada 123,0).
+- Análisis avanzado (`tools/advanced.py`, v1.2.0): solapamiento consecutivo
+  media 0,843 (esperada 0,900; p = 0,276); huecos media 6,54 (esperada 6,67;
+  KS p ≈ 0,388); miércoles vs. sábado p permutación = 0,082; correlaciones
+  anuales r = −0,28 / 0,05 / 0,07; par máximo 20-22 = 15 (percentil Monte
+  Carlo 79,7); Más p = 0,713, Súper Más p = 0,110; 22 z = +2,72 deja de ser
+  significativo tras Bonferroni (p = 0,261); Monte Carlo 10.000 periodos:
+  χ² percentil 68,1, backtest caliente percentil 85,0. Sin patrón.
+- Probabilidad con n boletos distintos: P = n/3.838.380 (90% exige
+  3.454.542 boletos, RD$172.727.100 a RD$50).
 
 ## Procedimiento
 
@@ -66,7 +75,9 @@ Esto es **estadística histórica descriptiva, NO predicción**.
    combinación exacta salió alguna vez, mejor coincidencia histórica y
    cuántos sorteos pasados coincidieron en 3/4/5, aciertos esperados 0,90 y
    la tabla exacta de probabilidades. Sin veredicto de bueno/malo.
-5. **Responde en español**, con tabla breve, conclusión y disclaimer.
+5. **Pruebas avanzadas / calculadora:** usa `tools/advanced.py` y las
+   fórmulas de la web; ninguna convierte la historia en predicción.
+6. **Responde en español**, con tabla breve, conclusión y disclaimer.
 
 ## Ejemplos
 
