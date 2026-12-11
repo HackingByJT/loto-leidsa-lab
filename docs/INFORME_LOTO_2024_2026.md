@@ -201,8 +201,43 @@ estadística histórica descriptiva, no predicción (6/6 = 1 en 3.838.380).
 
 Cuando el pipeline añada sorteos nuevos, las cifras narrativas de este
 informe (frecuencias, χ², backtests, atrasos) deben refrescarse
-re-ejecutando `tools/analyze.py` y `tools/advanced.py` antes de
+re-ejecutando `tools/analyze.py`, `tools/advanced.py` y `tools/mas_supermas.py` antes de
 publicarlas; ver la guía en `../CONTRIBUTING.md`.
+
+## Más y Súper Más (v1.4.0): análisis completo, mismo azar
+
+Análisis reproducible con `python3 tools/mas_supermas.py` (salida en
+`tools/ejemplo-salida-mas-supermas.txt`). Historia descriptiva, no
+predicción: en el próximo sorteo cada Más tiene probabilidad 1/12
+(8,333%) y cada Súper Más 1/15 (6,667%), salga lo que haya salido antes.
+El Más de 2024-01-10 no pudo verificarse y sigue en blanco: Más tiene
+300 valores, Súper Más 301. Nunca se inventa el dato que falta.
+
+| Prueba | Más (1–12) | Súper Más (1–15) | Interpretación |
+|---|---|---|---|
+| Frecuencias | Esperado 25,00; calientes 5 y 10 = 31 (10,33%), frío 9 = 18 (6,00%) | Esperado 20,07; caliente 1 = 31 (10,30%), 5 = 30; frío 9 = 13 (4,32%) | Desviaciones normales para 300 sorteos |
+| Chi-cuadrado | χ² = 8,00, gl 11, p = 0,713 | χ² = 20,68, gl 14, p = 0,110 | Compatibles con el azar |
+| Bonferroni | Más extremo 9: z = −1,46, p corregido 1,000 | Más extremo 1: z = +2,53, p = 0,0115 → corregido 0,173 | Ningún número significativo tras corregir |
+| Atraso máximo (al 9 dic 2026) | 5: 22 sorteos; 7: 21; 1: 17 | 8: 35 sorteos; 11: 27; 2: 23 | Atraso ≠ más probabilidad |
+| Huecos vs. geométrica | 288 huecos, media 11,53 (esperada 12,0), máx 52; χ² p = 0,258 | 286 huecos, media 14,19 (esperada 15,0), máx 87; χ² p = 0,489 | Los atrasos siguen el azar |
+| Miércoles vs. sábado | χ² = 17,04, gl 11; p permutación = 0,112 | χ² = 6,24, gl 14; p permutación = 0,961 | Sin diferencia entre días |
+| Estabilidad anual | χ² p: 0,765 / 0,899 / 0,530; r = 0,39 / −0,16 / −0,10 (no significativas) | χ² p: 0,249 / 0,428 / 0,860; r = 0,35 / 0,28 / 0,19 (no significativas) | Sin persistencia aprovechable |
+| Backtest caliente | 2024→2025: núm. 5, 10,00%; 2024-25→2026: núm. 5, 9,18% (azar 8,33%) | 2024→2025: núm. 5, 8,00%; 2024-25→2026: núm. 5, 7,14% (azar 6,67%) | Dentro del ruido de ~100 sorteos |
+| Independencia | Más vs. suma principal r = 0,078, p = 0,179 | Súper Más vs. suma r = 0,028, p = 0,630; Más vs. Súper Más r = −0,001, p = 0,983 | Sin relación detectable |
+
+**Parejas Más×Súper Más:** 300 parejas, 180 posibles, esperado 1,67 por
+pareja. Las más repetidas salieron 6 veces (Más 3+Súper 15, Más 5+Súper
+13, Más 12+Súper 5), percentil Monte Carlo 74,0: normal por azar.
+
+**Probabilidades exactas:** Más 1/12 = 8,333%; Súper Más 1/15 = 6,667%;
+ambos 1/180 = 0,556%. Combinadas con el premio mayor: 6/6+Más = 1 en
+46.060.560 (0,00000217%); 6/6+Súper Más = 1 en 57.575.700
+(0,00000174%); 6/6+ambos = 1 en 690.908.400 (0,000000145%). Al menos 3
+principales + Más ≈ 1 en 359 (0,2785%); + ambos ≈ 1 en 5.385 (0,0186%).
+La web (sección «Más y Súper Más»), el boleto sugerido, el analizador y
+`api/stats.json` incluyen estos datos desde v1.4.0. El coste se sigue
+etiquetando como asumiendo RD$50 por boleto; verifica el precio actual
+(no se afirman precios de Más/Súper Más).
 
 ## Fuentes, discrepancias y limitaciones
 
