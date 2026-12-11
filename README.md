@@ -123,7 +123,7 @@ python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 ```
 loto-leidsa-lab/
 ├── README.md
-├── LICENSE                    Propietaria — todos los derechos reservados
+├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
 ├── .github/workflows/pages.yml
 ├── assets/
@@ -166,7 +166,7 @@ límite fijado antes de empezar.
 
 ## Licencia
 
-**Propietaria — todos los derechos reservados.** Ver [`LICENSE`](LICENSE).
-Copyright 2026 Enmanuel / HackingByJT. No se concede permiso para usar,
-copiar, modificar ni distribuir el código o el contenido de este proyecto
-sin permiso previo y por escrito del titular.
+**Apache 2.0.** Ver [`LICENSE`](LICENSE).
+Copyright 2026 Enmanuel / HackingByJT. Licenciado bajo la Apache License,
+Version 2.0; puedes usar, copiar, modificar y distribuir este proyecto
+cumpliendo las condiciones de esa licencia.
