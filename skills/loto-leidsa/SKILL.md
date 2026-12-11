@@ -37,7 +37,7 @@ Esto es **estadística histórica descriptiva, NO predicción**.
 - Columnas: `fecha,n1,n2,n3,n4,n5,n6,mas,supermas,fuente`. Más 1–12,
   Súper Más 1–15 (el Más de 2024-01-10 está en blanco, no verificado).
   No mezcles Más/Súper Más con los 6 principales.
-- Código y contenido propietarios, todos los derechos reservados (ver LICENSE).
+- Código y contenido bajo licencia Apache 2.0 (ver LICENSE).
 
 ## Valores verificados (recalcúlalos si tienes el CSV)
 
