@@ -83,6 +83,20 @@ Esto es **estadística histórica descriptiva, NO predicción**.
 - Probabilidad con n boletos distintos: P = n/3.838.380 (90% exige
   3.454.542 boletos, RD$172.727.100 asumiendo RD$50 por boleto;
   verifica el precio actual).
+- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** Más 1–12, 300
+  valores (2024-01-10 en blanco, nunca inventarlo), esperado 25,00;
+  calientes 5 y 10 = 31 (10,33%), frío 9 = 18 (6,00%); χ² = 8,00, gl 11,
+  p = 0,713; atraso mayor: 5 con 22 sorteos. Súper Más 1–15, 301 valores,
+  esperado 20,07; caliente 1 = 31 (10,30%), frío 9 = 13 (4,32%);
+  χ² = 20,68, gl 14, p = 0,110; atraso mayor: 8 con 35 sorteos. Ningún
+  número significativo tras Bonferroni (Súper Más 1: z = +2,53, p
+  corregido 0,173). Backtests calientes: Más 10,00% / 9,18% vs. 8,33% por
+  azar; Súper Más 8,00% / 7,14% vs. 6,67%. Pareja Más×Súper Más máxima:
+  6 veces (percentil Monte Carlo 74,0). Sin correlación con la suma
+  principal (r = 0,078 / 0,028). Probabilidades exactas: Más 1/12 =
+  8,333%, Súper Más 1/15 = 6,667%, ambos 1/180 = 0,556%; 6/6+Más = 1 en
+  46.060.560, 6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en
+  690.908.400. Cada número, la misma probabilidad en el próximo sorteo.
 
 ## Procedimiento
 
@@ -98,6 +112,9 @@ Esto es **estadística histórica descriptiva, NO predicción**.
    la tabla exacta de probabilidades. Sin veredicto de bueno/malo.
 5. **Pruebas avanzadas / calculadora:** usa `tools/advanced.py` y las
    fórmulas de la web; ninguna convierte la historia en predicción.
+   Para Más/Súper Más usa `tools/mas_supermas.py`; si el usuario da Más o
+   Súper Más con su boleto, valida 1–12 / 1–15 y añade frecuencia, atraso,
+   combinación exacta histórica con los extras y probabilidad conjunta.
 6. **Guardar/comparar/comprobar boletos:** remite a la web (boletos en
    `localStorage`, comparación y comprobación contra una fecha histórica)
    o haz la comprobación con el CSV; es historia, no predicción.
