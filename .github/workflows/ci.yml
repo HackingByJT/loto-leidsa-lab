@@ -44,6 +44,7 @@ jobs:
         run: |
           node --check web/app.js
           node --check web/data.js
+          node --check web/sw.js
 
       - name: JSON válido (plugin, marketplace y API estática)
         run: |
@@ -51,6 +52,7 @@ jobs:
           python -m json.tool .claude-plugin/marketplace.json > /dev/null
           python -m json.tool web/api/draws.json > /dev/null
           python -m json.tool web/api/stats.json > /dev/null
+          python -m json.tool web/manifest.webmanifest > /dev/null
 
       - name: Feed Atom bien formado
         run: python -c "import xml.etree.ElementTree as ET; ET.parse('web/feed.xml')"
