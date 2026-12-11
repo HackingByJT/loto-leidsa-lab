@@ -1,5 +1,11 @@
 # Contribuir a LotoLeidsa Lab
 
+> **Licencia propietaria:** este proyecto es propiedad de Enmanuel /
+> HackingByJT, todos los derechos reservados (ver `LICENSE`). No se
+> concede permiso para usar, copiar, modificar ni distribuir el código o
+> el contenido sin permiso previo y por escrito del titular. Enviar una
+> contribución no concede ningún derecho de uso sobre el proyecto.
+
 Gracias por querer ayudar. Reglas breves:
 
 1. **Nunca añadas predicciones.** Este proyecto es estadística histórica

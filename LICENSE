@@ -1,21 +1,45 @@
-MIT License
+LotoLeidsa Lab — Licencia propietaria / Proprietary License
 
-Copyright (c) 2026 Enmanuel / HackingByJT
+Copyright (c) 2026 Enmanuel / HackingByJT. Todos los derechos reservados.
+All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Este software, su código fuente, su documentación, sus datos compilados,
+sus textos, imágenes y demás contenido de este repositorio (en conjunto,
+el "Proyecto") son propiedad exclusiva de Enmanuel / HackingByJT y están
+protegidos por las leyes de derechos de autor aplicables.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+NO se concede ninguna licencia ni permiso para usar, copiar, reproducir,
+modificar, adaptar, traducir, distribuir, publicar, sublicenciar, vender,
+alquilar, prestar, crear obras derivadas ni explotar comercial o
+gratuitamente el Proyecto, en todo o en parte, sin el permiso previo,
+expreso y por escrito del titular de los derechos.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Queda expresamente prohibido, sin dicho permiso escrito:
+- usar el código o el contenido en otro proyecto, producto o servicio;
+- copiar o redistribuir los archivos de este repositorio;
+- modificar el Proyecto o crear versiones derivadas;
+- usar el nombre LotoLeidsa Lab o el logo/banner del Proyecto.
+
+La publicación de este repositorio con fines de visualización no concede
+ningún derecho de uso. Cualquier uso no autorizado está prohibido.
+
+EL PROYECTO SE OFRECE "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
+IMPLÍCITA. En ningún caso el titular será responsable de reclamaciones,
+daños u otra responsabilidad derivada del Proyecto o de su uso.
+
+Para solicitar permiso de uso, contacta al titular: Enmanuel / HackingByJT
+(https://github.com/HackingByJT).
+
+---
+
+This software, its source code, documentation, compiled data, texts,
+images and all other content in this repository (collectively, the
+"Project") are the exclusive property of Enmanuel / HackingByJT.
+
+No license or permission is granted to use, copy, reproduce, modify,
+adapt, distribute, publish, sublicense, sell, rent, lend, create
+derivative works from, or otherwise exploit the Project, in whole or in
+part, without prior express written permission from the rights holder.
+Public visibility of this repository grants no right of use.
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
