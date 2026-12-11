@@ -157,9 +157,52 @@ preciso no hace el próximo sorteo más predecible: 6/6 = 0,000026% por boleto.
 
 La web añade además una **calculadora de probabilidad exacta**
 (P = n/3.838.380 con n boletos distintos; 90% exige 3.454.542 boletos,
-RD$172.727.100), un **simulador Monte Carlo** en el navegador (10.000
+RD$172.727.100, asumiendo RD$50 por boleto; verifica el precio actual), un **simulador Monte Carlo** en el navegador (10.000
 sorteos jugando el boleto sugerido; media esperada 0,90 aciertos) y una
 **sección de fórmulas** con los números puestos.
+
+## Novedades v1.3.0: funciones y pipeline de datos (sin cambios estadísticos)
+
+La v1.3.0 no cambia ninguna cifra de este informe (301 sorteos,
+χ² = 37,06, p = 0,559, 22 = 62 veces): añade infraestructura para
+mantener el historial al día y reutilizarlo. Todo sigue siendo
+estadística histórica descriptiva, no predicción (6/6 = 1 en 3.838.380).
+
+- **Cuenta atrás dinámica** en la web hasta el próximo sorteo
+  (miércoles y sábados, 8:55 p. m., hora de República Dominicana),
+  calculada en el navegador en vez de una fecha fija.
+- **Actualización semiautomática de sorteos:** un workflow programado
+  (`update-draws.yml`) ejecuta `tools/fetch_latest.py`, que consulta el
+  JSON público de La Banca (labanca.do, datos bajo licencia CC BY 4.0,
+  con atribución), lo cruza con una **segunda fuente** y valida el
+  sorteo (fecha miércoles/sábado, 6 números distintos del 1 al 40,
+  Más 1–12, Súper Más 1–15, sin duplicados ni fechas futuras). Si pasa,
+  `tools/build_data.py` regenera `web/data.js`, la API pública y el feed,
+  y se abre una **pull request para revisión humana**: nada se publica
+  sin revisar. Nunca se hace scraping de leidsa.com, y ante cualquier
+  discrepancia el resultado que vale es el **oficial de Leidsa**. Si la
+  validación o la segunda fuente fallan, el proceso termina con código
+  distinto de cero y no se propone ningún cambio.
+- **CI** (`ci.yml`): valida datos, herramientas y web en cada cambio.
+- **Compartir:** metadatos Open Graph, URL compartible con el boleto
+  analizado y botón para copiar el análisis.
+- **API pública estática y feed Atom:**
+  https://hackingbyjt.github.io/loto-leidsa-lab/api/draws.json,
+  https://hackingbyjt.github.io/loto-leidsa-lab/api/stats.json y
+  https://hackingbyjt.github.io/loto-leidsa-lab/feed.xml.
+- **Boletos guardados** en el navegador (`localStorage`, sin cuentas ni
+  servidor): guardar, comparar entre sí y comprobar aciertos contra una
+  fecha concreta del historial. Comprobación histórica, no predicción.
+- **CHANGELOG y badges** en el README; historial completo en
+  `../CHANGELOG.md`.
+- La calculadora de probabilidad exacta etiqueta su coste como
+  asumiendo RD$50 por boleto; verifica el precio actual (precio no
+  verificado; la probabilidad no depende del precio).
+
+Cuando el pipeline añada sorteos nuevos, las cifras narrativas de este
+informe (frecuencias, χ², backtests, atrasos) deben refrescarse
+re-ejecutando `tools/analyze.py` y `tools/advanced.py` antes de
+publicarlas; ver la guía en `../CONTRIBUTING.md`.
 
 ## Fuentes, discrepancias y limitaciones
 
@@ -177,6 +220,11 @@ Discrepancias resueltas por mayoría de fuentes: 2024-12-11 (35, no 33),
 una fuente). Una fuente (apuestasrepublicadominicana.com) fue rechazada por
 no fiable. Las fuentes no son la web oficial de Leidsa; el resultado que
 vale es siempre el oficial. El análisis es descriptivo, no pronóstico.
+Para sorteos futuros incorporados por el pipeline semiautomático de
+v1.3.0, la fuente primaria es el JSON público de La Banca (labanca.do,
+CC BY 4.0, con atribución), siempre cruzado con una segunda fuente y
+revisado en pull request antes de publicarse; nunca se hace scraping de
+leidsa.com.
 
 ## Licencia
 
