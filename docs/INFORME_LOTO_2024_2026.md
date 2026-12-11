@@ -136,6 +136,31 @@ de boleto**: introduces tus 6 números y obtienes su historia (frecuencia,
 atraso, suma, pares/impares, co-ocurrencias, si salió alguna vez, mejor
 coincidencia en 301 sorteos) y esta misma tabla de probabilidades.
 
+## Análisis avanzado (v1.2.0): más fórmulas, mismo azar
+
+Diez pruebas adicionales, reproducibles con `python3 tools/advanced.py`
+(salida en `tools/ejemplo-salida-avanzada.txt`). Hacer el análisis más
+preciso no hace el próximo sorteo más predecible: 6/6 = 0,000026% por boleto.
+
+| Prueba | Resultado | Interpretación |
+|---|---|---|
+| Solapamiento consecutivo | Media 0,843 (esperada 0,900); χ² = 5,11, gl 4, p = 0,276 | Un sorteo no hereda números del anterior |
+| Huecos entre apariciones | 1.766 huecos, media 6,54 (esperada 6,67), máx 48; KS D = 0,0214, p ≈ 0,388; χ² p = 0,432 | Los atrasos siguen la geométrica(p=0,15) del azar |
+| Miércoles (149) vs. sábado (152) | χ² = 45,08, gl 39; p permutación = 0,082 | Sin diferencia significativa entre días |
+| Estabilidad por año | χ² p: 2024 = 0,320, 2025 = 0,534, 2026 = 0,269; r = −0,28 (24-25), 0,05 (25-26), 0,07 (24-26) | Lo caliente no persiste |
+| Pares | Esperado 5,79/par; máximo 20-22 = 15, percentil Monte Carlo 79,7 | Normal con 780 pares posibles |
+| Suma / pares-impares | Suma media 120,8 (esperada 123,0; z = −1,47, p = 0,141; desv. 27,1 vs teórica 26,4); pares χ² p = 0,461 | Compatible con el azar |
+| Más / Súper Más | Más χ² = 8,00, gl 11, p = 0,713; Súper Más χ² = 20,68, gl 14, p = 0,110 | Compatibles con el azar |
+| Bonferroni (40 números) | 22: z = +2,72, p = 0,0065 → p corregido 0,261; 34: z = −1,96 → 1,000; umbral p < 0,00125 (|z| > 3,23) | Ningún número es significativo tras corregir |
+| Bayes | 22: 20,6% → 20,8% prior uniforme, 19,2% con contracción Beta(15,85); 34: 11,0% → 11,2% / 12,0% | La estimación se acerca al 15% teórico |
+| Monte Carlo (10.000 periodos) | χ² percentil 68,1; frec. máxima 62 percentil 87,0; mínima 33 percentil 67,7; backtest caliente 0,980 percentil 85,0; máx. pares 15 percentil 79,7 (2.000 periodos) | Nada extremo frente a periodos aleatorios |
+
+La web añade además una **calculadora de probabilidad exacta**
+(P = n/3.838.380 con n boletos distintos; 90% exige 3.454.542 boletos,
+RD$172.727.100), un **simulador Monte Carlo** en el navegador (10.000
+sorteos jugando el boleto sugerido; media esperada 0,90 aciertos) y una
+**sección de fórmulas** con los números puestos.
+
 ## Fuentes, discrepancias y limitaciones
 
 Agregadores: elnumerodehoy.com, deultimominuto.com, elboletoganador.com,
