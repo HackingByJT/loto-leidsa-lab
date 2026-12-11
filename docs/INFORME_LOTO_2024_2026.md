@@ -261,6 +261,17 @@ CC BY 4.0, con atribución), siempre cruzado con una segunda fuente y
 revisado en pull request antes de publicarse; nunca se hace scraping de
 leidsa.com.
 
+## Nota v1.5.0 (presentación, sin cifras nuevas)
+
+La v1.5.0 añade a la web una PWA instalable, tema claro/oscuro y gráficas
+descriptivas (mapa de calor frecuencia/atraso, detalle por número,
+histograma de sumas con media observada 120,8 frente a la teórica 123,
+ventana móvil de últimos 30/90 sorteos y mapa de pares 40×40 con esperado
+5,79 por pareja y máximo 20-22 = 15). No introduce pruebas ni afirmaciones
+estadísticas nuevas: las ventanas móviles son descripción ruidosa del
+pasado reciente y ninguna vista altera la probabilidad futura (15% por
+número; 6/6 = 1 en 3.838.380 por boleto).
+
 ## Licencia
 
 Apache 2.0. Copyright 2026 Enmanuel / HackingByJT. Ver `LICENSE`:
