@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa, historia, no pronóstico">
+  <rect width="1280" height="640" fill="#0f172a"/>
+  <rect x="0" y="604" width="1280" height="36" fill="#facc15"/>
+  <circle cx="1135" cy="110" r="140" fill="#1e293b"/>
+  <circle cx="1210" cy="510" r="180" fill="#1e293b"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="138" font-size="32" font-weight="bold" letter-spacing="5" fill="#38bdf8">LOTO DE LEIDSA · 2024–2026</text>
+    <text x="68" y="240" font-size="88" font-weight="bold" fill="#ffffff">LotoLeidsa <tspan fill="#facc15">Lab</tspan></text>
+    <text x="72" y="322" font-size="36" fill="#e2e8f0">Análisis histórico honesto del Loto de Leidsa</text>
+    <text x="72" y="382" font-size="38" font-weight="bold" fill="#facc15">Historia, no pronóstico</text>
+    <text x="72" y="468" font-size="29" fill="#94a3b8">Frecuencias · atraso · chi-cuadrado · backtest</text>
+    <text x="72" y="518" font-size="29" fill="#94a3b8">Cada sorteo es independiente: 6/6 = 1 en 3.838.380</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="bold" text-anchor="middle">
+    <circle cx="1035" cy="205" r="72" fill="#facc15" stroke="#ffffff" stroke-width="5"/>
+    <text x="1035" y="222" fill="#0f172a">10</text>
+    <circle cx="1160" cy="315" r="72" fill="#38bdf8" stroke="#ffffff" stroke-width="5"/>
+    <text x="1160" y="332" fill="#0f172a">35</text>
+    <circle cx="1045" cy="430" r="72" fill="#4ade80" stroke="#ffffff" stroke-width="5"/>
+    <text x="1045" y="447" fill="#0f172a">22</text>
+  </g>
+</svg>
