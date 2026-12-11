@@ -2,7 +2,7 @@
   "author": {
     "name": "Enmanuel / HackingByJT"
   },
-  "description": "Análisis histórico honesto del Loto de Leidsa (v1.3.0): frecuencias, atraso, chi-cuadrado, backtest, boleto sugerido con probabilidad real, analizador de boleto, cuenta atrás dinámica, boletos guardados/comparables, compartir por URL, API pública JSON + feed Atom y actualización semiautomática de sorteos con revisión por PR, sobre 301 sorteos (2024–2026). Estadística descriptiva, NO predicción: cada sorteo es independiente y acertar los 6 números es 1 en 3.838.380. Licencia Apache 2.0.",
+  "description": "Análisis histórico honesto del Loto de Leidsa (v1.4.0): frecuencias, atraso, chi-cuadrado, backtest, boleto sugerido con probabilidad real, analizador de boleto con Más/Súper Más opcionales, análisis completo de Más y Súper Más, cuenta atrás dinámica, boletos guardados/comparables, compartir por URL, API pública JSON + feed Atom y actualización semiautomática de sorteos con revisión por PR, sobre 301 sorteos (2024–2026). Estadística descriptiva, NO predicción: cada sorteo es independiente y acertar los 6 números es 1 en 3.838.380. Licencia Apache 2.0.",
   "homepage": "https://hackingbyjt.github.io/loto-leidsa-lab/",
   "keywords": [
     "loto",
@@ -17,5 +17,5 @@
   "skills": [
     "./skills/loto-leidsa/SKILL.md"
   ],
-  "version": "1.3.0"
+  "version": "1.4.0"
 }
