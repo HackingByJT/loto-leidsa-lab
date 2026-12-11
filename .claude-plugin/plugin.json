@@ -11,11 +11,11 @@
     "statistics",
     "republica-dominicana"
   ],
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "name": "loto-leidsa-lab",
   "repository": "https://github.com/HackingByJT/loto-leidsa-lab",
   "skills": [
     "./skills/loto-leidsa/SKILL.md"
   ],
-  "version": "1.1.0"
+  "version": "1.1.1"
 }

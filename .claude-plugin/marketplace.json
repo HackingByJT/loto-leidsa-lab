@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Marketplace del plugin LotoLeidsa Lab: análisis histórico honesto del Loto de Leidsa. Estadística descriptiva, no predicción. Código propietario, todos los derechos reservados."
+    "description": "Marketplace del plugin LotoLeidsa Lab: análisis histórico honesto del Loto de Leidsa. Estadística descriptiva, no predicción. Licencia Apache 2.0."
   },
   "name": "loto-leidsa-lab-marketplace",
   "owner": {
@@ -12,7 +12,7 @@
       "description": "Análisis histórico honesto del Loto de Leidsa (301 sorteos, 2024–2026). Frecuencias, atraso, chi-cuadrado, backtest y analizador de boleto. No predice números.",
       "name": "loto-leidsa-lab",
       "source": "./",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
