@@ -155,9 +155,8 @@ vale es siempre el oficial. El análisis es descriptivo, no pronóstico.
 
 ## Licencia
 
-Propietaria, todos los derechos reservados. Copyright 2026 Enmanuel /
-HackingByJT. Ver `LICENSE`: no se concede permiso de uso, copia,
-modificación ni distribución sin permiso previo y por escrito.
+Apache 2.0. Copyright 2026 Enmanuel / HackingByJT. Ver `LICENSE`:
+licenciado bajo la Apache License, Version 2.0.
 
 ## Todos los sorteos (301)
 
