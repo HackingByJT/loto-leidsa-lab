@@ -1,0 +1,157 @@
+# Changelog — LotoLeidsa Lab
+
+Todos los cambios notables de este proyecto se documentan en este archivo.
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
+y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
+
+> **Estadística histórica descriptiva, NO predicción.** Cada sorteo del
+> Loto de Leidsa es independiente. Acertar los 6 números con un boleto es
+> **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
+> boleto. Ninguna versión de este proyecto predice números ganadores.
+
+## [1.3.0] - 2026-12-11
+
+<!-- Esta sección sirve también como notas de la release v1.3.0 en GitHub. -->
+
+### Resumen de la release
+
+LotoLeidsa Lab v1.3.0 mantiene intacto el análisis histórico (301 sorteos,
+3 ene 2024 – 9 dic 2026; χ² = 37,06, p = 0,559; número más frecuente
+22 = 62 veces) y añade infraestructura para que el proyecto se mantenga
+actualizado y sea más fácil de compartir y reutilizar. Sigue siendo
+historia descriptiva, no predicción: 6/6 = 1 en 3.838.380 por boleto.
+
+- **Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+- **Datos públicos (JSON):**
+  https://hackingbyjt.github.io/loto-leidsa-lab/api/draws.json y
+  https://hackingbyjt.github.io/loto-leidsa-lab/api/stats.json
+- **Feed Atom de últimos resultados:**
+  https://hackingbyjt.github.io/loto-leidsa-lab/feed.xml
+- **Licencia:** Apache 2.0 (sin cambios).
+
+### Añadido
+
+- **Cuenta atrás dinámica** en la web hasta el próximo sorteo (miércoles
+  y sábados, 8:55 p. m., hora de República Dominicana), calculada en el
+  navegador en vez de una fecha fija escrita a mano.
+- **Actualización semiautomática de sorteos:** un workflow programado
+  (`update-draws.yml`) consulta el JSON público de La Banca
+  (labanca.do, datos bajo licencia CC BY 4.0, con atribución), lo cruza
+  con una segunda fuente, valida el resultado (fecha miércoles/sábado,
+  6 números distintos del 1 al 40, Más 1–12, Súper Más 1–15, sin
+  duplicados) y abre una **pull request para revisión humana**. Nada se
+  publica sin revisar. Nunca se hace scraping de leidsa.com; ante
+  cualquier discrepancia, el resultado que vale es el oficial de Leidsa.
+- **Herramientas de datos:** `tools/fetch_latest.py` (busca el sorteo más
+  reciente, lo valida contra una segunda fuente y prepara la actualización;
+  admite `--dry-run` y `--fixture`) y `tools/build_data.py` (regenera
+  `web/data.js`, `web/api/draws.json`, `web/api/stats.json` y
+  `web/feed.xml` desde el CSV). Ver `tools/README.md`.
+- **Integración continua (CI):** workflow `ci.yml` que valida los datos,
+  ejecuta las herramientas y comprueba la web en cada cambio.
+- **Compartir boleto y análisis:** metadatos Open Graph para la vista
+  previa al compartir, URL compartible con el boleto analizado y botón
+  para copiar el análisis. Compartir un boleto no cambia su probabilidad:
+  6/6 sigue siendo 1 en 3.838.380.
+- **API pública estática:** `api/draws.json` (todos los sorteos) y
+  `api/stats.json` (estadísticas descriptivas) servidos desde GitHub
+  Pages, más un **feed Atom** (`feed.xml`) con los últimos resultados.
+- **Boletos guardados:** guarda tus boletos en el navegador
+  (`localStorage`, sin cuentas ni servidor), compáralos entre sí y
+  comprueba cuántos aciertos habrían tenido en una fecha concreta del
+  historial. Es una comprobación histórica, no una predicción.
+- **Este CHANGELOG** y **badges** en el README (despliegue de GitHub
+  Pages, CI, licencia Apache-2.0 y 301 sorteos).
+
+### Cambiado
+
+- Documentación actualizada (README, informe, skill, plugin,
+  `data/README.md`, `tools/README.md`, `CONTRIBUTING.md`) con las
+  funciones de v1.3.0, el pipeline de datos y la atribución a La Banca
+  (CC BY 4.0) para los sorteos incorporados por la vía automática.
+- La calculadora de probabilidad exacta etiqueta su coste como
+  **asumiendo RD$50 por boleto; verifica el precio actual** (el precio
+  del boleto no está verificado; la probabilidad 1 en 3.838.380 no
+  depende del precio).
+
+### Notas
+
+- Sin cambios en las estadísticas publicadas: 301 sorteos, p = 0,559,
+  22 = 62 veces, boleto sugerido histórico [2, 3, 10, 20, 22, 35] con la
+  misma probabilidad que cualquier otro boleto.
+- Los boletos guardados viven solo en tu navegador (`localStorage`);
+  borrar los datos del sitio los elimina.
+
+## [1.2.0] - 2026-12-11
+
+### Añadido
+
+- **Análisis estadístico avanzado** (`tools/advanced.py`): 10 pruebas
+  reproducibles sobre los 301 sorteos — solapamiento entre sorteos
+  consecutivos, huecos entre apariciones, miércoles vs. sábado,
+  estabilidad por año, co-ocurrencia de pares, suma y pares/impares,
+  Más y Súper Más, z por número con corrección de Bonferroni,
+  contracción bayesiana y Monte Carlo de 10.000 periodos. Todas
+  compatibles con el azar (p. ej. el 22, z = +2,72, deja de ser
+  significativo tras Bonferroni: p corregido = 0,261).
+- **Calculadora de probabilidad exacta** en la web
+  (P = n/3.838.380 con n boletos distintos; un 90% de probabilidad de
+  6/6 exigiría 3.454.542 boletos, RD$172.727.100
+  asumiendo RD$50 por boleto; verifica el precio actual).
+- **Simulador Monte Carlo** en el navegador (10.000 sorteos jugando el
+  boleto sugerido; media esperada 0,90 aciertos por sorteo).
+- **Sección de fórmulas** en la web y tabla de análisis avanzado en el
+  informe (`docs/INFORME_LOTO_2024_2026.md`).
+
+## [1.1.1] - 2026-12-11
+
+### Cambiado
+
+- **Licencia Apache 2.0** (elegida frente a MIT) para todo el proyecto:
+  código, datos y documentación. Ver `LICENSE`.
+
+## [1.1.0] - 2026-12-11
+
+### Añadido
+
+- **Dataset ampliado a 301 sorteos** (3 ene 2024 – 9 dic 2026, 98,0% de
+  cobertura de las 307 fechas miércoles/sábado esperadas), cruzado con
+  al menos 2 fuentes cuando fue posible. Sin sorteos inventados.
+- **Boleto sugerido** en la web: los 6 números más frecuentes de la
+  historia, [2, 3, 10, 20, 22, 35], más un generador de boleto al azar,
+  ambos con su probabilidad real (6/6 = 0,000026%, 1 en 3.838.380).
+- **Analizador de boleto** en la web: frecuencia histórica, atraso,
+  suma, pares/impares, co-ocurrencias, si la combinación exacta salió
+  alguna vez, mejor coincidencia histórica y tabla exacta de
+  probabilidades. Sin veredicto de boleto «bueno» o «malo».
+- **Banner del proyecto** y vista previa social (social preview).
+- Informe ampliado 2024–2026: χ² = 37,06, p = 0,559, distribución
+  compatible con el azar; backtests calientes/fríos en o por debajo del
+  azar esperado (0,90 aciertos/sorteo).
+
+### Cambiado
+
+- La licencia pasó brevemente por una licencia restrictiva temporal
+  antes de fijarse en Apache 2.0 en v1.1.1.
+
+## [1.0.0] - 2026-12-11
+
+### Añadido
+
+- Versión inicial: análisis de **103 sorteos** (10 dic 2025 – 9 dic 2026)
+  con informe histórico (χ² p = 0,178, compatible con el azar) y la
+  conclusión de que un «90% de exactitud» en el boleto ganador es
+  imposible.
+- **Plataforma web estática** (`web/`, GitHub Pages): frecuencias,
+  atrasos, buscador por fecha, todos los sorteos y backtests.
+- **Skill para Claude Code y Codex** (`skills/loto-leidsa/SKILL.md`).
+- **Plugin de Claude Code** (`.claude-plugin/`).
+- **CLI reproducible** (`tools/analyze.py`, solo biblioteca estándar).
+- Licencia inicial MIT (sustituida después; desde v1.1.1, Apache 2.0).
+
+[1.3.0]: https://github.com/HackingByJT/loto-leidsa-lab/releases/tag/v1.3.0
+[1.2.0]: https://github.com/HackingByJT/loto-leidsa-lab/releases/tag/v1.2.0
+[1.1.1]: https://github.com/HackingByJT/loto-leidsa-lab/releases/tag/v1.1.1
+[1.1.0]: https://github.com/HackingByJT/loto-leidsa-lab/releases/tag/v1.1.0
+[1.0.0]: https://github.com/HackingByJT/loto-leidsa-lab/releases/tag/v1.0.0

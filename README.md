@@ -1,5 +1,10 @@
 [![LotoLeidsa Lab](assets/banner.svg)](https://hackingbyjt.github.io/loto-leidsa-lab/)
 
+[![Despliegue GitHub Pages](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/pages.yml/badge.svg?branch=project)](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/pages.yml)
+[![CI](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/ci.yml/badge.svg?branch=project)](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/ci.yml)
+[![Licencia Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Sorteos analizados: 301](https://img.shields.io/badge/sorteos-301-blue.svg)
+
 # LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa
 
 > **⚠️ Esto es estadística histórica descriptiva, NO una predicción.**
@@ -8,9 +13,16 @@
 > antes. La probabilidad de acertar los 6 números con un solo boleto es
 > **1 en 3.838.380 (0,000026%)**, la misma para cualquier boleto. Un "90% de
 > exactitud" en el boleto ganador es imposible: costaría comprar el 90% de
-> todas las combinaciones, 3.454.542 boletos × RD$50 = **RD$172.727.100**.
+> todas las combinaciones, 3.454.542 boletos × RD$50 = **RD$172.727.100**
+> (asumiendo RD$50 por boleto; verifica el precio actual).
 
-**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.3.0)
+
+**Datos públicos y feed (v1.3.0):**
+[sorteos en JSON](https://hackingbyjt.github.io/loto-leidsa-lab/api/draws.json) ·
+[estadísticas en JSON](https://hackingbyjt.github.io/loto-leidsa-lab/api/stats.json) ·
+[feed Atom de últimos resultados](https://hackingbyjt.github.io/loto-leidsa-lab/feed.xml) ·
+[historial de cambios](CHANGELOG.md)
 
 **Periodo analizado:** 3 de enero de 2024 a 9 de diciembre de 2026 ·
 **301 sorteos** de 307 fechas miércoles/sábado esperadas (**98,0% de cobertura**).
@@ -29,13 +41,28 @@ Incluye:
 - 🌐 **Plataforma web estática** (`web/`) — frecuencias, atrasos, buscador por
   fecha, todos los sorteos, backtests, **boleto sugerido con su probabilidad
   real de éxito**, **analizador de boleto**, **análisis estadístico avanzado**,
-  **calculadora de probabilidad exacta**, **simulador Monte Carlo** y
-  **sección de fórmulas**. Sin dependencias externas ni build. GitHub Pages.
+  **calculadora de probabilidad exacta** (coste
+  asumiendo RD$50 por boleto; verifica el precio actual),
+  **simulador Monte Carlo**, **sección de fórmulas**, **cuenta atrás dinámica**
+  hasta el próximo sorteo (miércoles y sábados, 8:55 p. m. hora RD),
+  **boletos guardados** en tu navegador (`localStorage`) para compararlos y
+  comprobarlos contra una fecha del historial, y **compartir boleto/análisis**
+  por URL con vista previa Open Graph o copiando el texto. Sin dependencias
+  externas ni build. GitHub Pages.
 - 🧠 **Skill para Claude Code y Codex** (`skills/loto-leidsa/SKILL.md`).
 - 🔌 **Plugin de Claude Code** (`.claude-plugin/`).
 - 🐍 **CLI reproducible** (`tools/analyze.py` + `tools/advanced.py`, solo
   biblioteca estándar).
-- 📊 **Datos** (`data/`) — los 301 sorteos en CSV, con fuentes.
+- 📊 **Datos** (`data/`) — los 301 sorteos en CSV, con fuentes, más la
+  **API pública estática** `api/draws.json` + `api/stats.json` y el
+  **feed Atom** `feed.xml` (enlaces arriba).
+- 🔄 **Actualización semiautomática de sorteos (v1.3.0)** — un workflow
+  programado consulta el JSON público de La Banca (labanca.do, CC BY 4.0,
+  con atribución), lo cruza con una segunda fuente, lo valida y abre una
+  **pull request para revisión humana**; nada se publica sin revisar y
+  nunca se hace scraping de leidsa.com. El resultado que vale es siempre
+  el oficial de Leidsa. **CI** (`ci.yml`) valida datos, herramientas y web
+  en cada cambio.
 
 ## Qué NO es
 
@@ -101,6 +128,12 @@ El informe completo, sorteo por sorteo, está en
   si esa combinación exacta salió alguna vez en 301 sorteos, su mejor
   coincidencia histórica y la tabla exacta de probabilidades. Es historia,
   no un veredicto de "buen" o "mal" boleto: todos tienen la misma probabilidad.
+- **Compartir y guardar (v1.3.0):** el análisis de un boleto se puede
+  compartir por URL (con vista previa Open Graph) o copiar como texto, y
+  puedes **guardar boletos en tu navegador** (`localStorage`, sin cuenta ni
+  servidor), compararlos entre sí y comprobar cuántos aciertos habrían
+  tenido en una fecha concreta del historial. Guardar o compartir un boleto
+  no cambia su probabilidad: 6/6 = 1 en 3.838.380.
 
 ## Cómo usar la web
 
@@ -128,30 +161,44 @@ cp skills/loto-leidsa/SKILL.md ~/.codex/skills/loto-leidsa/
 python3 tools/analyze.py
 python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 python3 tools/advanced.py   # 10 pruebas avanzadas, ~25 s
+python3 tools/fetch_latest.py --dry-run   # busca/valida el último sorteo, sin escribir
+python3 tools/build_data.py              # regenera web/data.js, web/api/*.json y web/feed.xml
 ```
+
+Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
 
 ## Estructura del repo
 
-```
+```text
 loto-leidsa-lab/
 ├── README.md
+├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.3.0)
 ├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
-├── .github/workflows/pages.yml
+├── .github/workflows/
+│   ├── pages.yml              Despliegue a GitHub Pages
+│   ├── ci.yml                 Integración continua (v1.3.0)
+│   └── update-draws.yml       Actualización semiautomática vía PR (v1.3.0)
 ├── assets/
 │   ├── banner.svg / banner.png   Banner del proyecto (1280×640)
 │   ├── logo.svg
 │   └── favicon.svg
 ├── web/                       Plataforma web (GitHub Pages)
-│   ├── index.html             Boleto sugerido + analizador incluidos
+│   ├── index.html             Cuenta atrás, boleto sugerido, analizador,
+│   │                          boletos guardados y compartir incluidos
 │   ├── styles.css
 │   ├── app.js
-│   ├── data.js                301 sorteos embebidos
-│   └── assets/                Banner, logo y favicon para Pages
+│   ├── data.js                Sorteos embebidos (generado por build_data.py)
+│   ├── api/
+│   │   ├── draws.json         API pública: todos los sorteos (v1.3.0)
+│   │   └── stats.json         API pública: estadísticas descriptivas (v1.3.0)
+│   ├── feed.xml               Feed Atom de últimos resultados (v1.3.0)
+│   └── assets/                Banner (banner.png/banner.svg), logo y favicon
 ├── skills/loto-leidsa/SKILL.md
 ├── .claude/skills/loto-leidsa/SKILL.md
-├── .claude-plugin/            plugin.json + marketplace.json (v1.2.0)
-├── tools/                     analyze.py + advanced.py + ejemplos
+├── .claude-plugin/            plugin.json + marketplace.json (v1.3.0)
+├── tools/                     analyze.py + advanced.py + build_data.py
+│                              + fetch_latest.py + ejemplos
 ├── data/
 │   ├── loto_leidsa_2024-01-01_a_2026-12-09.csv
 │   └── README.md
@@ -166,6 +213,11 @@ loterianacional.com.do, lotodatard.com, labanca.do, revistamercado.do,
 loteriashoy.net, turifamax.com, premios.do, fvdigital.do, entre otros
 agregadores. Cada sorteo se cruzó con al menos 2 fuentes cuando fue posible;
 las excepciones y discrepancias resueltas están documentadas en el informe.
+Desde v1.3.0, los sorteos nuevos llegan por el pipeline semiautomático:
+JSON público de La Banca (labanca.do, licencia CC BY 4.0, con atribución en
+`data/README.md`) cruzado con una segunda fuente, validado y publicado solo
+tras revisión humana de la pull request; nunca se hace scraping de
+leidsa.com.
 Las fuentes son agregadores, no la web oficial de Leidsa; el resultado que
 vale es siempre el oficial. 6 fechas sin sorteo (ver arriba); el Más de
 2024-01-10 no pudo verificarse y queda en blanco en el CSV.
