@@ -367,5 +367,326 @@
       }
     },
     "nota": "Hipergeométrica exacta: C(6,k)*C(34,6-k)/C(40,6)."
+  },
+  "mas": {
+    "etiqueta": "Más",
+    "rango": [
+      1,
+      12
+    ],
+    "valores": 300,
+    "fechas_sin_valor": [
+      "2024-01-10"
+    ],
+    "esperado": 25.0,
+    "esperado_porcentaje": 8.333333333333334,
+    "numeros": [
+      {
+        "numero": 1,
+        "veces": 30,
+        "porcentaje": 10.0,
+        "ultima_vez": "2026-10-10",
+        "atraso_sorteos": 17
+      },
+      {
+        "numero": 2,
+        "veces": 20,
+        "porcentaje": 6.666666666666667,
+        "ultima_vez": "2026-10-31",
+        "atraso_sorteos": 11
+      },
+      {
+        "numero": 3,
+        "veces": 21,
+        "porcentaje": 7.000000000000001,
+        "ultima_vez": "2026-11-28",
+        "atraso_sorteos": 3
+      },
+      {
+        "numero": 4,
+        "veces": 26,
+        "porcentaje": 8.666666666666668,
+        "ultima_vez": "2026-12-02",
+        "atraso_sorteos": 2
+      },
+      {
+        "numero": 5,
+        "veces": 31,
+        "porcentaje": 10.333333333333334,
+        "ultima_vez": "2026-09-23",
+        "atraso_sorteos": 22
+      },
+      {
+        "numero": 6,
+        "veces": 24,
+        "porcentaje": 8.0,
+        "ultima_vez": "2026-12-05",
+        "atraso_sorteos": 1
+      },
+      {
+        "numero": 7,
+        "veces": 26,
+        "porcentaje": 8.666666666666668,
+        "ultima_vez": "2026-09-26",
+        "atraso_sorteos": 21
+      },
+      {
+        "numero": 8,
+        "veces": 25,
+        "porcentaje": 8.333333333333332,
+        "ultima_vez": "2026-11-21",
+        "atraso_sorteos": 5
+      },
+      {
+        "numero": 9,
+        "veces": 18,
+        "porcentaje": 6.0,
+        "ultima_vez": "2026-12-09",
+        "atraso_sorteos": 0
+      },
+      {
+        "numero": 10,
+        "veces": 31,
+        "porcentaje": 10.333333333333334,
+        "ultima_vez": "2026-10-24",
+        "atraso_sorteos": 13
+      },
+      {
+        "numero": 11,
+        "veces": 22,
+        "porcentaje": 7.333333333333333,
+        "ultima_vez": "2026-11-25",
+        "atraso_sorteos": 4
+      },
+      {
+        "numero": 12,
+        "veces": 26,
+        "porcentaje": 8.666666666666668,
+        "ultima_vez": "2026-10-17",
+        "atraso_sorteos": 15
+      }
+    ],
+    "chi_cuadrado": {
+      "chi2": 8.0,
+      "df": 11,
+      "grados_libertad": 11,
+      "p": 0.7133038296300324,
+      "p_valor": 0.7133038296300324,
+      "interpretacion": "p > 0.05: la distribución histórica es compatible con el azar; no predice nada."
+    },
+    "sugerido_historico": {
+      "numero": 5,
+      "veces": 31,
+      "porcentaje": 10.333333333333334,
+      "empatados": [
+        5,
+        10
+      ],
+      "nota": "El Más más frecuente en la historia registrada (desempate por el número menor). Es descriptivo, NO una predicción: su probabilidad es la misma que la de cualquier Más, 1/12."
+    },
+    "probabilidades_exactas": {
+      "acertar": {
+        "fraccion": "1/12",
+        "uno_en": 12,
+        "probabilidad": 0.08333333333333333,
+        "porcentaje": 8.333333333333332
+      },
+      "seis_de_seis_y_este": {
+        "fraccion": "1/46060560",
+        "uno_en": 46060560,
+        "probabilidad": 2.17105480263375e-08,
+        "porcentaje": 2.17105480263375e-06
+      },
+      "nota": "1/12 para cualquier Más; combinado con el 6/6: 1/(3838380 x 12). Igual para cualquier combinación."
+    }
+  },
+  "supermas": {
+    "etiqueta": "Súper Más",
+    "rango": [
+      1,
+      15
+    ],
+    "valores": 301,
+    "fechas_sin_valor": [],
+    "esperado": 20.066666666666666,
+    "esperado_porcentaje": 6.666666666666667,
+    "numeros": [
+      {
+        "numero": 1,
+        "veces": 31,
+        "porcentaje": 10.299003322259136,
+        "ultima_vez": "2026-12-09",
+        "atraso_sorteos": 0
+      },
+      {
+        "numero": 2,
+        "veces": 18,
+        "porcentaje": 5.980066445182724,
+        "ultima_vez": "2026-09-19",
+        "atraso_sorteos": 23
+      },
+      {
+        "numero": 3,
+        "veces": 22,
+        "porcentaje": 7.308970099667775,
+        "ultima_vez": "2026-12-02",
+        "atraso_sorteos": 2
+      },
+      {
+        "numero": 4,
+        "veces": 22,
+        "porcentaje": 7.308970099667775,
+        "ultima_vez": "2026-11-14",
+        "atraso_sorteos": 7
+      },
+      {
+        "numero": 5,
+        "veces": 30,
+        "porcentaje": 9.966777408637874,
+        "ultima_vez": "2026-11-21",
+        "atraso_sorteos": 5
+      },
+      {
+        "numero": 6,
+        "veces": 19,
+        "porcentaje": 6.312292358803987,
+        "ultima_vez": "2026-09-23",
+        "atraso_sorteos": 22
+      },
+      {
+        "numero": 7,
+        "veces": 14,
+        "porcentaje": 4.651162790697675,
+        "ultima_vez": "2026-11-04",
+        "atraso_sorteos": 10
+      },
+      {
+        "numero": 8,
+        "veces": 18,
+        "porcentaje": 5.980066445182724,
+        "ultima_vez": "2026-08-08",
+        "atraso_sorteos": 35
+      },
+      {
+        "numero": 9,
+        "veces": 13,
+        "porcentaje": 4.318936877076411,
+        "ultima_vez": "2026-11-11",
+        "atraso_sorteos": 8
+      },
+      {
+        "numero": 10,
+        "veces": 15,
+        "porcentaje": 4.983388704318937,
+        "ultima_vez": "2026-10-14",
+        "atraso_sorteos": 16
+      },
+      {
+        "numero": 11,
+        "veces": 15,
+        "porcentaje": 4.983388704318937,
+        "ultima_vez": "2026-09-05",
+        "atraso_sorteos": 27
+      },
+      {
+        "numero": 12,
+        "veces": 21,
+        "porcentaje": 6.976744186046512,
+        "ultima_vez": "2026-10-07",
+        "atraso_sorteos": 18
+      },
+      {
+        "numero": 13,
+        "veces": 23,
+        "porcentaje": 7.641196013289036,
+        "ultima_vez": "2026-12-05",
+        "atraso_sorteos": 1
+      },
+      {
+        "numero": 14,
+        "veces": 16,
+        "porcentaje": 5.3156146179401995,
+        "ultima_vez": "2026-11-18",
+        "atraso_sorteos": 6
+      },
+      {
+        "numero": 15,
+        "veces": 24,
+        "porcentaje": 7.973421926910299,
+        "ultima_vez": "2026-11-28",
+        "atraso_sorteos": 3
+      }
+    ],
+    "chi_cuadrado": {
+      "chi2": 20.677740863787374,
+      "df": 14,
+      "grados_libertad": 14,
+      "p": 0.11018047382276286,
+      "p_valor": 0.11018047382276286,
+      "interpretacion": "p > 0.05: la distribución histórica es compatible con el azar; no predice nada."
+    },
+    "sugerido_historico": {
+      "numero": 1,
+      "veces": 31,
+      "porcentaje": 10.299003322259136,
+      "empatados": [
+        1
+      ],
+      "nota": "El Súper Más más frecuente en la historia registrada (desempate por el número menor). Es descriptivo, NO una predicción: su probabilidad es la misma que la de cualquier Súper Más, 1/15."
+    },
+    "probabilidades_exactas": {
+      "acertar": {
+        "fraccion": "1/15",
+        "uno_en": 15,
+        "probabilidad": 0.06666666666666667,
+        "porcentaje": 6.666666666666667
+      },
+      "seis_de_seis_y_este": {
+        "fraccion": "1/57575700",
+        "uno_en": 57575700,
+        "probabilidad": 1.736843842107e-08,
+        "porcentaje": 1.7368438421069998e-06
+      },
+      "nota": "1/15 para cualquier Súper Más; combinado con el 6/6: 1/(3838380 x 15). Igual para cualquier combinación."
+    }
+  },
+  "probabilidades_combinadas": {
+    "mas": {
+      "fraccion": "1/12",
+      "uno_en": 12,
+      "probabilidad": 0.08333333333333333,
+      "porcentaje": 8.333333333333332
+    },
+    "supermas": {
+      "fraccion": "1/15",
+      "uno_en": 15,
+      "probabilidad": 0.06666666666666667,
+      "porcentaje": 6.666666666666667
+    },
+    "mas_y_supermas": {
+      "fraccion": "1/180",
+      "uno_en": 180,
+      "probabilidad": 0.005555555555555556,
+      "porcentaje": 0.5555555555555556
+    },
+    "seis_de_seis_y_mas": {
+      "fraccion": "1/46060560",
+      "uno_en": 46060560,
+      "probabilidad": 2.17105480263375e-08,
+      "porcentaje": 2.17105480263375e-06
+    },
+    "seis_de_seis_y_supermas": {
+      "fraccion": "1/57575700",
+      "uno_en": 57575700,
+      "probabilidad": 1.736843842107e-08,
+      "porcentaje": 1.7368438421069998e-06
+    },
+    "seis_de_seis_mas_y_supermas": {
+      "fraccion": "1/690908400",
+      "uno_en": 690908400,
+      "probabilidad": 1.4473698684225e-09,
+      "porcentaje": 1.4473698684225e-07
+    },
+    "nota": "Probabilidades exactas e idénticas para cualquier combinación: Más 1/12, Súper Más 1/15, ambos 1/180; con el 6/6 se multiplica el denominador C(40,6) por 12, 15 o 180. Historia descriptiva, no predicción."
   }
 }
