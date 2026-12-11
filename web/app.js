@@ -473,7 +473,8 @@
     html += '<div class="table-wrap"><table><thead><tr><th>Número</th><th>Veces en ' + res.total +
       ' sorteos</th><th>% sorteos</th><th>Última vez</th><th>Atraso (sorteos)</th></tr></thead><tbody>' +
       res.perNumber.map(function (s) {
-        return '<tr><td><strong>' + s.n + '</strong></td><td>' + s.veces + '</td><td>' +
+        return '<tr><td><button type="button" class="num-btn" data-numero="' + s.n +
+      '" aria-label="Ver detalle del número ' + s.n + '">' + s.n + '</button></td><td>' + s.veces + '</td><td>' +
           s.pct.toFixed(1) + '%</td><td>' + s.ultima + '</td><td>' + s.atraso + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     var extraLi = function (det) {
@@ -946,19 +947,23 @@
   var maxFreq = Math.max.apply(null, stats.map(function (s) { return s.veces; }));
   if (el('tabla-frecuencia')) el('tabla-frecuencia').querySelector('tbody').innerHTML = stats.map(function (s) {
     var w = Math.round(s.veces / maxFreq * 100);
-    return '<tr><td><strong>' + s.n + '</strong></td><td>' + s.veces + '</td><td>' +
+    return '<tr><td><button type="button" class="num-btn" data-numero="' + s.n +
+      '" aria-label="Ver detalle del número ' + s.n + '">' + s.n + '</button></td><td>' + s.veces + '</td><td>' +
       s.pct.toFixed(1) + '%</td><td>' + (s.desv >= 0 ? '+' : '') + s.desv.toFixed(1) +
       '</td><td>' + s.ultima + '</td><td>' + s.atraso + '</td><td><span class="bar" style="width:' +
       w + 'px"></span></td></tr>';
   }).join('');
 
-  // Gráfico de barras en canvas
+  // Gráfico de barras en canvas (colores según tema)
+  function drawChart() {
   var canvas = el('chart');
   if (canvas && canvas.getContext) {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     var ctx = canvas.getContext('2d');
+    if (!ctx) return;
     var W = canvas.width, H = canvas.height, pad = 30;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#64748b'; ctx.font = '11px Arial';
+    ctx.fillStyle = dark ? '#cbd5e1' : '#475569'; ctx.font = '11px Arial';
     ctx.fillText('Frecuencia por número (esperado: ' + expected.toFixed(1) + ')', pad, 16);
     var bw = (W - pad * 2) / 40;
     stats.forEach(function (s, i) {
@@ -966,15 +971,17 @@
       var x = pad + i * bw, y = H - 30 - h;
       ctx.fillStyle = s.n === 22 ? '#b45309' : '#facc15';
       ctx.fillRect(x + 1, y, bw - 2, h);
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = dark ? '#f1f5f9' : '#1e293b';
       if (i % 2 === 0) ctx.fillText(String(s.n), x + 1, H - 12);
     });
-    ctx.strokeStyle = '#dc2626'; ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = dark ? '#fca5a5' : '#dc2626'; ctx.setLineDash([5, 4]);
     var yExp = H - 30 - (expected / maxFreq) * (H - 70);
     ctx.beginPath(); ctx.moveTo(pad, yExp); ctx.lineTo(W - pad, yExp); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#dc2626'; ctx.fillText('esperado ' + expected.toFixed(1), W - 110, yExp - 4);
+    ctx.fillStyle = dark ? '#fca5a5' : '#dc2626'; ctx.fillText('esperado ' + expected.toFixed(1), W - 110, yExp - 4);
   }
+  }
+  drawChart();
 
   // Tabla de todos los sorteos (más reciente primero)
   if (el('tabla-sorteos')) el('tabla-sorteos').querySelector('tbody').innerHTML = draws.slice().reverse().map(function (d) {
@@ -1010,6 +1017,365 @@
   }
   tick(); setInterval(tick, 1000);
 
+
+  // ---------- v1.5.0: tema, PWA, gráficas y detalle por número ----------
+  var THEME_KEY = 'lotoleidsa.theme';
+  function currentTheme() {
+    try {
+      var t = document.documentElement.getAttribute('data-theme');
+      return t === 'dark' ? 'dark' : 'light';
+    } catch (e) { return 'light'; }
+  }
+  function applyTheme(theme, persist) {
+    theme = theme === 'dark' ? 'dark' : 'light';
+    try { document.documentElement.setAttribute('data-theme', theme); } catch (e) {}
+    if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
+    var btn = el('tema-toggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      btn.textContent = theme === 'dark' ? '☀️ Tema claro' : '🌙 Tema oscuro';
+    }
+    if (typeof drawChart === 'function') drawChart();
+    return theme;
+  }
+  if (el('tema-toggle')) {
+    applyTheme(currentTheme(), false);
+    el('tema-toggle').addEventListener('click', function () {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  // PWA: registro del service worker + botón de instalación
+  var deferredInstallPrompt = null;
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('beforeinstallprompt', function (ev) {
+      ev.preventDefault();
+      deferredInstallPrompt = ev;
+      var b = el('instalar-app');
+      if (b) b.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstallPrompt = null;
+      var b = el('instalar-app');
+      if (b) b.hidden = true;
+    });
+  }
+  if (el('instalar-app')) {
+    el('instalar-app').addEventListener('click', function () {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      if (deferredInstallPrompt.userChoice) {
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+          el('instalar-app').hidden = true;
+        });
+      }
+    });
+  }
+  try {
+    if (typeof navigator !== 'undefined' && navigator.serviceWorker &&
+        typeof location !== 'undefined' &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' ||
+         location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  } catch (e) { /* sin service worker: la web sigue funcionando igual */ }
+
+  // --- Cálculos descriptivos (puros, probables en harness) ---
+  function numberDetail(n) {
+    n = Number(n);
+    if (!isFinite(n) || Math.floor(n) !== n || n < 1 || n > 40) return null;
+    var idx = [], years = {}, co = {};
+    draws.forEach(function (d, i) {
+      if (d.numeros.indexOf(n) < 0) return;
+      idx.push(i);
+      var y = d.fecha.slice(0, 4);
+      years[y] = (years[y] || 0) + 1;
+      d.numeros.forEach(function (x) { if (x !== n) co[x] = (co[x] || 0) + 1; });
+    });
+    var gaps = [];
+    for (var i = 1; i < idx.length; i++) gaps.push(idx[i] - idx[i - 1]);
+    var st = stats[n - 1];
+    return {
+      n: n, veces: st.veces, pct: st.pct, ultima: st.ultima, atraso: st.atraso,
+      esperado: expected,
+      huecoMedio: gaps.length ? gaps.reduce(function (a, b) { return a + b; }, 0) / gaps.length : null,
+      huecoMax: gaps.length ? Math.max.apply(null, gaps) : null,
+      porAnio: years,
+      coocurrencias: Object.keys(co).map(function (x) {
+        return { n: Number(x), veces: co[x] };
+      }).sort(function (a, b) { return b.veces - a.veces || a.n - b.n; }).slice(0, 5),
+      recientes: idx.slice(-8).reverse().map(function (i) { return draws[i].fecha; })
+    };
+  }
+  function pairCounts() {
+    var matrix = [], a, b;
+    for (a = 0; a <= 40; a++) { matrix.push([]); for (b = 0; b <= 40; b++) matrix[a].push(0); }
+    draws.forEach(function (d) {
+      for (var i = 0; i < 6; i++) for (var j = i + 1; j < 6; j++) {
+        matrix[d.numeros[i]][d.numeros[j]]++;
+        matrix[d.numeros[j]][d.numeros[i]]++;
+      }
+    });
+    var max = { a: null, b: null, veces: -1 };
+    for (a = 1; a <= 40; a++) for (b = a + 1; b <= 40; b++) {
+      if (matrix[a][b] > max.veces) max = { a: a, b: b, veces: matrix[a][b] };
+    }
+    return { matrix: matrix, max: max, esperado: total * 15 / 780 };
+  }
+  function rollingCounts(windowSize) {
+    var w = Math.min(windowSize, total);
+    var slice = draws.slice(total - w), counts = {};
+    for (var n = 1; n <= 40; n++) counts[n] = 0;
+    slice.forEach(function (d) {
+      d.numeros.forEach(function (x) { counts[x]++; });
+    });
+    var rows = stats.map(function (s) {
+      var pctW = w ? counts[s.n] / w * 100 : 0;
+      return { n: s.n, vecesVentana: counts[s.n], pctVentana: pctW,
+        pctHistorico: s.pct, diferencia: pctW - s.pct };
+    });
+    return { ventana: w, totalVentana: w * 6, filas: rows,
+      suben: rows.slice().sort(function (x, y) { return y.diferencia - x.diferencia || x.n - y.n; }).slice(0, 5),
+      bajan: rows.slice().sort(function (x, y) { return x.diferencia - y.diferencia || x.n - y.n; }).slice(0, 5) };
+  }
+  function sumHistogram(binWidth) {
+    binWidth = binWidth || 10;
+    var sums = draws.map(function (d) {
+      return d.numeros.reduce(function (a, b) { return a + b; }, 0);
+    });
+    if (!sums.length) return { bins: [], media: 0, teorica: 123, total: 0 };
+    var min = Math.floor(Math.min.apply(null, sums) / binWidth) * binWidth;
+    var max = Math.max.apply(null, sums);
+    var bins = [];
+    for (var lo = min; lo <= max; lo += binWidth) {
+      bins.push({ desde: lo, hasta: lo + binWidth - 1, veces: 0 });
+    }
+    sums.forEach(function (s) { bins[Math.floor((s - min) / binWidth)].veces++; });
+    return { bins: bins, total: sums.length, teorica: 123,
+      media: sums.reduce(function (a, b) { return a + b; }, 0) / sums.length };
+  }
+  function heatmapData(mode) {
+    return stats.map(function (s) {
+      return { n: s.n, valor: mode === 'atraso' ? s.atraso : s.veces,
+        veces: s.veces, atraso: s.atraso };
+    });
+  }
+
+  // --- Render: mapa de calor + detalle ---
+  var heatmapMode = 'frecuencia', selectedNumber = null;
+  function heatColor(t, mode) {
+    var hue = mode === 'atraso' ? 210 : 42;
+    var light = 90 - Math.max(0, Math.min(1, t)) * 46;
+    return 'hsl(' + hue + ',85%,' + light.toFixed(0) + '%)';
+  }
+  function renderHeatmap() {
+    var box = el('heatmap');
+    if (!box) return;
+    var data = heatmapData(heatmapMode);
+    var vals = data.map(function (d) { return d.valor; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    box.innerHTML = data.map(function (d) {
+      var t = hi === lo ? 0 : (d.valor - lo) / (hi - lo);
+      var label = heatmapMode === 'atraso'
+        ? d.atraso + ' sorteos sin salir' : d.veces + ' veces';
+      return '<button type="button" class="heat-cell' +
+        (d.n === selectedNumber ? ' selected' : '') + '" data-numero="' + d.n +
+        '" style="background:' + heatColor(t, heatmapMode) +
+        '" aria-label="Número ' + d.n + ': ' + label + '. Ver detalle">' +
+        d.n + '<small>' + d.valor + '</small></button>';
+    }).join('');
+    var bf = el('heatmap-frecuencia'), ba = el('heatmap-atraso');
+    if (bf) bf.setAttribute('aria-pressed', heatmapMode === 'frecuencia' ? 'true' : 'false');
+    if (ba) ba.setAttribute('aria-pressed', heatmapMode === 'atraso' ? 'true' : 'false');
+    var leg = el('heatmap-leyenda');
+    if (leg) leg.textContent = (heatmapMode === 'atraso'
+      ? 'Color más intenso = más sorteos sin salir (atraso histórico). '
+      : 'Color más intenso = más frecuente en la historia. ') +
+      'La tabla de frecuencia de arriba es la alternativa en texto de este gráfico. ' +
+      'Ni la frecuencia ni el atraso cambian la probabilidad del próximo sorteo (15% por número).';
+  }
+  function renderNumberDetail(n) {
+    var box = el('detalle-numero'), d = numberDetail(n);
+    if (!box || !d) return null;
+    selectedNumber = d.n;
+    var years = Object.keys(d.porAnio).sort().map(function (y) {
+      return y + ': ' + d.porAnio[y];
+    }).join(' · ') || '—';
+    box.innerHTML =
+      '<h4>Detalle histórico del número ' + d.n + '</h4>' +
+      '<div class="detail-grid">' +
+      '<span><strong>Veces:</strong> ' + d.veces + ' (' + fmtDec(d.pct, 1) +
+        '% de los sorteos; esperado ' + fmtDec(d.esperado, 1) + ')</span>' +
+      '<span><strong>Última vez:</strong> ' + d.ultima + '</span>' +
+      '<span><strong>Atraso:</strong> ' + d.atraso + ' sorteos</span>' +
+      '<span><strong>Hueco medio/máx:</strong> ' +
+        (d.huecoMedio === null ? '—' : fmtDec(d.huecoMedio, 1)) + ' / ' +
+        (d.huecoMax === null ? '—' : d.huecoMax) + ' sorteos</span>' +
+      '<span><strong>Por año:</strong> ' + years + '</span>' +
+      '<span><strong>Probabilidad próximo sorteo:</strong> 15% (6/40), igual que cualquier número</span>' +
+      '</div>' +
+      '<p><strong>Suele salir junto a:</strong> ' +
+      d.coocurrencias.map(function (c) {
+        return '<button type="button" class="num-btn" data-numero="' + c.n +
+          '" aria-label="Ver detalle del número ' + c.n + '">' + c.n + '</button> (' +
+          c.veces + ' veces)';
+      }).join(', ') + '.</p>' +
+      '<p class="small"><strong>Apariciones recientes:</strong> ' +
+      d.recientes.join(', ') + '. Historia descriptiva, no predicción.</p>';
+    renderHeatmap();
+    return d;
+  }
+  function selectNumber(n, updateUrl) {
+    var d = renderNumberDetail(n);
+    if (!d) return null;
+    if (updateUrl) {
+      try {
+        var params = new URLSearchParams(location.search);
+        params.set('numero', String(d.n));
+        history.replaceState(null, '', location.pathname + '?' + params.toString() + location.hash);
+      } catch (e) {}
+    }
+    return d;
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      while (t && !(t.getAttribute && t.getAttribute('data-numero'))) t = t.parentNode;
+      if (t) selectNumber(Number(t.getAttribute('data-numero')), true);
+    });
+  }
+  if (el('heatmap-frecuencia')) el('heatmap-frecuencia').addEventListener('click', function () {
+    heatmapMode = 'frecuencia'; renderHeatmap();
+  });
+  if (el('heatmap-atraso')) el('heatmap-atraso').addEventListener('click', function () {
+    heatmapMode = 'atraso'; renderHeatmap();
+  });
+  renderHeatmap();
+  try {
+    var numeroParam = (typeof location !== 'undefined')
+      ? getParam(location.search, 'numero') : null;
+    if (numeroParam !== null && numberDetail(Number(numeroParam))) {
+      selectNumber(Number(numeroParam), false);
+    }
+  } catch (e) {}
+
+  // --- Render: histograma de sumas ---
+  (function renderHistogram() {
+    var box = el('histograma-sumas');
+    if (!box) return;
+    var h = sumHistogram(10), W = 900, H = 300, pad = 44;
+    var maxV = Math.max.apply(null, h.bins.map(function (b) { return b.veces; }).concat([1]));
+    var minX = h.bins.length ? h.bins[0].desde : 0;
+    var maxX = h.bins.length ? h.bins[h.bins.length - 1].hasta + 1 : 1;
+    var x = function (v) { return pad + (v - minX) / (maxX - minX) * (W - pad * 2); };
+    var bw = (W - pad * 2) / Math.max(1, h.bins.length);
+    var bars = h.bins.map(function (b, i) {
+      var bh = b.veces / maxV * (H - 80), bx = pad + i * bw, by = H - 44 - bh;
+      return '<rect x="' + (bx + 1).toFixed(1) + '" y="' + by.toFixed(1) +
+        '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + bh.toFixed(1) +
+        '" fill="#facc15" stroke="#b45309"><title>Suma ' + b.desde + '–' + b.hasta +
+        ': ' + b.veces + ' sorteos</title></rect>' +
+        '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by - 4).toFixed(1) +
+        '" font-size="12" text-anchor="middle">' + b.veces + '</text>' +
+        '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (H - 26) +
+        '" font-size="11" text-anchor="middle">' + b.desde + '</text>';
+    }).join('');
+    box.innerHTML = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H +
+      '" role="img" aria-label="Histograma de la suma de los 6 números en ' + h.total +
+      ' sorteos; media observada ' + fmtDec(h.media, 1) +
+      ', media teórica 123">' + bars +
+      '<line class="axis" x1="' + pad + '" y1="' + (H - 44) + '" x2="' + (W - pad) +
+      '" y2="' + (H - 44) + '"/>' +
+      '<line class="mean-line" x1="' + x(h.teorica).toFixed(1) + '" y1="18" x2="' +
+      x(h.teorica).toFixed(1) + '" y2="' + (H - 44) + '"/>' +
+      '<text x="' + (x(h.teorica) + 6).toFixed(1) + '" y="30" font-size="13">media teórica 123</text>' +
+      '<text x="' + pad + '" y="' + (H - 6) + '" font-size="12">Suma de los 6 números (rangos de 10)</text>' +
+      '</svg>';
+    var res = el('histograma-resumen');
+    if (res) res.textContent = 'Media observada: ' + fmtDec(h.media, 1) +
+      ' frente a 123,0 teórica en ' + h.total + ' sorteos. La forma es la campana ' +
+      'esperada por azar; una suma «típica» no tiene más probabilidad de ganar.';
+  })();
+
+  // --- Render: ventana móvil ---
+  var rollingWindow = 30;
+  function renderRolling() {
+    var box = el('ventana-movil');
+    if (!box) return;
+    var r = rollingCounts(rollingWindow);
+    var row = function (f) {
+      var wpx = Math.min(120, Math.abs(f.diferencia) * 6);
+      return '<tr><td><button type="button" class="num-btn" data-numero="' + f.n +
+        '" aria-label="Ver detalle del número ' + f.n + '">' + f.n + '</button></td><td>' +
+        f.vecesVentana + ' (' + fmtDec(f.pctVentana, 1) + '%)</td><td>' +
+        fmtDec(f.pctHistorico, 1) + '%</td><td>' +
+        (f.diferencia >= 0 ? '+' : '') + fmtDec(f.diferencia, 1) +
+        ' pp <span class="rolling-bar' + (f.diferencia < 0 ? ' down' : '') +
+        '" style="width:' + wpx.toFixed(0) + 'px"></span></td></tr>';
+    };
+    box.innerHTML =
+      '<div class="two-col"><div><h4>Más por encima de su histórico (últimos ' +
+      r.ventana + ')</h4><div class="table-wrap"><table><thead><tr><th>Número</th>' +
+      '<th>En ventana</th><th>Histórico</th><th>Diferencia</th></tr></thead><tbody>' +
+      r.suben.map(row).join('') + '</tbody></table></div></div>' +
+      '<div><h4>Más por debajo de su histórico (últimos ' + r.ventana +
+      ')</h4><div class="table-wrap"><table><thead><tr><th>Número</th>' +
+      '<th>En ventana</th><th>Histórico</th><th>Diferencia</th></tr></thead><tbody>' +
+      r.bajan.map(row).join('') + '</tbody></table></div></div></div>';
+    var b30 = el('ventana-30'), b90 = el('ventana-90');
+    if (b30) b30.setAttribute('aria-pressed', rollingWindow === 30 ? 'true' : 'false');
+    if (b90) b90.setAttribute('aria-pressed', rollingWindow === 90 ? 'true' : 'false');
+  }
+  if (el('ventana-30')) el('ventana-30').addEventListener('click', function () {
+    rollingWindow = 30; renderRolling();
+  });
+  if (el('ventana-90')) el('ventana-90').addEventListener('click', function () {
+    rollingWindow = 90; renderRolling();
+  });
+  renderRolling();
+
+  // --- Render: mapa de pares 40×40 ---
+  (function renderPairs() {
+    var box = el('heatmap-pares');
+    if (!box) return;
+    var p = pairCounts(), cell = 15, off = 26, size = off + 40 * cell + 4;
+    var parts = ['<svg class="chart-svg" viewBox="0 0 ' + size + ' ' + size +
+      '" role="img" aria-label="Mapa de calor de pares: veces que cada pareja de números ' +
+      'salió junta. Esperado por azar ' + fmtDec(p.esperado, 2) + ' por pareja; máximo ' +
+      p.max.a + '-' + p.max.b + ' con ' + p.max.veces + ' veces">'];
+    for (var a = 1; a <= 40; a++) {
+      parts.push('<text x="' + (off + (a - 1) * cell + cell / 2) + '" y="16" ' +
+        'font-size="9" text-anchor="middle">' + a + '</text>');
+      parts.push('<text x="' + (off - 4) + '" y="' + (off + (a - 1) * cell + cell - 4) +
+        '" font-size="9" text-anchor="end">' + a + '</text>');
+      for (var b = 1; b <= 40; b++) {
+        var x = off + (b - 1) * cell, y = off + (a - 1) * cell;
+        if (a === b) {
+          parts.push('<rect x="' + x + '" y="' + y + '" width="' + cell +
+            '" height="' + cell + '" fill="none" stroke="currentColor" stroke-opacity="0.25"/>');
+        } else {
+          var v = p.matrix[a][b];
+          var t = p.max.veces ? v / p.max.veces : 0;
+          var isMax = (a === p.max.a && b === p.max.b) || (a === p.max.b && b === p.max.a);
+          parts.push('<rect x="' + x + '" y="' + y + '" width="' + cell +
+            '" height="' + cell + '" fill="' + heatColor(t, 'frecuencia') + '"' +
+            (isMax ? ' stroke="#dc2626" stroke-width="2"' : '') +
+            '><title>Par ' + Math.min(a, b) + '-' + Math.max(a, b) + ': ' + v +
+            ' veces (esperado ' + fmtDec(p.esperado, 2) + ')</title></rect>');
+        }
+      }
+    }
+    parts.push('</svg>');
+    box.innerHTML = parts.join('');
+    var res = el('pares-resumen');
+    if (res) res.textContent = 'Esperado por azar: ' + fmtDec(p.esperado, 2) +
+      ' veces por pareja (780 parejas). La más repetida es ' + p.max.a + '-' + p.max.b +
+      ' con ' + p.max.veces + ' veces (marcada en rojo), normal al mirar tantas parejas. ' +
+      'Ninguna pareja tiene ventaja en el próximo sorteo.';
+  })();
+
+
   // Expuesto para pruebas locales
   if (typeof window !== 'undefined') {
     window.LotoLab = { analyzeTicket: analyzeTicket, probabilities: probabilities,
@@ -1022,6 +1388,10 @@
       extraStats: extraStats, masStats: masStats, supermasStats: supermasStats,
       extraProbabilities: extraProbabilities, validateExtra: validateExtra,
       normalizeExtras: normalizeExtras, renderAnalysis: renderAnalysis,
-      loadSaved: loadSaved, STORAGE_KEY: STORAGE_KEY };
+      loadSaved: loadSaved, STORAGE_KEY: STORAGE_KEY,
+      numberDetail: numberDetail, pairCounts: pairCounts,
+      rollingCounts: rollingCounts, sumHistogram: sumHistogram,
+      heatmapData: heatmapData, applyTheme: applyTheme,
+      currentTheme: currentTheme, selectNumber: selectNumber };
   }
 })();

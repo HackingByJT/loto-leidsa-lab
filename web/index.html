@@ -19,12 +19,24 @@
 <meta name="twitter:description" content="Historia, no pronóstico. Estadística histórica descriptiva del Loto de Leidsa: ningún boleto tiene ventaja y 6/6 = 1 en 3.838.380 para cualquier boleto.">
 <meta name="twitter:image" content="https://hackingbyjt.github.io/loto-leidsa-lab/assets/banner.png">
 <meta name="twitter:image:alt" content="LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa, historia, no pronóstico">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f172a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LotoLeidsa Lab">
+<script>(function(){try{var t=localStorage.getItem('lotoleidsa.theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="top">
   <img src="assets/banner.svg" alt="LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa, historia, no pronóstico" class="banner">
+  <div class="toolbar" role="group" aria-label="Preferencias de la aplicación">
+    <button id="instalar-app" type="button" hidden>📲 Instalar app</button>
+    <button id="tema-toggle" type="button" aria-pressed="false">🌙 Tema oscuro</button>
+  </div>
 </header>
 
 <section class="warning" role="alert">
@@ -36,7 +48,7 @@
   cualquier boleto. El 90% de exactitud es imposible.
 </section>
 
-<main>
+<main id="contenido" tabindex="-1">
   <section class="card" id="resumen">
     <h2>Resumen del periodo</h2>
     <p><strong>Periodo:</strong> <span id="periodo">calculando…</span>.</p>
@@ -139,6 +151,46 @@
         <tbody></tbody>
       </table>
     </div>
+  </section>
+
+  <section class="card" id="graficas">
+    <h2>📊 Gráficas y exploración por número</h2>
+    <p>Visualizaciones descriptivas de la historia registrada. Toca o pulsa
+    Enter en cualquier número para ver su detalle. Que un número se vea
+    «caliente», «frío» o atrasado <strong>no cambia su probabilidad</strong>
+    en el próximo sorteo: cada número sale con probabilidad 6/40 = 15%.</p>
+
+    <h3>Mapa de calor de los 40 números</h3>
+    <div class="buttons-row" role="group" aria-label="Modo del mapa de calor">
+      <button id="heatmap-frecuencia" type="button" aria-pressed="true">Frecuencia</button>
+      <button id="heatmap-atraso" type="button" aria-pressed="false">Atraso</button>
+    </div>
+    <div id="heatmap" class="heatmap" role="group"
+      aria-label="Mapa de calor: cada celda es un número del 1 al 40; actívala para ver su detalle"></div>
+    <p class="small" id="heatmap-leyenda">Color más intenso = más frecuente en la historia.
+    La tabla de frecuencia de arriba es la alternativa en texto de este gráfico.</p>
+
+    <div id="detalle-numero" aria-live="polite">
+      <p class="small">Selecciona un número en el mapa o en la tabla de frecuencia para ver su detalle histórico.</p>
+    </div>
+
+    <h3>Histograma de la suma de los 6 números</h3>
+    <div id="histograma-sumas"></div>
+    <p class="small" id="histograma-resumen">Calculando…</p>
+
+    <h3>Ventana móvil: últimos sorteos vs. histórico completo</h3>
+    <div class="buttons-row" role="group" aria-label="Tamaño de la ventana móvil">
+      <button id="ventana-30" type="button" aria-pressed="true">Últimos 30</button>
+      <button id="ventana-90" type="button" aria-pressed="false">Últimos 90</button>
+    </div>
+    <div id="ventana-movil"></div>
+    <p class="small">⚠️ Con 30 o 90 sorteos el ruido es grande: diferencias así
+    aparecen por puro azar. Es descripción del pasado reciente, no una señal;
+    la probabilidad futura de cada número sigue siendo 15%.</p>
+
+    <h3>Mapa de pares (qué números salen juntos)</h3>
+    <div id="heatmap-pares" class="pair-wrap"></div>
+    <p class="small" id="pares-resumen">Calculando…</p>
   </section>
 
   <section class="card">
