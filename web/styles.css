@@ -1,7 +1,8 @@
 :root { --bg:#0f172a; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --accent:#b45309; --gold:#facc15; --line:#e2e8f0; }
 * { box-sizing:border-box; }
 body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#f1f5f9; color:var(--ink); line-height:1.55; }
-.top { background:var(--bg); color:#fff; padding:24px 16px; text-align:center; }
+.top { background:var(--bg); color:#fff; padding:0; text-align:center; }
+.banner { display:block; width:100%; max-width:1280px; height:auto; margin:0 auto; }
 .logo { max-width:520px; width:90%; height:auto; }
 .tagline { margin:8px 0 0; color:#cbd5e1; }
 .warning { background:#fef3c7; border:3px solid var(--gold); color:#713f12; max-width:960px; margin:16px auto; padding:16px 20px; border-radius:12px; font-size:1.05rem; }
@@ -25,3 +26,8 @@ button:hover { background:#1e293b; }
 canvas { width:100%; height:auto; }
 footer { text-align:center; color:var(--muted); padding:20px; font-size:.9rem; }
 a { color:#0369a1; }
+
+.balls { font-size:1.1rem; }
+.boleto-inputs { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.boleto-num { width:64px; text-align:center; font-size:1.1rem; }
+.error { color:#b91c1c; font-weight:bold; }

@@ -4,48 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa</title>
-<meta name="description" content="Estadística histórica descriptiva del Loto de Leidsa, 103 sorteos (10 dic 2025 – 9 dic 2026). Historia, no pronóstico.">
+<meta name="description" content="Estadística histórica descriptiva del Loto de Leidsa, 301 sorteos (2024–2026). Boleto sugerido con probabilidad real y analizador de boleto. Historia, no pronóstico.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
-  <img src="assets/logo.svg" alt="LotoLeidsa Lab" class="logo">
-  <p class="tagline">Análisis histórico honesto del Loto de Leidsa</p>
+  <img src="assets/banner.svg" alt="LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa, historia, no pronóstico" class="banner">
 </header>
 
 <section class="warning" role="alert">
   <strong>⚠️ Historia, no pronóstico.</strong>
   Esto es estadística histórica descriptiva, <strong>NO una predicción</strong>.
-  Cada sorteo es independiente. Ningún número tiene más probabilidad en el
-  próximo sorteo por haber salido mucho o poco antes. Acertar los 6 números
-  con un boleto es <strong>1 en 3.838.380</strong>. El 90% de exactitud es
-  imposible.
+  Cada sorteo es independiente. Ningún número ni boleto tiene más probabilidad
+  en el próximo sorteo por haber salido mucho o poco antes. Acertar los 6 números
+  con un boleto es <strong>1 en 3.838.380 (0,000026%)</strong>, igual para
+  cualquier boleto. El 90% de exactitud es imposible.
 </section>
 
 <main>
   <section class="card" id="resumen">
     <h2>Resumen del periodo</h2>
-    <p><strong>Periodo:</strong> 10 de diciembre de 2025 a 9 de diciembre de 2026.</p>
-    <p><strong>Sorteos:</strong> <span id="total-sorteos">103</span> de 105 fechas esperadas
-    (<strong>98,1% de cobertura</strong>). Faltan el 24 y 31 de diciembre de 2025, sin sorteo.</p>
-    <p><strong>Frecuencia esperada por número:</strong> 15,45 veces (15% de los sorteos).</p>
-    <p><strong>Chi-cuadrado de uniformidad:</strong> χ² = 46,98, 39 gl, p = 0,178 — compatible con el azar.</p>
+    <p><strong>Periodo:</strong> 3 de enero de 2024 a 9 de diciembre de 2026.</p>
+    <p><strong>Sorteos:</strong> <span id="total-sorteos">301</span> de 307 fechas esperadas
+    (<strong>98,0% de cobertura</strong>). Sin sorteo: 25 dic 2024, 1 ene 2025,
+    22 y 25 oct 2025 (suspensión por lluvias), 24 y 31 dic 2025.</p>
+    <p><strong>Frecuencia esperada por número:</strong> 45,15 veces (15% de los sorteos).</p>
+    <p><strong>Chi-cuadrado de uniformidad:</strong> χ² = 37,06, 39 gl, p = 0,559 — compatible con el azar.
+    Al ampliar desde 2024 no apareció ningún patrón.</p>
     <div class="countdown" id="countdown">Próximo sorteo: sábado 12 de diciembre de 2026, 8:55 p. m. (hora de Rep. Dom.) — calculando…</div>
     <p class="small">Último sorteo del dataset: miércoles 9 de diciembre de 2026 — 11, 21, 29, 35, 36, 39 · Más 09 · Súper Más 01.</p>
+  </section>
+
+  <section class="card" id="sugerido">
+    <h2>🎟️ Boleto sugerido (con su probabilidad real)</h2>
+    <p>Los 6 números más frecuentes de 2024–2026, como referencia histórica.
+    <strong>No tienen más probabilidad que cualquier otro boleto.</strong></p>
+    <p id="boleto-sugerido" class="balls"></p>
+    <p><button id="boleto-azar" type="button">Generar un boleto al azar</button>
+    <span class="small">Misma probabilidad exacta que el sugerido.</span></p>
+    <p id="boleto-azar-resultado" class="balls" aria-live="polite"></p>
+    <h3>Probabilidad de éxito de cualquier boleto</h3>
+    <div class="table-wrap"><table id="tabla-probabilidades">
+      <thead><tr><th>Aciertos</th><th>Probabilidad</th></tr></thead><tbody></tbody>
+    </table></div>
+    <p class="small">6/6 = <strong>0,000026%</strong> (1 en 3.838.380) · 5/6 = 0,005315% ·
+    4/6 = 0,219% · 3/6 = 3,118% · al menos 3 = 3,343% · aciertos esperados: 0,90 por sorteo.
+    Es la misma tabla para el boleto sugerido, el de azar y el tuyo.</p>
+  </section>
+
+  <section class="card" id="analizador">
+    <h2>🔬 Analiza tu boleto</h2>
+    <p>Introduce tus 6 números (1–40, sin repetir) y mira su historia en
+    301 sorteos. Es un análisis histórico, no un veredicto: tu boleto tiene
+    exactamente la misma probabilidad que cualquier otro (6/6 = 0,000026%).</p>
+    <div class="boleto-inputs">
+      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 1" placeholder="1">
+      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 2" placeholder="2">
+      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 3" placeholder="3">
+      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 4" placeholder="4">
+      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 5" placeholder="5">
+      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 6" placeholder="6">
+      <button id="analizar-boleto" type="button">Analizar mi boleto</button>
+    </div>
+    <p class="small">Ejemplo: 10, 35, 22, 29, 14, 2</p>
+    <div id="resultado-analisis" aria-live="polite"></div>
   </section>
 
   <section class="card">
     <h2>🔥 Más frecuentes / ❄️ Menos frecuentes</h2>
     <div class="two-col">
-      <div>
-        <h3>Calientes (top 5)</h3>
-        <ol id="top-calientes"></ol>
-      </div>
-      <div>
-        <h3>Fríos (top 5)</h3>
-        <ol id="top-frios"></ol>
-      </div>
+      <div><h3>Calientes (top 5)</h3><ol id="top-calientes"></ol></div>
+      <div><h3>Fríos (top 5)</h3><ol id="top-frios"></ol></div>
     </div>
     <p class="small">Que un número haya salido más no significa que saldrá más en el próximo sorteo.</p>
   </section>
@@ -62,33 +92,30 @@
   </section>
 
   <section class="card">
-    <h2>🧪 Backtest: ¿servía jugar a los calientes?</h2>
-    <p>Corte el 10 de junio de 2026. Con solo los primeros 6 meses (50 sorteos) se eligieron
-    los 6 más calientes <strong>[2, 10, 29, 14, 15, 22]</strong> y los 6 más fríos
-    <strong>[5, 6, 16, 18, 27, 37]</strong>, y se probaron en los 6 meses siguientes (53 sorteos).</p>
-    <table>
-      <thead><tr><th>Estrategia</th><th>Aciertos medios / sorteo</th><th>Máximo</th></tr></thead>
+    <h2>🧪 Backtests: ¿servía jugar a los calientes?</h2>
+    <p>Entrenar con el pasado, probar en el futuro. Azar esperado: <strong>0,90</strong> aciertos/sorteo.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Prueba</th><th>Caliente</th><th>Fría</th><th>Control 1–6</th><th>Control 5,10,…,30</th></tr></thead>
       <tbody>
-        <tr><td>Jugada caliente</td><td><strong>1,04</strong></td><td>3 (nunca 4, 5 ni 6)</td></tr>
-        <tr><td>Jugada fría</td><td>0,85</td><td>3</td></tr>
-        <tr><td>Control 5, 10, 15, 20, 25, 30</td><td>0,98</td><td>3</td></tr>
-        <tr><td><strong>Azar esperado</strong></td><td><strong>0,90</strong></td><td>—</td></tr>
+        <tr><td>Entrenar 2024 (103) → probar 2025 (100)</td><td><strong>0,76</strong></td><td>0,94</td><td>1,07</td><td>0,89</td></tr>
+        <tr><td>Entrenar 2024–2025 (203) → probar 2026 (98)</td><td><strong>0,98</strong></td><td>0,92</td><td>0,87</td><td>1,01</td></tr>
       </tbody>
-    </table>
-    <p>La caliente quedó 0,14 por encima del azar y la fría 0,05 por debajo; con 53 sorteos
-    ambas diferencias caben dentro del ruido. <strong>Ninguna estrategia se acerca al 6/6.</strong></p>
+    </table></div>
+    <p>La caliente quedó por debajo del azar en 2025 y apenas por encima en 2026;
+    los controles fijos hicieron lo mismo o mejor. Ninguna estrategia llegó a
+    5 ni 6 aciertos. <strong>No hay patrón predictivo, ni con 301 sorteos.</strong></p>
   </section>
 
   <section class="card">
     <h2>🔎 Buscar un sorteo por fecha</h2>
     <label for="fecha">Fecha (miércoles o sábado):</label>
-    <input type="date" id="fecha" min="2025-12-10" max="2026-12-09" value="2026-12-09">
+    <input type="date" id="fecha" min="2024-01-03" max="2026-12-09" value="2026-12-09">
     <button id="buscar" type="button">Buscar</button>
     <p id="resultado-busqueda" aria-live="polite"></p>
   </section>
 
   <section class="card">
-    <h2>Todos los sorteos (103)</h2>
+    <h2>Todos los sorteos (301)</h2>
     <div class="table-wrap">
       <table id="tabla-sorteos">
         <thead><tr><th>Fecha</th><th>Números</th><th>Más</th><th>Súper Más</th></tr></thead>
@@ -100,22 +127,21 @@
   <section class="card">
     <h2>Metodología y limitaciones</h2>
     <p>Datos reconstruidos sorteo por sorteo desde agregadores públicos
-    (elnumerodehoy.com, loterianacional.com.do, lotodatard.com, labanca.do,
-    revistamercado.do, loteriashoy.net). El resultado que vale es siempre el
-    oficial de Leidsa. Se detectó que la tabla agregada de La Banca 2026
-    estaba mal (sumaba 669 frecuencias cuando 86 × 6 = 516, duplicando
-    números como "01" y "1"); por eso aquí todo se recalcula desde los
-    sorteos individuales. Ver el informe completo en el repositorio,
-    <code>docs/INFORME_LOTO_12_MESES.md</code>.</p>
+    (elnumerodehoy.com, deultimominuto.com, elboletoganador.com,
+    loterianacional.com.do, lotodatard.com, entre otros), cruzados con al
+    menos 2 fuentes cuando fue posible. El resultado que vale es siempre el
+    oficial de Leidsa. Informe completo en el repositorio:
+    <code>docs/INFORME_LOTO_2024_2026.md</code>.</p>
     <p><strong>Juego responsable:</strong> la lotería es entretenimiento, nunca
     una fuente de ingresos. Juega solo dinero que puedas permitirte perder y
     solo si eres mayor de edad.</p>
-    <p><a href="https://github.com/HackingByJT/loto-leidsa-lab">Código y datos en GitHub — HackingByJT/loto-leidsa-lab</a> · Licencia MIT.</p>
+    <p><a href="https://github.com/HackingByJT/loto-leidsa-lab">Código y datos en GitHub — HackingByJT/loto-leidsa-lab</a> ·
+    Licencia propietaria, todos los derechos reservados.</p>
   </section>
 </main>
 
 <footer>
-  <p>LotoLeidsa Lab © 2026 Enmanuel / HackingByJT · Licencia MIT ·
+  <p>LotoLeidsa Lab © 2026 Enmanuel / HackingByJT · Todos los derechos reservados ·
   Estadística histórica descriptiva, no pronóstico.</p>
 </footer>
 
