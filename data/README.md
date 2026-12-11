@@ -26,8 +26,8 @@ el resultado que vale es siempre el oficial.
 
 ## Licencia y advertencia
 
-Contenido propietario, todos los derechos reservados (ver `../LICENSE`):
-no se concede permiso de uso, copia ni redistribución sin permiso escrito.
+Licencia Apache 2.0 (ver `../LICENSE`): puedes usar, copiar y
+redistribuir este contenido cumpliendo las condiciones de esa licencia.
 
 Estos datos son **historia, no pronóstico**. Cada sorteo es independiente
 (6/40 = 15% por número; 6/6 = 1 en 3.838.380 = 0,000026% por boleto).
