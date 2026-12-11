@@ -1,1 +1,21 @@
-{"author":{"name":"Enmanuel / HackingByJT"},"description":"Análisis histórico honesto del Loto de Leidsa: frecuencias, atraso, chi-cuadrado y backtest sobre 103 sorteos (10 dic 2025 – 9 dic 2026). Estadística descriptiva, NO predicción: cada sorteo es independiente y acertar los 6 números es 1 en 3.838.380.","homepage":"https://github.com/HackingByJT/loto-leidsa-lab","keywords":["loto","leidsa","lottery","statistics","republica-dominicana"],"license":"MIT","name":"loto-leidsa-lab","repository":"https://github.com/HackingByJT/loto-leidsa-lab","skills":["./skills/loto-leidsa/SKILL.md"],"version":"1.0.0"}
+{
+  "author": {
+    "name": "Enmanuel / HackingByJT"
+  },
+  "description": "Análisis histórico honesto del Loto de Leidsa: frecuencias, atraso, chi-cuadrado, backtest, boleto sugerido con probabilidad real y analizador de boleto sobre 301 sorteos (2024–2026). Estadística descriptiva, NO predicción: cada sorteo es independiente y acertar los 6 números es 1 en 3.838.380.",
+  "homepage": "https://hackingbyjt.github.io/loto-leidsa-lab/",
+  "keywords": [
+    "loto",
+    "leidsa",
+    "lottery",
+    "statistics",
+    "republica-dominicana"
+  ],
+  "license": "UNLICENSED",
+  "name": "loto-leidsa-lab",
+  "repository": "https://github.com/HackingByJT/loto-leidsa-lab",
+  "skills": [
+    "./skills/loto-leidsa/SKILL.md"
+  ],
+  "version": "1.1.0"
+}
