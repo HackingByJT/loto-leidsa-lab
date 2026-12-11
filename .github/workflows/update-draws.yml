@@ -1,0 +1,97 @@
+name: Actualizar sorteos (PR de revisión)
+
+# Recoge el último sorteo del Loto de Leidsa jueves y domingo por la
+# mañana (el sorteo es mié/sáb 20:55 AST = 00:55 UTC; el agregador
+# labanca.do, CC BY 4.0, puede tardar horas en publicar) y, si ambas
+# fuentes coinciden y pasa la validación estricta, abre un PR de
+# revisión humana. Nunca se scrapea leidsa.com; el resultado oficial
+# de LEIDSA prevalece. Historia descriptiva, no predicción:
+# 6/6 = 1 en 3.838.380 por boleto. Licencia Apache 2.0.
+#
+# Notas de GitHub Actions:
+# - El schedule solo corre desde la rama por defecto (project), en UTC;
+#   puede retrasarse o descartarse bajo carga (por eso el minuto 37,
+#   no el 0) y en repos públicos se desactiva tras 60 días sin actividad.
+# - Los commits hechos con GITHUB_TOKEN no disparan otros workflows:
+#   por eso no se commitea directo, se abre PR; el merge humano sí
+#   dispara el deploy de Pages (pages.yml).
+# - fetch_latest.py: salida 0 = sin novedad o sorteo añadido;
+#   salida 2 = validación/segunda fuente/red, sin cambiar nada
+#   (el job falla a propósito para que se note).
+
+on:
+  schedule:
+    - cron: "37 14 * * 4,0" # jue y dom 14:37 UTC (10:37 AST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-draws
+  cancel-in-progress: false
+
+jobs:
+  update-draws:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (rama project)
+        uses: actions/checkout@v4
+        with:
+          ref: project
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recoger último sorteo (dos fuentes, validación estricta)
+        id: fetch
+        run: |
+          set +e
+          python tools/fetch_latest.py --pr-body-file pr-body.md | tee fetch-output.txt
+          code=${PIPESTATUS[0]}
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "::error::fetch_latest.py salió con 2 (validación/segunda fuente/red); no se cambió nada."
+            exit 2
+          elif [ "$code" -ne 0 ]; then
+            echo "::error::fetch_latest.py salió con código inesperado $code."
+            exit "$code"
+          fi
+          # Líneas máquina NEW_DRAW_* -> outputs del paso (si hay sorteo nuevo)
+          grep -E '^NEW_DRAW_(DATE|NUMBERS|MAS|SUPERMAS)=' fetch-output.txt \
+            | sed -E 's/^NEW_DRAW_DATE=/date=/; s/^NEW_DRAW_NUMBERS=/numbers=/; s/^NEW_DRAW_MAS=/mas=/; s/^NEW_DRAW_SUPERMAS=/supermas=/' \
+            >> "$GITHUB_OUTPUT" || true
+          if grep -q '^NO_NEW_DRAW' fetch-output.txt; then
+            echo "Sin sorteo nuevo; nada que hacer."
+          fi
+
+      # Solo cuentan los datos generados; fetch-output.txt y pr-body.md
+      # son artefactos del job y no deben entrar al PR.
+      - name: ¿Hubo cambios?
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain -- data web/data.js web/api web/feed.xml)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short -- data web/data.js web/api web/feed.xml
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Abrir PR de revisión
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/update-draws
+          base: project
+          title: "Datos: nuevo sorteo Loto Leidsa ${{ steps.fetch.outputs.date }} (${{ steps.fetch.outputs.numbers }} + Más ${{ steps.fetch.outputs.mas }} + Súper Más ${{ steps.fetch.outputs.supermas }})"
+          body-path: pr-body.md
+          commit-message: "Datos: sorteo ${{ steps.fetch.outputs.date }} (labanca.do CC BY 4.0 + elnumerodehoy.com)"
+          delete-branch: true
+          add-paths: |
+            data
+            web/data.js
+            web/api
+            web/feed.xml

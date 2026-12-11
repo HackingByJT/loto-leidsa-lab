@@ -1,0 +1,57 @@
+name: CI
+
+# Historia descriptiva, no predicción: 6/6 = 1 en 3.838.380 por boleto.
+# Licencia Apache 2.0.
+
+on:
+  push:
+    branches: ["project"]
+  pull_request:
+    branches: ["project"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compilar herramientas Python
+        run: python -m py_compile tools/analyze.py tools/advanced.py tools/build_data.py tools/fetch_latest.py
+
+      - name: Validar CSV de sorteos
+        run: python tools/build_data.py --check
+
+      - name: Análisis histórico (analyze.py)
+        run: python tools/analyze.py
+
+      # advanced.py tarda ~25 s; es aceptable en CI.
+      - name: Análisis avanzado (advanced.py)
+        run: python tools/advanced.py
+
+      - name: Sintaxis JavaScript de la web
+        run: |
+          node --check web/app.js
+          node --check web/data.js
+
+      - name: JSON válido (plugin, marketplace y API estática)
+        run: |
+          python -m json.tool .claude-plugin/plugin.json > /dev/null
+          python -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python -m json.tool web/api/draws.json > /dev/null
+          python -m json.tool web/api/stats.json > /dev/null
+
+      - name: Feed Atom bien formado
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('web/feed.xml')"
+
+      - name: Skill duplicada idéntica
+        run: diff skills/loto-leidsa/SKILL.md .claude/skills/loto-leidsa/SKILL.md
