@@ -3,14 +3,16 @@
 
 Lee el CSV de sorteos del Loto de Leidsa, valida cada sorteo, calcula
 frecuencias, atraso, chi-cuadrado de uniformidad y un backtest
-caliente vs. fría con corte el 10 de junio de 2026.
+caliente vs. fría (entrenar 2024 -> probar 2025, y entrenar
+2024-2025 -> probar 2026).
 
 Uso:
     python3 tools/analyze.py [ruta/al/csv]
 
 Aviso: esto es estadística histórica descriptiva, NO predicción.
 Cada sorteo es independiente y acertar los 6 números con un boleto
-es 1 en 3.838.380.
+es 1 en 3.838.380 (0,000026%), igual para cualquier boleto.
+Código propietario, todos los derechos reservados (ver LICENSE).
 """
 import csv
 import math
@@ -18,8 +20,10 @@ import sys
 from collections import Counter
 from datetime import date
 
-DEFAULT_CSV = "data/loto_leidsa_2025-12-10_a_2026-12-09.csv"
-CUT = "2026-06-10"  # corte del backtest: primeros 6 meses / segundos 6 meses
+DEFAULT_CSV = "data/loto_leidsa_2024-01-01_a_2026-12-09.csv"
+# Backtests: (etiqueta, fin del entrenamiento exclusivo, fin de la prueba exclusivo)
+BACKTESTS = [("entrenar 2024 -> probar 2025", "2025-01-01", "2026-01-01"),
+             ("entrenar 2024-2025 -> probar 2026", "2026-01-01", "9999-12-31")]
 
 
 def gammainc_reg(a, x):
@@ -122,7 +126,8 @@ def main():
 
     top = sorted(range(1, 41), key=lambda k: (-freq[k], k))
     print("\nTop 5 calientes:", [(k, freq[k]) for k in top[:5]])
-    print("Top 5 fríos:    ", [(k, freq[k]) for k in top[-5:]][::-1])
+    cold = sorted(range(1, 41), key=lambda k: (freq[k], k))
+    print("Top 5 fríos:    ", [(k, freq[k]) for k in cold[:5]])
 
     chi2 = sum((freq[k] - exp) ** 2 / exp for k in range(1, 41))
     print(f"\nChi-cuadrado de uniformidad: chi2 = {chi2:.2f}, gl = 39, "
@@ -138,31 +143,34 @@ def main():
         print(f"  {k}: última vez {rows[last[k]]['fecha']}, "
               f"{n - 1 - last[k]} sorteos, {dias} días")
 
-    # Backtest
-    first = [r for r in rows if r["fecha"] < CUT]
-    second = [r for r in rows if r["fecha"] >= CUT]
-    f1 = Counter()
-    for r in first:
-        f1.update(r["numeros"])
-    caliente = sorted(range(1, 41), key=lambda k: (-f1[k], k))[:6]
-    fria = sorted(range(1, 41), key=lambda k: (f1[k], k))[:6]
-    print(f"\nBacktest — corte {CUT}: primeros {len(first)} sorteos, segundos {len(second)}")
-    print(f"  Jugada caliente (solo con 1er periodo): {caliente}")
-    print(f"  Jugada fría    (solo con 1er periodo): {fria}")
-    for nombre, pick in [("Caliente", caliente), ("Fría", fria),
-                         ("Control 1-2-3-4-5-6", [1, 2, 3, 4, 5, 6]),
-                         ("Control 5,10,15,20,25,30", [5, 10, 15, 20, 25, 30])]:
-        media, mx = mean_hits(pick, second)
-        print(f"  {nombre:28s} media {media:.3f} aciertos/sorteo, máximo {mx}")
-    print("  Azar esperado: 0.900 aciertos/sorteo (6 x 6/40).")
-    print("  Ninguna estrategia llegó a 4, 5 ni 6 aciertos en el 2º periodo.")
+    # Backtests: elegir solo con el entrenamiento, probar en el futuro
+    for etiqueta, corte, fin in BACKTESTS:
+        first = [r for r in rows if r["fecha"] < corte]
+        second = [r for r in rows if corte <= r["fecha"] < fin]
+        if not first or not second:
+            continue
+        f1 = Counter()
+        for r in first:
+            f1.update(r["numeros"])
+        caliente = sorted(range(1, 41), key=lambda k: (-f1[k], k))[:6]
+        fria = sorted(range(1, 41), key=lambda k: (f1[k], k))[:6]
+        print(f"\nBacktest — {etiqueta}: entrenar {len(first)} sorteos, probar {len(second)}")
+        print(f"  Jugada caliente (solo entrenamiento): {sorted(caliente)}")
+        print(f"  Jugada fría    (solo entrenamiento): {sorted(fria)}")
+        for nombre, pick in [("Caliente", caliente), ("Fría", fria),
+                             ("Control 1-2-3-4-5-6", [1, 2, 3, 4, 5, 6]),
+                             ("Control 5,10,15,20,25,30", [5, 10, 15, 20, 25, 30])]:
+            media, mx = mean_hits(pick, second)
+            print(f"  {nombre:28s} media {media:.3f} aciertos/sorteo, máximo {mx}")
+        print("  Azar esperado: 0.900 aciertos/sorteo (6 x 6/40).")
 
     sums = [sum(r["numeros"]) for r in rows]
     print(f"\nSuma por sorteo: media {sum(sums) / n:.1f} (esperada 123.0), "
           f"mín {min(sums)}, máx {max(sums)}")
     pares = Counter(sum(1 for x in r["numeros"] if x % 2 == 0) for r in rows)
-    print("Números pares por sorteo:", dict(sorted(pares.items())),
-          "(esperado aprox: 0:1.6, 1:9.7, 2:24.1, 3:32.2, 4:24.1, 5:9.7, 6:1.6)")
+    from math import comb
+    esp_pares = {k: round(n * comb(20, k) * comb(20, 6 - k) / comb(40, 6), 1) for k in range(7)}
+    print("Números pares por sorteo:", dict(sorted(pares.items())), "(esperado aprox:", esp_pares, ")")
     print("\nConclusión: historia, no pronóstico. Cada sorteo es independiente; "
           "6/6 = 1 en 3.838.380 por boleto.")
     return 0
