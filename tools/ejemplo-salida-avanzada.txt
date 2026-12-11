@@ -1,0 +1,52 @@
+LotoLeidsa Lab — análisis avanzado (historia, no pronóstico)
+CSV: data/loto_leidsa_2024-01-01_a_2026-12-09.csv
+Sorteos: 301  (2024-01-03 a 2026-12-09)
+Aviso: ninguna prueba de este script predice el próximo sorteo; 6/6 = 1 en 3.838.380 (0,000026%) para cualquier boleto.
+
+1) Solapamiento consecutivo (300 pares de sorteos): media 0.843 (esperada 0,900)
+   Distribución observada: {0: 104, 1: 144, 2: 47, 3: 5} | esperada: {0: 105.1, 1: 130.5, 2: 54.4, 3: 9.4, 4: 0.7, 5: 0.0, 6: 0.0}
+   Chi-cuadrado (agrupado >=4): chi2 = 5.11, gl = 4, p = 0.276
+
+2) Huecos entre apariciones: 1766 huecos, media 6.54 sorteos (esperada geométrica 1/0,15 = 6.67), máximo 48
+   KS vs geométrica(p=0,15): D = 0.0214, p aprox. = 0.388 (aprox.: la geométrica es discreta)
+   Chi-cuadrado huecos (8 grupos): chi2 = 6.97, gl = 7, p = 0.432
+
+3) Miércoles (149) vs sábado (152): chi2 homogeneidad = 45.08, gl = 39, p chi2 = 0.232, p permutación (5000) = 0.082
+
+4) Estabilidad por año:
+   2024: 103 sorteos, chi2 = 42.58, gl = 39, p = 0.320
+   2025: 100 sorteos, chi2 = 37.60, gl = 39, p = 0.534
+   2026: 98 sorteos, chi2 = 43.97, gl = 39, p = 0.269
+   Correlación de frecuencias 2024-2025: r = -0.28
+   Correlación de frecuencias 2025-2026: r = 0.05
+   Correlación de frecuencias 2024-2026: r = 0.07
+
+5) Pares: esperado por par 5.79 veces; máximo observado 15 (20-22); top 5: 20-22=15, 10-15=14, 14-32=13, 22-39=13, 2-15=12
+
+6) Suma por sorteo: media 120.8 (esperada 123,0), desv. típica 27.1 (teórica 26.4), z de la media = -1.47, p = 0.141
+   Pares por sorteo: observado {0: 3, 1: 24, 2: 78, 3: 90, 4: 82, 5: 22, 6: 2}, esperado { 0: 3.0, 1: 24.3, 2: 72.2, 3: 101.9, 4: 72.2, 5: 24.3, 6: 3.0 }
+   Chi-cuadrado pares (agrupado): chi2 = 3.61, gl = 4, p = 0.461
+
+7) Más (1-12): 300 valores, 1 sin dato, esperado 25.0 por número, chi2 = 8.00, gl = 11, p = 0.713; conteos [30, 20, 21, 26, 31, 24, 26, 25, 18, 31, 22, 26]
+
+7) Súper Más (1-15): 301 valores, esperado 20.1 por número, chi2 = 20.68, gl = 14, p = 0.110; conteos [31, 18, 22, 22, 30, 19, 14, 18, 13, 15, 15, 21, 23, 16, 24]
+
+8) Número más caliente: 22 = 62 veces (esperado 45.15), z = +2.72, p sin corregir = 0.0065, p Bonferroni (x40) = 0.261
+
+8) Número más frío: 34 = 33 veces (esperado 45.15), z = -1.96, p sin corregir = 0.0498, p Bonferroni (x40) = 1.000
+   Umbral Bonferroni para 40 números: p < 0.0013
+   |z| crítico Bonferroni exacto: 3.23
+
+9) Bayes (posterior Beta por número):
+   22 (más caliente, 62/301 = 20.6%): media posterior prior uniforme Beta(1,1) = 20.8%; con contracción Beta(15,85) hacia 15% = 19.2%
+   34 (más frío, 33/301 = 11.0%): media posterior prior uniforme Beta(1,1) = 11.2%; con contracción Beta(15,85) hacia 15% = 12.0%
+   Nota: elegir el máximo de 40 números sesga la estimación al alza; tras Bonferroni no es significativo (ver punto 8).
+
+10) Monte Carlo (semilla 20261211, 10000 periodos de 301 sorteos):
+   chi-cuadrado de uniformidad: observado 37.06, simulado mediana 33.29, rango 5-95% [22.48, 47.20], percentil del observado = 68.1
+   frecuencia máxima: observado 62, simulado mediana 59, rango 5-95% [55, 65], percentil del observado = 87.0
+   frecuencia mínima: observado 33, simulado mediana 32, rango 5-95% [28, 36], percentil del observado = 67.7
+   media backtest caliente 2024-2025->2026: observado 0.980, simulado mediana 0.898, rango 5-95% [0.765, 1.031], percentil del observado = 85.0
+   máximo de pares (2000 periodos): observado 15, simulado mediana 14, rango 5-95% [13, 17], percentil del observado = 79.7
+
+Veredicto: si los p-valores no son pequeños y los percentiles Monte Carlo no son extremos, todo es compatible con el azar. Ninguna de estas pruebas convierte la historia en predicción: 6/6 = 0,000026% por boleto.

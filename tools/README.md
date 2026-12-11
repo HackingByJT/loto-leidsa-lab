@@ -5,6 +5,7 @@ CLI reproducible, solo biblioteca estándar de Python.
 ```bash
 python3 tools/analyze.py
 python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
+python3 tools/advanced.py
 ```
 
 ## Qué hace
@@ -17,6 +18,17 @@ python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
    2026. Calientes/fríos elegidos solo con el entrenamiento, dos controles
    fijos, azar esperado 0,90 aciertos/sorteo.
 5. Suma media por sorteo y distribución par/impar.
+
+## advanced.py — análisis estadístico avanzado
+
+Diez pruebas reproducibles (semilla fija) sobre los 301 sorteos:
+solapamiento entre sorteos consecutivos, huecos entre apariciones vs.
+geométrica, miércoles vs. sábado (permutación), estabilidad por año,
+co-ocurrencia de pares, suma y pares/impares, Más y Súper Más,
+z por número con corrección de Bonferroni, contracción bayesiana y
+Monte Carlo (10.000 periodos de 301 sorteos). Tarda ~25 s.
+Salida de ejemplo en `ejemplo-salida-avanzada.txt`. Veredicto: todo
+compatible con el azar; ninguna prueba predice el próximo sorteo.
 
 ## Salida de ejemplo
 
