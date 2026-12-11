@@ -39,6 +39,24 @@ Monte Carlo (10.000 periodos de 301 sorteos). Tarda ~25 s.
 Salida de ejemplo en `ejemplo-salida-avanzada.txt`. Veredicto: todo
 compatible con el azar; ninguna prueba predice el próximo sorteo.
 
+## mas_supermas.py — análisis completo de Más y Súper Más (v1.4.0)
+
+```bash
+python3 tools/mas_supermas.py
+python3 tools/mas_supermas.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
+```
+
+Solo biblioteca estándar, semilla fija 20261211. Analiza Más (1–12, 300
+valores; el de 2024-01-10 está en blanco y se excluye, nunca se inventa)
+y Súper Más (1–15, 301 valores): frecuencias y atrasos, chi-cuadrado de
+uniformidad (Más p = 0,713; Súper Más p = 0,110), Bonferroni, huecos vs.
+geométrica, miércoles vs. sábado, estabilidad anual, backtests de
+calientes/fríos, parejas Más×Súper Más con Monte Carlo, independencia
+frente a la suma principal y probabilidades exactas combinadas
+(6/6+Más = 1 en 46.060.560; 6/6+ambos = 1 en 690.908.400). Historia
+descriptiva, no predicción: cada Más 1/12 y cada Súper Más 1/15.
+Salida de ejemplo: `ejemplo-salida-mas-supermas.txt`.
+
 ## fetch_latest.py — buscar y validar el sorteo más reciente (v1.3.0)
 
 ```bash

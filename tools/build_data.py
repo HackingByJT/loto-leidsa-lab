@@ -8,6 +8,9 @@ fecha sale de los datos):
   web/data.js          var LOTO_DRAWS = [...] para la web
   web/api/draws.json   todos los sorteos + metadatos (JSON público)
   web/api/stats.json   frecuencias, atraso, chi-cuadrado, probabilidades
+                       (incluye secciones "mas" y "supermas" con sus
+                       frecuencias, chi-cuadrado y probabilidades exactas
+                       individuales y combinadas con el 6/6)
   web/feed.xml         Atom con los últimos 10 sorteos
 
 Uso:
@@ -215,6 +218,89 @@ def render_draws_json(draws):
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
+def _prob_entry(denominator):
+    p = 1 / denominator
+    return {
+        "fraccion": f"1/{denominator}",
+        "uno_en": denominator,
+        "probabilidad": p,
+        "porcentaje": p * 100,
+    }
+
+
+def extra_stats(draws, key, maximum, label):
+    """Estadística descriptiva de Más (1-12) o Súper Más (1-15).
+
+    Historia, no predicción: cualquier valor tiene la misma probabilidad
+    (1/12 el Más, 1/15 el Súper Más) en el próximo sorteo.
+    """
+    n = len(draws)
+    freq, last, faltantes = Counter(), {}, []
+    for i, d in enumerate(draws):
+        v = d[key]
+        if v is None:
+            faltantes.append(d["fecha"])
+        else:
+            freq[v] += 1
+            last[v] = i
+    valores = sum(freq.values())
+    esperado = valores / maximum if valores else 0.0
+    chi2 = (sum((freq[k] - esperado) ** 2 / esperado
+                for k in range(1, maximum + 1)) if esperado else float("nan"))
+    df = maximum - 1
+    p = chi2_p_value(chi2, df)
+    top = max(range(1, maximum + 1), key=lambda k: (freq[k], -k))
+    empatados = [k for k in range(1, maximum + 1) if freq[k] == freq[top]]
+    combos = comb(40, 6)
+    return {
+        "etiqueta": label,
+        "rango": [1, maximum],
+        "valores": valores,
+        "fechas_sin_valor": faltantes,
+        "esperado": esperado,
+        "esperado_porcentaje": 100 / maximum,
+        "numeros": [
+            {
+                "numero": k,
+                "veces": freq[k],
+                "porcentaje": freq[k] / valores * 100 if valores else 0.0,
+                "ultima_vez": draws[last[k]]["fecha"] if k in last else None,
+                "atraso_sorteos": (n - 1 - last[k]) if k in last else n,
+            }
+            for k in range(1, maximum + 1)
+        ],
+        "chi_cuadrado": {
+            "chi2": chi2,
+            "df": df,
+            "grados_libertad": df,
+            "p": p,
+            "p_valor": p,
+            "interpretacion": (
+                "p > 0.05: la distribución histórica es compatible con "
+                "el azar; no predice nada." if p > 0.05 else
+                "p <= 0.05: aun así es historia descriptiva, no una "
+                "predicción; cada sorteo es independiente."),
+        },
+        "sugerido_historico": {
+            "numero": top,
+            "veces": freq[top],
+            "porcentaje": freq[top] / valores * 100 if valores else 0.0,
+            "empatados": empatados,
+            "nota": f"El {label} más frecuente en la historia registrada "
+                    f"(desempate por el número menor). Es descriptivo, NO "
+                    f"una predicción: su probabilidad es la misma que la "
+                    f"de cualquier {label}, 1/{maximum}.",
+        },
+        "probabilidades_exactas": {
+            "acertar": _prob_entry(maximum),
+            "seis_de_seis_y_este": _prob_entry(combos * maximum),
+            "nota": f"1/{maximum} para cualquier {label}; combinado con "
+                    f"el 6/6: 1/({combos} x {maximum}). Igual para "
+                    f"cualquier combinación.",
+        },
+    }
+
+
 def compute_stats(draws):
     n = len(draws)
     freq, last = Counter(), {}
@@ -270,6 +356,21 @@ def compute_stats(draws):
             "seis_de_seis": "1 en 3.838.380 (0,000026%)",
             "por_aciertos": probabilidades,
             "nota": "Hipergeométrica exacta: C(6,k)*C(34,6-k)/C(40,6).",
+        },
+        "mas": extra_stats(draws, "mas", 12, "Más"),
+        "supermas": extra_stats(draws, "supermas", 15, "Súper Más"),
+        "probabilidades_combinadas": {
+            "mas": _prob_entry(12),
+            "supermas": _prob_entry(15),
+            "mas_y_supermas": _prob_entry(12 * 15),
+            "seis_de_seis_y_mas": _prob_entry(total_combos * 12),
+            "seis_de_seis_y_supermas": _prob_entry(total_combos * 15),
+            "seis_de_seis_mas_y_supermas": _prob_entry(total_combos * 12 * 15),
+            "nota": "Probabilidades exactas e idénticas para cualquier "
+                    "combinación: Más 1/12, Súper Más 1/15, ambos 1/180; "
+                    "con el 6/6 se multiplica el denominador C(40,6) "
+                    "por 12, 15 o 180. Historia descriptiva, no "
+                    "predicción.",
         },
     }
 
@@ -359,6 +460,15 @@ def main(argv=None):
           f"gl = 39, p = {stats['chi_cuadrado']['p_valor']:.3f}")
     print("Boleto histórico (descriptivo, no predicción): "
           f"{stats['boleto_sugerido_historico']['numeros']}")
+    for key, label in (("mas", "Más"), ("supermas", "Súper Más")):
+        s = stats[key]
+        print(f"{label}: {s['valores']} valores, esperado "
+              f"{s['esperado']:.2f}, chi2 = {s['chi_cuadrado']['chi2']:.2f}, "
+              f"gl = {s['chi_cuadrado']['df']}, "
+              f"p = {s['chi_cuadrado']['p']:.3f}, más frecuente "
+              f"{s['sugerido_historico']['numero']} "
+              f"({s['sugerido_historico']['veces']} veces; descriptivo, "
+              f"misma probabilidad que cualquier {label})")
     for path in outputs:
         print(f"Generado: {os.path.relpath(path, args.root)} "
               f"({os.path.getsize(path)} bytes)")

@@ -1,0 +1,188 @@
+LotoLeidsa Lab v1.4.0 — Más (1-12) y Súper Más (1-15): historia, no pronóstico
+CSV: data/loto_leidsa_2024-01-01_a_2026-12-09.csv
+Sorteos: 301  (2024-01-03 a 2026-12-09)
+Más: 300 valores conocidos; sin dato en 2024-01-10 (excluido, no inventado).
+Súper Más: 301 valores conocidos; sin datos faltantes.
+Aviso: ninguna tabla de este script predice el próximo sorteo. Cada número de Más sale con probabilidad 1/12 (8,3333%) y cada número de Súper Más con 1/15 (6,6667%) en el próximo sorteo, haya salido mucho, poco o lleve tiempo sin salir.
+
+1) Frecuencias, última aparición y retraso
+   Retraso = sorteos posteriores al último en que salió el número sin que volviera a salir (0 = salió en el último sorteo). Un retraso grande no hace al número más probable: no está "debido".
+
+   Más (1-12): 300 valores, esperado por número 25,00 veces (8,3333%)
+   núm | veces |     % | esperado | última vez | retraso (sorteos)
+     1 |    30 | 10,00% |    25,00 | 2026-10-10 | 17
+     2 |    20 |  6,67% |    25,00 | 2026-10-31 | 11
+     3 |    21 |  7,00% |    25,00 | 2026-11-28 | 3
+     4 |    26 |  8,67% |    25,00 | 2026-12-02 | 2
+     5 |    31 | 10,33% |    25,00 | 2026-09-23 | 22
+     6 |    24 |  8,00% |    25,00 | 2026-12-05 | 1
+     7 |    26 |  8,67% |    25,00 | 2026-09-26 | 21
+     8 |    25 |  8,33% |    25,00 | 2026-11-21 | 5
+     9 |    18 |  6,00% |    25,00 | 2026-12-09 | 0
+    10 |    31 | 10,33% |    25,00 | 2026-10-24 | 13
+    11 |    22 |  7,33% |    25,00 | 2026-11-25 | 4
+    12 |    26 |  8,67% |    25,00 | 2026-10-17 | 15
+   Caliente(s): 5, 10 con 31 veces (10,33%; esperado 25,00). Frío(s): 9 con 18 veces (6,00%).
+   Mayor retraso: 5 lleva 22 sorteos sin salir (última vez 2026-09-23); 7 lleva 21 sorteos sin salir (última vez 2026-09-26); 1 lleva 17 sorteos sin salir (última vez 2026-10-10).
+   Chi-cuadrado de uniformidad: chi2 = 8,00, gl = 11, p = 0,713.
+   Veredicto Más: compatible con el azar: no hay evidencia de que se aparte de lo que produciría un sorteo justo. El rango 18-31 alrededor de 25,00 es el tipo de dispersión que el azar produce solo.
+
+   Súper Más (1-15): 301 valores, esperado por número 20,07 veces (6,6667%)
+   núm | veces |     % | esperado | última vez | retraso (sorteos)
+     1 |    31 | 10,30% |    20,07 | 2026-12-09 | 0
+     2 |    18 |  5,98% |    20,07 | 2026-09-19 | 23
+     3 |    22 |  7,31% |    20,07 | 2026-12-02 | 2
+     4 |    22 |  7,31% |    20,07 | 2026-11-14 | 7
+     5 |    30 |  9,97% |    20,07 | 2026-11-21 | 5
+     6 |    19 |  6,31% |    20,07 | 2026-09-23 | 22
+     7 |    14 |  4,65% |    20,07 | 2026-11-04 | 10
+     8 |    18 |  5,98% |    20,07 | 2026-08-08 | 35
+     9 |    13 |  4,32% |    20,07 | 2026-11-11 | 8
+    10 |    15 |  4,98% |    20,07 | 2026-10-14 | 16
+    11 |    15 |  4,98% |    20,07 | 2026-09-05 | 27
+    12 |    21 |  6,98% |    20,07 | 2026-10-07 | 18
+    13 |    23 |  7,64% |    20,07 | 2026-12-05 | 1
+    14 |    16 |  5,32% |    20,07 | 2026-11-18 | 6
+    15 |    24 |  7,97% |    20,07 | 2026-11-28 | 3
+   Caliente(s): 1 con 31 veces (10,30%; esperado 20,07). Frío(s): 9 con 13 veces (4,32%).
+   Mayor retraso: 8 lleva 35 sorteos sin salir (última vez 2026-08-08); 11 lleva 27 sorteos sin salir (última vez 2026-09-05); 2 lleva 23 sorteos sin salir (última vez 2026-09-19).
+   Chi-cuadrado de uniformidad: chi2 = 20,68, gl = 14, p = 0,110.
+   Veredicto Súper Más: compatible con el azar: no hay evidencia de que se aparte de lo que produciría un sorteo justo. El rango 13-31 alrededor de 20,07 es el tipo de dispersión que el azar produce solo.
+
+2) ¿Algún número se aparta de verdad? Z por número + Bonferroni
+   Mirar 12 (o 15) números a la vez garantiza que alguno parezca extremo por azar; Bonferroni exige p < 0,05/núm. de números.
+
+   Más: esperado 25,00, desviación binomial 4,79; umbral Bonferroni p < 0,0042 (|z| > 2,87).
+   núm | veces |     z | p sin corregir | p Bonferroni
+     1 |    30 |  +1,04 |         0,2963 | 1,000
+     2 |    20 |  -1,04 |         0,2963 | 1,000
+     3 |    21 |  -0,84 |         0,4034 | 1,000
+     4 |    26 |  +0,21 |         0,8345 | 1,000
+     5 |    31 |  +1,25 |         0,2101 | 1,000
+     6 |    24 |  -0,21 |         0,8345 | 1,000
+     7 |    26 |  +0,21 |         0,8345 | 1,000
+     8 |    25 |  +0,00 |         1,0000 | 1,000
+     9 |    18 |  -1,46 |         0,1437 | 1,000
+    10 |    31 |  +1,25 |         0,2101 | 1,000
+    11 |    22 |  -0,63 |         0,5309 | 1,000
+    12 |    26 |  +0,21 |         0,8345 | 1,000
+   El más extremo es el 9: z = -1,46, p sin corregir 0,1437, p Bonferroni 1,000.
+   Veredicto Más: ningún número supera el umbral corregido; el más extremo es lo que se espera al mirar varios números a la vez.
+
+   Súper Más: esperado 20,07, desviación binomial 4,33; umbral Bonferroni p < 0,0033 (|z| > 2,94).
+   núm | veces |     z | p sin corregir | p Bonferroni
+     1 |    31 |  +2,53 |         0,0115 | 0,173
+     2 |    18 |  -0,48 |         0,6330 | 1,000
+     3 |    22 |  +0,45 |         0,6551 | 1,000
+     4 |    22 |  +0,45 |         0,6551 | 1,000
+     5 |    30 |  +2,30 |         0,0217 | 0,326
+     6 |    19 |  -0,25 |         0,8053 | 1,000
+     7 |    14 |  -1,40 |         0,1610 | 1,000
+     8 |    18 |  -0,48 |         0,6330 | 1,000
+     9 |    13 |  -1,63 |         0,1025 | 1,000
+    10 |    15 |  -1,17 |         0,2417 | 1,000
+    11 |    15 |  -1,17 |         0,2417 | 1,000
+    12 |    21 |  +0,22 |         0,8292 | 1,000
+    13 |    23 |  +0,68 |         0,4979 | 1,000
+    14 |    16 |  -0,94 |         0,3474 | 1,000
+    15 |    24 |  +0,91 |         0,3634 | 1,000
+   El más extremo es el 1: z = 2,53, p sin corregir 0,0115, p Bonferroni 0,173.
+   Veredicto Súper Más: ningún número supera el umbral corregido; el más extremo es lo que se espera al mirar varios números a la vez.
+
+3) Huecos entre apariciones consecutivas vs. geométrica
+   Si cada sorteo es independiente con p = 1/12 (Más) o 1/15 (Súper Más), el hueco entre dos apariciones del mismo número sigue una geométrica de media 12 (o 15) sorteos. Los huecos de Más se miden en sorteos con dato conocido (se excluye el 2024-01-10 sin dato). Ojo: la media de los huecos ya cerrados tiende a quedar algo por debajo de 12/15, porque los huecos largos que aún no se han cerrado al final del periodo no entran en la cuenta.
+
+   Más: 288 huecos, media 11,53 sorteos (esperada 12,0), mediana 8,0, máximo 52 (número 3, de 2024-06-01 a 2024-11-30).
+   Grupos observado (esperado): 1-1: 23 (esp. 24,0); 2-2: 25 (esp. 22,0); 3-3: 25 (esp. 20,2); 4-4: 13 (esp. 18,5); 5-5: 20 (esp. 16,9); 6-8: 51 (esp. 42,8); 9-12: 46 (esp. 42,2); 13-18: 28 (esp. 41,2); 19-+: 57 (esp. 60,1)
+   Chi-cuadrado agrupado: chi2 = 10,10, gl = 8, p = 0,258. KS vs geométrica: D = 0,0612, p aprox. = 0,224 (aprox.: la geométrica es discreta).
+   Veredicto Más: compatible con el azar: no hay evidencia de que se aparte de lo que produciría un sorteo justo. Huecos largos y repeticiones seguidas son normales con sorteos independientes.
+
+   Súper Más: 286 huecos, media 14,19 sorteos (esperada 15,0), mediana 11,0, máximo 87 (número 9, de 2024-06-08 a 2025-04-16).
+   Grupos observado (esperado): 1-1: 23 (esp. 19,1); 2-2: 22 (esp. 17,8); 3-3: 14 (esp. 16,6); 4-4: 17 (esp. 15,5); 5-5: 17 (esp. 14,5); 6-9: 38 (esp. 48,9); 10-14: 44 (esp. 44,8); 15-21: 50 (esp. 41,7); 22-+: 61 (esp. 67,2)
+   Chi-cuadrado agrupado: chi2 = 7,45, gl = 8, p = 0,489. KS vs geométrica: D = 0,0388, p aprox. = 0,774 (aprox.: la geométrica es discreta).
+   Veredicto Súper Más: compatible con el azar: no hay evidencia de que se aparte de lo que produciría un sorteo justo. Huecos largos y repeticiones seguidas son normales con sorteos independientes.
+
+4) Miércoles vs. sábado (homogeneidad)
+   Chi-cuadrado de homogeneidad y p por permutación de etiquetas (5.000 permutaciones, semilla 20261211).
+
+   Más: miércoles 148 valores, sábado 152.
+   Conteo miércoles: 1=14, 2=4, 3=7, 4=15, 5=17, 6=10, 7=12, 8=16, 9=13, 10=15, 11=11, 12=14
+   Conteo sábado:    1=16, 2=16, 3=14, 4=11, 5=14, 6=14, 7=14, 8=9, 9=5, 10=16, 11=11, 12=12
+   Chi2 homogeneidad = 17,04, gl = 11, p chi2 = 0,107, p permutación = 0,112.
+   Veredicto Más: compatible con el azar: no hay evidencia de que se aparte de lo que produciría un sorteo justo. No hay un "número de miércoles" ni de sábado aprovechable.
+
+   Súper Más: miércoles 149 valores, sábado 152.
+   Conteo miércoles: 1=16, 2=9, 3=10, 4=10, 5=16, 6=9, 7=7, 8=6, 9=7, 10=8, 11=7, 12=12, 13=15, 14=7, 15=10
+   Conteo sábado:    1=15, 2=9, 3=12, 4=12, 5=14, 6=10, 7=7, 8=12, 9=6, 10=7, 11=8, 12=9, 13=8, 14=9, 15=14
+   Chi2 homogeneidad = 6,24, gl = 14, p chi2 = 0,960, p permutación = 0,961.
+   Veredicto Súper Más: compatible con el azar: no hay evidencia de que se aparte de lo que produciría un sorteo justo. No hay un "número de miércoles" ni de sábado aprovechable.
+
+5) Frecuencias por año y estabilidad (correlación entre años)
+   Si hubiera números "buenos" persistentes, las frecuencias de un año se parecerían a las del siguiente (r cercano a 1). Con solo 12-15 números la correlación es ruidosa; r cercano a 0 o negativo es lo que deja el azar.
+
+   Más:
+   2024 (102 valores, esperado 8,5): 1=9, 2=10, 3=5, 4=8, 5=12, 6=8, 7=9, 8=11, 9=4, 10=11, 11=8, 12=7 | chi2 = 7,41, gl = 11, p = 0,765
+   2025 (100 valores, esperado 8,3): 1=12, 2=7, 3=6, 4=12, 5=10, 6=8, 7=9, 8=8, 9=7, 10=8, 11=7, 12=6 | chi2 = 5,60, gl = 11, p = 0,899
+   2026 (98 valores, esperado 8,2): 1=9, 2=3, 3=10, 4=6, 5=9, 6=8, 7=8, 8=6, 9=7, 10=12, 11=7, 12=13 | chi2 = 10,00, gl = 11, p = 0,530
+   Correlación de frecuencias 2024-2025: r = 0,39 (p aprox. = 0,214, 12 números).
+   Correlación de frecuencias 2025-2026: r = -0,16 (p aprox. = 0,627, 12 números).
+   Correlación de frecuencias 2024-2026: r = -0,10 (p aprox. = 0,763, 12 números).
+   Veredicto Más: las correlaciones entre años no muestran persistencia aprovechable; el caliente de un año no tiende a seguir caliente al siguiente.
+
+   Súper Más:
+   2024 (103 valores, esperado 6,9): 1=9, 2=8, 3=5, 4=8, 5=15, 6=7, 7=5, 8=4, 9=6, 10=3, 11=4, 12=7, 13=7, 14=6, 15=9 | chi2 = 17,15, gl = 14, p = 0,249
+   2025 (100 valores, esperado 6,7): 1=13, 2=5, 3=8, 4=8, 5=8, 6=9, 7=3, 8=8, 9=3, 10=5, 11=6, 12=8, 13=6, 14=4, 15=6 | chi2 = 14,30, gl = 14, p = 0,428
+   2026 (98 valores, esperado 6,5): 1=9, 2=5, 3=9, 4=6, 5=7, 6=3, 7=6, 8=6, 9=4, 10=7, 11=5, 12=6, 13=10, 14=6, 15=9 | chi2 = 8,53, gl = 14, p = 0,860
+   Correlación de frecuencias 2024-2025: r = 0,35 (p aprox. = 0,198, 15 números).
+   Correlación de frecuencias 2025-2026: r = 0,28 (p aprox. = 0,306, 15 números).
+   Correlación de frecuencias 2024-2026: r = 0,19 (p aprox. = 0,507, 15 números).
+   Veredicto Súper Más: las correlaciones entre años no muestran persistencia aprovechable; el caliente de un año no tiende a seguir caliente al siguiente.
+
+6) Backtest honesto: jugar el caliente (y el frío) del pasado
+   Regla fijada antes de mirar el resultado: el número más frecuente del periodo de entrenamiento (empate: el menor) se "juega" en cada sorteo del periodo siguiente. Lo mismo con el menos frecuente. Acertar por azar sería 1/12 = 8,3333% en Más y 1/15 = 6,6667% en Súper Más.
+
+   Más (azar = 8,3333% por sorteo):
+   2024 -> 2025, caliente: número 5 (12 veces en entrenamiento); aciertos 10/100 = 10,00% (azar 8,3333%, esperados 8,3 aciertos).
+   2024 -> 2025, frío: número 9 (4 veces en entrenamiento); aciertos 7/100 = 7,00% (azar 8,3333%, esperados 8,3 aciertos).
+   2024+2025 -> 2026, caliente: número 5 (22 veces en entrenamiento); aciertos 9/98 = 9,18% (azar 8,3333%, esperados 8,2 aciertos).
+   2024+2025 -> 2026, frío: número 3 (11 veces en entrenamiento; empate entre 3, 9, se elige el menor); aciertos 10/98 = 10,20% (azar 8,3333%, esperados 8,2 aciertos).
+   Veredicto Más: jugar el caliente o el frío del pasado rinde como el azar; la historia no se convierte en ventaja.
+
+   Súper Más (azar = 6,6667% por sorteo):
+   2024 -> 2025, caliente: número 5 (15 veces en entrenamiento); aciertos 8/100 = 8,00% (azar 6,6667%, esperados 6,7 aciertos).
+   2024 -> 2025, frío: número 10 (3 veces en entrenamiento); aciertos 5/100 = 5,00% (azar 6,6667%, esperados 6,7 aciertos).
+   2024+2025 -> 2026, caliente: número 5 (23 veces en entrenamiento); aciertos 7/98 = 7,14% (azar 6,6667%, esperados 6,5 aciertos).
+   2024+2025 -> 2026, frío: número 7 (8 veces en entrenamiento; empate entre 7, 10, se elige el menor); aciertos 6/98 = 6,12% (azar 6,6667%, esperados 6,5 aciertos).
+   Veredicto Súper Más: jugar el caliente o el frío del pasado rinde como el azar; la historia no se convierte en ventaja.
+
+7) Co-ocurrencia Más x Súper Más (¿salen juntos algunos pares?)
+   300 parejas con ambos datos (se excluye el sorteo sin Más), 180 parejas posibles, esperado por pareja 1,67 veces.
+   Distribución de conteos por pareja: 0 veces: 37 parejas, 1 veces: 53 parejas, 2 veces: 46 parejas, 3 veces: 30 parejas, 4 veces: 8 parejas, 5 veces: 3 parejas, 6 veces: 3 parejas.
+   Máximo observado: 6 veces, pareja(s) Más 3 + Súper Más 15, Más 5 + Súper Más 13, Más 12 + Súper Más 5. Top 5: 3+15=6, 5+13=6, 12+5=6, 1+1=5, 8+5=5.
+   Monte Carlo (semilla 20261211, 5.000 simulaciones de 300 parejas al azar): máximo simulado mediana 6, rango 5-95% [5, 8]; percentil del máximo observado = 74,0, P(máximo simulado >= 6) = 0,739.
+   Chi2 de la tabla 12x15 = 190,8; percentil Monte Carlo = 74,5 (mediana simulada 178,8, rango 5-95% [148,8, 211,2]). El esperado por celda (1,67) es pequeño para el p asintótico; por eso se usa Monte Carlo.
+   Veredicto: con 180 parejas y esperado 1,67 por pareja, que alguna se repita varias veces es lo normal bajo azar; no hay pareja "que sale junta" aprovechable.
+
+8) Independencia: correlación con la suma de los 6 principales
+   Más vs suma principal: n = 300, r = 0,078, r² = 0,61% de varianza compartida, p = 0,179.
+   Súper Más vs suma principal: n = 301, r = 0,028, r² = 0,08% de varianza compartida, p = 0,630.
+   Más vs Súper Más: n = 300, r = -0,001, r² = 0,00% de varianza compartida, p = 0,983.
+   Veredicto: correlaciones cercanas a 0; ni la suma de los 6 principales ni el otro número extra dicen nada útil sobre Más o Súper Más. Son sorteos extra independientes a efectos prácticos.
+
+9) Probabilidades exactas (calculadas, no estimadas)
+   Acertar Más (1 número de 1-12): 1/12 = 1 en 12 (8,3333%) por boleto.
+   Acertar Súper Más (1 número de 1-15): 1/15 = 1 en 15 (6,6667%) por boleto.
+   Acertar Más y Súper Más a la vez: 1/180 = 1 en 180 (0,5556%) por boleto.
+   6/6 principales: 1/3.838.380 = 1 en 3.838.380 (0,00002605%) por boleto.
+   6/6 + Más: 1/46.060.560 = 1 en 46.060.560 (0,00000217%) por boleto.
+   6/6 + Súper Más: 1/57.575.700 = 1 en 57.575.700 (0,00000174%) por boleto.
+   6/6 + Más + Súper Más: 1/690.908.400 = 1 en 690.908.400 (0,000000145%) por boleto.
+   3 o más principales (sin extras): 6415/191.919 = 1 en 30 (3,3426%) por boleto.
+   3 o más principales + Más: 6415/2.303.028 = 1 en 359 (0,2785%) por boleto.
+   3 o más principales + Súper Más: 1283/575.757 = 1 en 449 (0,2228%) por boleto.
+   3 o más principales + Más + Súper Más: 1283/6.909.084 = 1 en 5.385 (0,0186%) por boleto.
+   Detalle: C(40,6) = 3.838.380; 6/6+Más es 1 en 46.060.560, 6/6+Súper Más 1 en 57.575.700 y 6/6+ambos 1 en 690.908.400. P(>=3 principales) sale de la hipergeométrica sumando k=3..6: C(6,k)·C(34,6-k)/C(40,6); multiplicar por 1/12, 1/15 o 1/180 da las filas con extras, porque los extras son independientes de los principales.
+   Nota de costo: si en otra parte del proyecto se usa RD$50 por boleto, es un supuesto etiquetado como tal; este script no afirma ningún precio de jugar Más o Súper Más.
+   Veredicto: estas probabilidades son idénticas para cualquier boleto y cualquier número, caliente, frío o retrasado. Añadir Más divide la probabilidad entre 12 y añadir Súper Más entre 15; ninguno mejora la probabilidad de los 6 principales.
+
+Veredicto general: frecuencias, huecos, miércoles/sábado, años, backtests, co-ocurrencia y correlaciones son compatibles con sorteos justos e independientes. Esto describe 2024-2026; no predice nada. En el próximo sorteo cada Más vale 1/12 y cada Súper Más 1/15, igual para todos los números.
