@@ -44,7 +44,7 @@ semiautomático; **ningún sorteo entra en el CSV sin revisión humana**:
    validación o la segunda fuente fallan, el proceso termina con código
    distinto de cero y no se propone ningún cambio.
 4. `tools/build_data.py` regenera `web/data.js`,
-   `web/api/draws.json`, `web/api/stats.json` y `web/feed.xml` desde el
+   `web/api/draws.json`, `web/api/stats.json` (desde v1.4.0 incluye secciones `mas`, `supermas` y `probabilidades_combinadas`) y `web/feed.xml` desde el
    CSV, y el workflow abre una **pull request** para que una persona
    revise el sorteo contra las fuentes antes de publicarlo.
 5. **Nunca se hace scraping de leidsa.com.** Las fuentes son agregadores;
