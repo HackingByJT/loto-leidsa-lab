@@ -55,6 +55,7 @@
     <p>Los 6 números más frecuentes de <span id="sugerido-periodo">…</span>, como referencia histórica.
     <strong>No tienen más probabilidad que cualquier otro boleto.</strong></p>
     <p id="boleto-sugerido" class="balls"></p>
+    <p id="sugerido-mas-supermas" aria-live="polite">Más y Súper Más más frecuentes: calculando…</p>
     <p><button id="boleto-azar" type="button">Generar un boleto al azar</button>
     <span class="small">Misma probabilidad exacta que el sugerido.</span></p>
     <p id="boleto-azar-resultado" class="balls" aria-live="polite"></p>
@@ -81,6 +82,13 @@
       <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 6" placeholder="6">
       <button id="analizar-boleto" type="button">Analizar mi boleto</button>
     </div>
+    <div class="boleto-inputs extra-inputs">
+      <label for="boleto-mas">Más (opcional, 1–12):</label>
+      <input type="number" id="boleto-mas" class="extra-num" min="1" max="12" step="1" inputmode="numeric" aria-label="Más opcional, de 1 a 12" placeholder="—">
+      <label for="boleto-supermas">Súper Más (opcional, 1–15):</label>
+      <input type="number" id="boleto-supermas" class="extra-num" min="1" max="15" step="1" inputmode="numeric" aria-label="Súper Más opcional, de 1 a 15" placeholder="—">
+      <span class="small">Déjalos vacíos si no juegas Más/Súper Más. Cualquier valor tiene la misma probabilidad: Más 1/12 y Súper Más 1/15.</span>
+    </div>
     <p class="small">Ejemplo: 10, 35, 22, 29, 14, 2</p>
     <div class="buttons-row">
       <button id="compartir-boleto" type="button">Compartir boleto</button>
@@ -103,7 +111,7 @@
     <div id="comparacion-guardados"></div>
 
     <h3>📅 Comprobar el boleto actual contra un sorteo</h3>
-    <p class="small">Usa los 6 números de arriba y una fecha del dataset. Es historia:
+    <p class="small">Usa los 6 números de arriba (y el Más/Súper Más opcionales, si los pusiste) y una fecha del dataset. Es historia:
     acertar en el pasado no cambia la probabilidad futura (6/6 = 1 en 3.838.380).</p>
     <div class="buttons-row">
       <label for="fecha-comprobar">Fecha del sorteo:</label>
@@ -175,6 +183,47 @@
     La precisión está en medir bien el azar, no en predecirlo.</p>
   </section>
 
+  <section class="card" id="mas-supermas">
+    <h2>➕ Más y Súper Más</h2>
+    <p>Historia descriptiva del <strong>Más (1–12)</strong> y el <strong>Súper Más (1–15)</strong>,
+    calculada desde los sorteos del dataset. <strong>No es una predicción:</strong> en el próximo
+    sorteo cualquier valor del Más tiene exactamente la misma probabilidad (1/12 = 8,333%) y
+    cualquier valor del Súper Más también (1/15 = 6,667%), haya salido mucho, poco o nada antes.</p>
+    <p class="small">Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset,
+    así que el Más tiene 300 valores registrados y el Súper Más 301. Los porcentajes y el
+    valor esperado de cada tabla usan esos totales.</p>
+
+    <h3>Más (1–12)</h3>
+    <p id="mas-resumen">Calculando…</p>
+    <div class="table-wrap">
+      <table id="tabla-mas">
+        <thead><tr><th>Número</th><th>Veces</th><th>% de valores</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>Súper Más (1–15)</h3>
+    <p id="supermas-resumen">Calculando…</p>
+    <div class="table-wrap">
+      <table id="tabla-supermas">
+        <thead><tr><th>Número</th><th>Veces</th><th>% de valores</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small"><span class="swatch caliente"></span> Más frecuente(s) en la historia ·
+    <span class="swatch frio"></span> Menos frecuente(s). Es solo una descripción del pasado:
+    estar «caliente», «frío» o atrasado no cambia la probabilidad del próximo sorteo.</p>
+
+    <h3>Probabilidades exactas (iguales para cualquier número)</h3>
+    <div class="table-wrap"><table id="tabla-probabilidades-mas">
+      <thead><tr><th>Acierto</th><th>Probabilidad exacta</th><th>Porcentaje</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small">⚠️ Historia, no pronóstico: estas probabilidades son idénticas para
+    cualquier Más y cualquier Súper Más que elijas. Ningún valor tiene ventaja por su
+    frecuencia o su atraso históricos.</p>
+  </section>
+
   <section class="card" id="calculadora">
     <h2>🧮 Calculadora de probabilidad exacta</h2>
     <p class="small">Costos asumiendo RD$50 por boleto; verifica el precio actual antes de comprar.</p>
@@ -185,6 +234,11 @@
     <input type="number" id="num-boletos" min="1" max="3838380" step="1" value="1">
     <button id="calcular-probabilidad" type="button">Calcular</button>
     <div id="resultado-calculadora" aria-live="polite"></div>
+    <p class="small" id="calculadora-combinadas">Con Más y/o Súper Más, el denominador exacto
+    crece: 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700 y
+    6/6+ambos = 1 en 690.908.400 (ver <a href="#mas-supermas">Más y Súper Más</a>).
+    No asumimos aquí ningún precio para jugar con Más o Súper Más; el costo de arriba
+    sigue asumiendo RD$50 por boleto y debes verificar el precio actual.</p>
     <h3>¿Cuántos boletos para una probabilidad dada? (asumiendo RD$50 por boleto; verifica el precio actual)</h3>
     <div class="table-wrap"><table>
       <thead><tr><th>Probabilidad de 6/6</th><th>Boletos distintos</th><th>Costo</th></tr></thead>
@@ -224,6 +278,18 @@
         (asumiendo RD$50 por boleto; verifica el precio actual).</li>
       <li><strong>Corrección de Bonferroni:</strong> al probar 40 números, el umbral
         es p &lt; 0,05/40 = 0,00125. El 22 tiene p = 0,0065: no lo supera.</li>
+      <li><strong>Más y Súper Más:</strong> P(Más) = 1/12 = 8,333% ·
+        P(Súper Más) = 1/15 = 6,667% · P(ambos) = 1/12 × 1/15 = 1/180 = 0,556%,
+        igual para cualquier valor elegido.</li>
+      <li><strong>Combinadas con los 6 números:</strong>
+        P(6/6+Más) = 1/(3.838.380 × 12) = 1 en <span id="formula-6-mas">46.060.560</span> ·
+        P(6/6+Súper Más) = 1/(3.838.380 × 15) = 1 en <span id="formula-6-supermas">57.575.700</span> ·
+        P(6/6+ambos) = 1/(3.838.380 × 180) = 1 en <span id="formula-6-ambos">690.908.400</span>.</li>
+      <li><strong>Frecuencia esperada de Más/Súper Más:</strong>
+        valores ÷ 12 para el Más y valores ÷ 15 para el Súper Más
+        (<span id="formula-esperado-mas">calculando…</span>); chi-cuadrado de uniformidad
+        con 11 y 14 grados de libertad, respectivamente (ver
+        <a href="#mas-supermas">Más y Súper Más</a>).</li>
     </ul>
     <p class="small">⚠️ Historia, no pronóstico: estas fórmulas calculan
     probabilidades exactas del azar; ninguna convierte el pasado en predicción.</p>

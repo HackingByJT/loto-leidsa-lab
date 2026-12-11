@@ -52,3 +52,17 @@ select { font-size:1rem; padding:8px 10px; margin:4px 4px 4px 0; max-width:100%;
 #fecha-comprobar { max-width:min(420px, 100%); }
 footer a { white-space:nowrap; }
 @media (max-width:640px) { footer a { white-space:normal; } }
+
+/* v1.4.0: Más y Súper Más */
+.extra-inputs { margin-top:8px; }
+.extra-inputs label { font-weight:bold; }
+.extra-num { width:72px; text-align:center; font-size:1.1rem; }
+.ball.mas { background:#9a3412; }
+.ball.supermas { background:#166534; }
+#tabla-mas tr.caliente td, #tabla-supermas tr.caliente td { background:#fef3c7; }
+#tabla-mas tr.frio td, #tabla-supermas tr.frio td { background:#e0f2fe; }
+.swatch { display:inline-block; width:14px; height:14px; border:1px solid var(--line); border-radius:3px; vertical-align:-2px; }
+.swatch.caliente { background:#fef3c7; }
+.swatch.frio { background:#e0f2fe; }
+.bar.mas { background:#fb923c; }
+.bar.supermas { background:#4ade80; }
