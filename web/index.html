@@ -6,6 +6,9 @@
 <title>LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa</title>
 <meta name="description" content="Estadística histórica descriptiva del Loto de Leidsa. Boleto sugerido con probabilidad real y analizador de boleto. Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.">
 <link rel="canonical" href="https://hackingbyjt.github.io/loto-leidsa-lab/">
+<link rel="alternate" hreflang="es" href="https://hackingbyjt.github.io/loto-leidsa-lab/">
+<link rel="alternate" hreflang="en" href="https://hackingbyjt.github.io/loto-leidsa-lab/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hackingbyjt.github.io/loto-leidsa-lab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LotoLeidsa Lab">
 <meta property="og:title" content="LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa">
@@ -25,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LotoLeidsa Lab">
-<script>(function(){try{var t=localStorage.getItem('lotoleidsa.theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script>(function(){try{var t=localStorage.getItem('lotoleidsa.theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='es')?q:localStorage.getItem('lotoleidsa.lang');if(l==='en'||l==='es')document.documentElement.setAttribute('lang',l);}catch(e){}})();</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -34,6 +37,7 @@
 <header class="top">
   <img src="assets/banner.svg" alt="LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa, historia, no pronóstico" class="banner">
   <div class="toolbar" role="group" aria-label="Preferencias de la aplicación">
+    <button id="lang-toggle" type="button" aria-pressed="false" aria-label="Cambiar a inglés (English)">🌐 EN</button>
     <button id="instalar-app" type="button" hidden>📲 Instalar app</button>
     <button id="tema-toggle" type="button" aria-pressed="false">🌙 Tema oscuro</button>
   </div>
@@ -363,6 +367,25 @@
         <tbody></tbody>
       </table>
     </div>
+  </section>
+
+  <section class="card" id="widget">
+    <h2>🧩 Widget embebible</h2>
+    <p>Muestra el último sorteo del Loto de Leidsa en tu sitio web o blog
+    pegando este código donde quieras que aparezca. El widget incluye siempre,
+    fijo y sin opción de quitarlo, el aviso de honestidad: es historia, no
+    pronóstico, y 6/6 = 1 en 3.838.380 para cualquier boleto.</p>
+    <label for="widget-snippet">Código para copiar:</label>
+    <textarea id="widget-snippet" class="widget-snippet" readonly rows="4"
+      aria-label="Código HTML del widget embebible">&lt;iframe src="https://hackingbyjt.github.io/loto-leidsa-lab/widget.html" width="360" height="260" loading="lazy" title="LotoLeidsa Lab — último sorteo del Loto de Leidsa (historia, no pronóstico)"&gt;&lt;/iframe&gt;</textarea>
+    <div class="buttons-row">
+      <button id="copiar-widget" type="button">Copiar código del widget</button>
+    </div>
+    <p class="feedback" id="widget-feedback" aria-live="polite"></p>
+    <p class="small">Nota: el aviso de «historia, no pronóstico» va fijo dentro
+    del widget y forma parte del código embebido; no se puede desactivar.
+    Ningún boleto tiene ventaja: todas las combinaciones tienen la misma
+    probabilidad (6/6 = 1 en 3.838.380).</p>
   </section>
 
   <section class="card">

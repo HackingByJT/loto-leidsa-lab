@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>LotoLeidsa Lab — Último sorteo del Loto de Leidsa</title>
+<meta name="description" content="Widget embebible con el último sorteo del Loto de Leidsa. Historia, no predicción: cada sorteo es independiente; 6/6 = 1 en 3.838.380 para cualquier boleto.">
+<!--
+  LotoLeidsa Lab v1.6.0 — widget embebible (iframe).
+  Parámetros: ?lang=es|en (defecto es) y ?theme=auto|light|dark (defecto auto).
+  El aviso de honestidad es FIJO: ningún parámetro lo oculta ni lo modifica.
+  History, not prediction: the honesty disclaimer below is fixed and
+  cannot be removed via any URL parameter.
+  Licencia Apache 2.0. Sin recursos externos salvo data.js (relativo).
+-->
+<style>
+  :root{
+    --bg:#ffffff; --fg:#14213d; --muted:#44506b; --border:#c9d2e3;
+    --ball:#14213d; --ball-fg:#ffffff; --mas:#0b6e4f; --supermas:#7c2d12;
+    --link:#0b4fa0; --focus:#b45309;
+  }
+  @media (prefers-color-scheme: dark){
+    :root[data-theme="auto"]{
+      --bg:#101827; --fg:#eef2f8; --muted:#b9c4d6; --border:#33415c;
+      --ball:#eef2f8; --ball-fg:#14213d; --mas:#34d399; --supermas:#fca97a;
+      --link:#93c5fd; --focus:#fbbf24;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#101827; --fg:#eef2f8; --muted:#b9c4d6; --border:#33415c;
+    --ball:#eef2f8; --ball-fg:#14213d; --mas:#34d399; --supermas:#fca97a;
+    --link:#93c5fd; --focus:#fbbf24;
+  }
+  :root[data-theme="light"]{
+    --bg:#ffffff; --fg:#14213d; --muted:#44506b; --border:#c9d2e3;
+    --ball:#14213d; --ball-fg:#ffffff; --mas:#0b6e4f; --supermas:#7c2d12;
+    --link:#0b4fa0; --focus:#b45309;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--fg);
+    display:flex; justify-content:center;
+  }
+  .card{
+    width:100%; max-width:360px; min-height:260px;
+    padding:14px 16px 12px; border:1px solid var(--border); border-radius:12px;
+    background:var(--bg);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  h1{font-size:15px; line-height:1.25; margin:0}
+  .date{font-size:13px; color:var(--muted); margin:0}
+  .balls{
+    list-style:none; display:flex; flex-wrap:wrap; gap:6px;
+    margin:2px 0 0; padding:0;
+  }
+  .balls li{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--ball); color:var(--ball-fg);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; font-weight:700;
+  }
+  .extras{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; margin:0}
+  .extras strong{font-size:16px}
+  .mas{color:var(--mas)} .supermas{color:var(--supermas)}
+  .next{font-size:13px; color:var(--muted); margin:0}
+  .disclaimer{
+    font-size:11.5px; line-height:1.4; color:var(--muted);
+    border-top:1px solid var(--border); padding-top:8px; margin:0;
+  }
+  .more{font-size:13px; margin:0}
+  a{color:var(--link)}
+  a:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:2px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="card" aria-labelledby="w-title">
+  <h1 id="w-title">LotoLeidsa Lab — último sorteo</h1>
+  <p class="date"><time id="w-date" datetime="">…</time></p>
+  <ol class="balls" id="w-balls" aria-label="Números del último sorteo"></ol>
+  <p class="extras">
+    <span><span id="w-mas-label">Más</span>: <strong class="mas" id="w-mas">—</strong></span>
+    <span><span id="w-supermas-label">Súper Más</span>: <strong class="supermas" id="w-supermas">—</strong></span>
+  </p>
+  <p class="next"><span id="w-next-label">Próximo sorteo</span>: <time id="w-next" datetime="">…</time></p>
+  <p class="disclaimer" id="w-disclaimer">Historia, no predicción: cada sorteo es independiente; 6/6 = 1 en 3.838.380 para cualquier boleto.</p>
+  <p class="more"><a id="w-link" href="https://hackingbyjt.github.io/loto-leidsa-lab/" target="_blank" rel="noopener">Ver el análisis histórico completo en LotoLeidsa Lab</a></p>
+  <noscript><p class="next">Activa JavaScript para ver el último sorteo. / Enable JavaScript to see the latest draw.</p></noscript>
+</main>
+<script src="data.js"></script>
+<script>
+'use strict';
+/* LotoLeidsa Lab widget v1.6.0. Historia, no predicción. Apache 2.0.
+   Solo se leen ?lang y ?theme; cualquier otro parámetro se ignora y el
+   disclaimer es fijo (no existe parámetro que lo oculte). */
+var WIDGET_TEXT = {
+  es: {
+    title: 'LotoLeidsa Lab — último sorteo',
+    ballsLabel: 'Números del último sorteo',
+    mas: 'Más',
+    supermas: 'Súper Más',
+    next: 'Próximo sorteo',
+    link: 'Ver el análisis histórico completo en LotoLeidsa Lab',
+    disclaimer: 'Historia, no predicción: cada sorteo es independiente; 6/6 = 1 en 3.838.380 para cualquier boleto.',
+    locale: 'es-DO'
+  },
+  en: {
+    title: 'LotoLeidsa Lab — latest draw',
+    ballsLabel: 'Numbers from the latest draw',
+    mas: 'Más',
+    supermas: 'Súper Más',
+    next: 'Next draw',
+    link: 'See the full historical analysis at LotoLeidsa Lab',
+    disclaimer: 'History, not prediction: every draw is independent; 6/6 = 1 in 3,838,380 for every ticket.',
+    locale: 'en-US'
+  }
+};
+
+function widgetParams(search) {
+  var q = new URLSearchParams(search || '');
+  var lang = (q.get('lang') || 'es').toLowerCase();
+  var theme = (q.get('theme') || 'auto').toLowerCase();
+  return {
+    lang: lang === 'en' ? 'en' : 'es',
+    theme: (theme === 'dark' || theme === 'light') ? theme : 'auto'
+  };
+}
+
+/* Próximo sorteo: miércoles (3) o sábado (6), 20:55 AST (UTC-4, sin DST).
+   Devuelve el instante UTC (ms) del próximo sorteo estrictamente futuro. */
+function nextDrawMs(nowMs) {
+  var AST_OFFSET_MS = 4 * 60 * 60 * 1000;
+  var ast = new Date(nowMs - AST_OFFSET_MS); // hora de pared AST en campos UTC
+  for (var add = 0; add < 8; add++) {
+    var cand = Date.UTC(ast.getUTCFullYear(), ast.getUTCMonth(),
+                        ast.getUTCDate() + add, 20, 55, 0);
+    var day = new Date(cand).getUTCDay();
+    if ((day === 3 || day === 6) && cand + AST_OFFSET_MS > nowMs) {
+      return cand + AST_OFFSET_MS;
+    }
+  }
+  return null; // inalcanzable: en 8 días siempre hay mié/sáb
+}
+
+function formatDrawDate(fechaIso, locale) {
+  var p = fechaIso.split('-');
+  var noonUtc = Date.UTC(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
+  return new Intl.DateTimeFormat(locale, {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    timeZone: 'America/Santo_Domingo'
+  }).format(new Date(noonUtc));
+}
+
+function formatNextDraw(ms, locale) {
+  return new Intl.DateTimeFormat(locale, {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    hour: 'numeric', minute: '2-digit',
+    timeZone: 'America/Santo_Domingo'
+  }).format(new Date(ms));
+}
+
+function renderWidget() {
+  var params = widgetParams(window.location.search);
+  var t = WIDGET_TEXT[params.lang];
+  document.documentElement.lang = params.lang;
+  document.documentElement.setAttribute('data-theme', params.theme);
+  document.title = t.title;
+
+  var draws = (typeof LOTO_DRAWS !== 'undefined' && LOTO_DRAWS.length)
+    ? LOTO_DRAWS : [];
+  var latest = draws[draws.length - 1];
+
+  document.getElementById('w-title').textContent = t.title;
+  document.getElementById('w-mas-label').textContent = t.mas;
+  document.getElementById('w-supermas-label').textContent = t.supermas;
+  document.getElementById('w-next-label').textContent = t.next;
+  document.getElementById('w-link').textContent = t.link;
+  /* Disclaimer fijo: siempre se escribe, sin condición de parámetros. */
+  document.getElementById('w-disclaimer').textContent = t.disclaimer;
+
+  if (latest) {
+    var dateEl = document.getElementById('w-date');
+    dateEl.setAttribute('datetime', latest.fecha);
+    dateEl.textContent = formatDrawDate(latest.fecha, t.locale);
+    var balls = document.getElementById('w-balls');
+    balls.setAttribute('aria-label',
+      t.ballsLabel + ': ' + latest.numeros.join(', '));
+    balls.innerHTML = '';
+    latest.numeros.forEach(function (n) {
+      var li = document.createElement('li');
+      li.textContent = String(n);
+      balls.appendChild(li);
+    });
+    document.getElementById('w-mas').textContent =
+      latest.mas == null ? '—' : String(latest.mas);
+    document.getElementById('w-supermas').textContent =
+      latest.supermas == null ? '—' : String(latest.supermas);
+  }
+
+  var nextMs = nextDrawMs(Date.now());
+  var nextEl = document.getElementById('w-next');
+  nextEl.setAttribute('datetime', new Date(nextMs).toISOString());
+  nextEl.textContent = formatNextDraw(nextMs, t.locale);
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  window.LOTO_WIDGET = {
+    params: widgetParams, nextDrawMs: nextDrawMs,
+    formatDrawDate: formatDrawDate, formatNextDraw: formatNextDraw,
+    text: WIDGET_TEXT
+  };
+  renderWidget();
+}
+</script>
+</body>
+</html>

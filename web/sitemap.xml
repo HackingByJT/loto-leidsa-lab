@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LotoLeidsa Lab: historia descriptiva, no predicción. 6/6 = 1 en 3.838.380 para cualquier boleto. Generado por tools/build_data.py; licencia Apache 2.0. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://hackingbyjt.github.io/loto-leidsa-lab/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://hackingbyjt.github.io/loto-leidsa-lab/widget.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://hackingbyjt.github.io/loto-leidsa-lab/api/draws.json</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://hackingbyjt.github.io/loto-leidsa-lab/api/stats.json</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://hackingbyjt.github.io/loto-leidsa-lab/feed.xml</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+</urlset>

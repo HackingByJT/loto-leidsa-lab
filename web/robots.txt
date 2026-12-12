@@ -1,0 +1,6 @@
+# LotoLeidsa Lab — historia descriptiva, no predicción.
+# 6/6 = 1 en 3.838.380 para cualquier boleto. Licencia Apache 2.0.
+User-agent: *
+Allow: /
+
+Sitemap: https://hackingbyjt.github.io/loto-leidsa-lab/sitemap.xml

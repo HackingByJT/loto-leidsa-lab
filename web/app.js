@@ -9,6 +9,526 @@
   var expected = total * 6 / 40;
   var el = function (id) { return document.getElementById(id); };
 
+  // --- v1.6.0: i18n ES/EN -------------------------------------------------
+  // Enfoque gettext: la clave es el texto en español (con {marcadores} en las
+  // plantillas dinámicas) y EN guarda su traducción. El español es el idioma
+  // por defecto; ?lang=en|es manda sobre localStorage ('lotoleidsa.lang').
+  // El texto estático de index.html se captura al cargar (nodos de texto y
+  // atributos aria-label/placeholder/alt/title/content) y se restaura tal
+  // cual al volver a ES; el contenido dinámico se vuelve a renderizar con t().
+  // Historia, no pronóstico en ambos idiomas: 6/6 = 1 en 3.838.380 (ES) /
+  // 1 in 3,838,380 (EN), igual para cualquier boleto.
+  var LANG_KEY = 'lotoleidsa.lang';
+  function langParam() {
+    try {
+      var search = (typeof location !== 'undefined' && location.search) || '';
+      if (typeof URLSearchParams !== 'undefined')
+        return new URLSearchParams(search).get('lang');
+      var m = /[?&]lang=([^&]*)/.exec(search);
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (e) { return null; }
+  }
+  function initialLang() {
+    var q = langParam();
+    if (q === 'en' || q === 'es') {
+      try { localStorage.setItem(LANG_KEY, q); } catch (e) {}
+      return q;
+    }
+    try {
+      var stored = localStorage.getItem(LANG_KEY);
+      if (stored === 'en' || stored === 'es') return stored;
+    } catch (e) {}
+    return 'es';
+  }
+  var currentLang = initialLang();
+  var EN = {
+  " (6 números + {extras})": " (6 numbers + {extras})",
+  " (empatado con {nums})": " (tied with {nums})",
+  " (la combinación exacta{extras} nunca salió completa en el dataset)": " (the exact combination{extras} never came up in full in the dataset)",
+  " (la combinación exacta{extras} salió el {fechas})": " (the exact combination{extras} came up on {fechas})",
+  " (sin dato el {fechas})": " (no data on {fechas})",
+  " con ese Más/Súper Más": " with that Más/Súper Más",
+  " con {extras}": " with {extras}",
+  "% de valores": "% of values",
+  "% sorteos": "% of draws",
+  "(1 en 3.838.380) · 5/6 = 0,005315% · 4/6 = 0,219% · 3/6 = 3,118% · al menos 3 = 3,343% · aciertos esperados: 0,90 por sorteo. Es la misma tabla para el boleto sugerido, el de azar y el tuyo.": "(1 in 3,838,380) · 5/6 = 0.005315% · 4/6 = 0.219% · 3/6 = 3.118% · at least 3 = 3.343% · expected matches: 0.90 per draw. It is the same table for the suggested ticket, the random one, and yours.",
+  "({nums} — 6/6 = 0,000026%, igual que cualquier boleto)": "({nums} — 6/6 = 0.000026%, the same as any ticket)",
+  "({veces} veces)": "({veces} times)",
+  "). Hacer el análisis más preciso": "). Making the analysis more precise",
+  "). No asumimos aquí ningún precio para jugar con Más o Súper Más; el costo de arriba sigue asumiendo RD$50 por boleto y debes verificar el precio actual.": "). We assume no price here for playing with Más or Súper Más; the cost above still assumes RD$50 per ticket and you should check the current price.",
+  "). Sin sorteo en el dataset:": "). No draw in the dataset:",
+  "); chi-cuadrado de uniformidad con 11 y 14 grados de libertad, respectivamente (ver": "); chi-square uniformity test with 11 and 14 degrees of freedom, respectively (see",
+  ", calculada desde los sorteos del dataset.": ", computed from the draws in the dataset.",
+  ", como referencia histórica.": ", as a historical reference.",
+  ", igual para cualquier boleto. El 90% de exactitud es imposible.": ", the same for any ticket. 90% accuracy is impossible.",
+  ". Cada sorteo es independiente. Ningún número ni boleto tiene más probabilidad en el próximo sorteo por haber salido mucho o poco antes. Acertar los 6 números con un boleto es": ". Each draw is independent. No number or ticket is more likely in the next draw for having come up often or rarely before. Matching all 6 numbers with one ticket is",
+  ". No hay fórmula que mejore eso: solo comprar más combinaciones.": ". No formula improves on that: only buying more combinations does.",
+  "0,000026%": "0.000026%",
+  "0,76": "0.76",
+  "0,87": "0.87",
+  "0,89": "0.89",
+  "0,90": "0.90",
+  "0,92": "0.92",
+  "0,94": "0.94",
+  "0,98": "0.98",
+  "1 en 3.838.380 (0,000026%)": "1 in 3,838,380 (0.000026%)",
+  "1 en {den} (1/{den})": "1 in {den} (1/{den})",
+  "1,01": "1.01",
+  "1,07": "1.07",
+  "1.919.190": "1,919,190",
+  "1/p con p = 6/40 = 0,15 → 6,67 sorteos (observado: 6,54).": "1/p with p = 6/40 = 0.15 → 6.67 draws (observed: 6.54).",
+  "22: 20,6% observado → 19,2% con prior hacia 15%; 34: 11,0% → 12,0%": "22: 20.6% observed → 19.2% with a prior toward 15%; 34: 11.0% → 12.0%",
+  "3.454.542": "3,454,542",
+  "38.384": "38,384",
+  "383.838": "383,838",
+  "46.060.560": "46,060,560",
+  "57.575.700": "57,575,700",
+  "6 × 6/40 = 0,90 números (observado: 0,843).": "6 × 6/40 = 0.90 numbers (observed: 0.843).",
+  "6 × 6/40 = 0,90 por sorteo.": "6 × 6/40 = 0.90 per draw.",
+  "690.908.400": "690,908,400",
+  ": cada sorteo es independiente y 6/6 = 0,000026% para cualquier boleto.": ": each draw is independent and 6/6 = 0.000026% for any ticket.",
+  "; todos tienen 6/6 = 1 en 3.838.380 y 0,90 aciertos esperados por sorteo. No hay ranking de «calidad».": "; they all have 6/6 = 1 in 3,838,380 and 0.90 expected matches per draw. There is no “quality” ranking.",
+  "<li class=\"small\">Todavía no has guardado ningún boleto.</li>": "<li class=\"small\">You have not saved any ticket yet.</li>",
+  "<li><strong>Aciertos esperados por sorteo:</strong> 0,90</li>": "<li><strong>Expected matches per draw:</strong> 0.90</li>",
+  "<li><strong>Co-ocurrencias de tus pares</strong> (veces que salieron juntos en {total} sorteos): {pairs}</li>": "<li><strong>Your pairs' co-occurrences</strong> (times they came up together in {total} draws): {pairs}</li>",
+  "<li><strong>Combinación exacta{extras}:</strong> {result}</li>": "<li><strong>Exact combination{extras}:</strong> {result}</li>",
+  "<li><strong>Los 6 números sin Más/Súper Más:</strong> salieron el {fechas}.</li>": "<li><strong>The 6 numbers without Más/Súper Más:</strong> came up on {fechas}.</li>",
+  "<li><strong>Mejor coincidencia histórica:</strong> {best} aciertos. Sorteos pasados con 3 aciertos: {h3}, con 4: {h4}, con 5: {h5}, con 6: {h6}.</li>": "<li><strong>Best historical match:</strong> {best} matches. Past draws with 3 matches: {h3}, with 4: {h4}, with 5: {h5}, with 6: {h6}.</li>",
+  "<li><strong>Pares/impares:</strong> {pares} pares, {impares} impares</li>": "<li><strong>Even/odd:</strong> {pares} even, {impares} odd</li>",
+  "<li><strong>Suma:</strong> {suma} (media histórica por sorteo: {media}; esperada por azar: 123,0)</li>": "<li><strong>Sum:</strong> {suma} (historical mean per draw: {media}; expected by chance: 123.0)</li>",
+  "<li><strong>{label} {valor}:</strong> salió {veces} veces en {valores} valores ({pct}%; esperado por azar: {esperado} veces), última vez el {ultima}, atraso de {atraso} sorteo(s). Probabilidad exacta de acertarlo: 1 en {den} ({prob}), la misma que cualquier {label}.</li>": "<li><strong>{label} {valor}:</strong> came up {veces} times in {valores} values ({pct}%; expected by chance: {esperado} times), last time on {ultima}, overdue by {atraso} draw(s). Exact probability of matching it: 1 in {den} ({prob}), the same as any {label}.</li>",
+  "<li><strong>{label}:</strong> tu {mine} vs. {drawn} del sorteo — <strong>{result}</strong> (probabilidad exacta de acertarlo: 1 en {den}, igual que cualquier {label}).</li>": "<li><strong>{label}:</strong> your {mine} vs. {drawn} in the draw — <strong>{result}</strong> (exact probability of matching it: 1 in {den}, the same as any {label}).</li>",
+  "<li><strong>{label}:</strong> tu {mine} — sin dato en ese sorteo del dataset, no se puede comprobar.</li>": "<li><strong>{label}:</strong> your {mine} — no data for that draw in the dataset, cannot be checked.</li>",
+  "<p class=\"small\"><strong>Apariciones recientes:</strong> {fechas}. Historia descriptiva, no predicción.</p>": "<p class=\"small\"><strong>Recent appearances:</strong> {fechas}. Descriptive history, not a prediction.</p>",
+  "<p class=\"small\">El almacenamiento local no está disponible en este navegador (p. ej. modo privado), así que no se pueden guardar boletos.</p>": "<p class=\"small\">Local storage is not available in this browser (e.g. private mode), so tickets cannot be saved.</p>",
+  "<p class=\"small\">Historia, no pronóstico: ese resultado pasado no cambia tu probabilidad en el próximo sorteo (6/6 = 1 en 3.838.380, igual que cualquier boleto).</p>": "<p class=\"small\">History, not a forecast: that past result does not change your probability in the next draw (6/6 = 1 in 3,838,380, the same as any ticket).</p>",
+  "<p class=\"small\">Selecciona un número en el mapa o en la tabla de frecuencia para ver su detalle histórico.</p>": "<p class=\"small\">Select a number in the map or in the frequency table to see its historical detail.</p>",
+  "<p class=\"small\">Si añades Más y/o Súper Más arriba, aquí verás también su probabilidad conjunta exacta (6/6+Más = 1 en 46.060.560; 6/6+Súper Más = 1 en 57.575.700; 6/6+ambos = 1 en 690.908.400).</p>": "<p class=\"small\">If you add Más and/or Súper Más above, you will also see their exact joint probability here (6/6+Más = 1 in 46,060,560; 6/6+Súper Más = 1 in 57,575,700; 6/6+both = 1 in 690,908,400).</p>",
+  "<p class=\"small\">Todos tienen la misma probabilidad exacta: 6/6 = 1 en 3.838.380; cualquier Más vale 1/12 y cualquier Súper Más 1/15. Las diferencias de la tabla son solo historia.</p>": "<p class=\"small\">They all have the same exact probability: 6/6 = 1 in 3,838,380; every Más is 1/12 and every Súper Más 1/15. The differences in the table are only history.</p>",
+  "<p class=\"small\">⚠️ Historia, no pronóstico: esta probabilidad es idéntica para cualquier boleto. Que tus números hayan salido mucho o poco antes no cambia su probabilidad en el próximo sorteo (6/6 = 0,000026%).</p>": "<p class=\"small\">⚠️ History, not a forecast: this probability is identical for any ticket. Your numbers having come up often or rarely before does not change their probability in the next draw (6/6 = 0.000026%).</p>",
+  "<p class=\"small\">⚠️ Simulación del azar, no predicción: cualquier otro boleto daría la misma distribución. Pegar los 6 sigue siendo 0,000026% por sorteo.</p>": "<p class=\"small\">⚠️ Simulation of chance, not a prediction: any other ticket would give the same distribution. Matching all 6 is still 0.000026% per draw.</p>",
+  "<p><strong>Probabilidad conjunta exacta de 6/6 + {extras}:</strong> 1 en {den} ({pct}), igual para cualquier combinación. {both}</p>": "<p><strong>Exact joint probability of 6/6 + {extras}:</strong> 1 in {den} ({pct}), the same for any combination. {both}</p>",
+  "<span><strong>Atraso:</strong> {atraso} sorteos</span>": "<span><strong>Overdue:</strong> {atraso} draws</span>",
+  "<span><strong>Hueco medio/máx:</strong> {medio} / {max} sorteos</span>": "<span><strong>Mean/max gap:</strong> {medio} / {max} draws</span>",
+  "<span><strong>Por año:</strong> {years}</span>": "<span><strong>By year:</strong> {years}</span>",
+  "<span><strong>Probabilidad próximo sorteo:</strong> 15% (6/40), igual que cualquier número</span>": "<span><strong>Next-draw probability:</strong> 15% (6/40), the same as any number</span>",
+  "<span><strong>Veces:</strong> {veces} ({pct}% de los sorteos; esperado {esperado})</span>": "<span><strong>Times:</strong> {veces} ({pct}% of draws; expected {esperado})</span>",
+  "<span><strong>Última vez:</strong> {ultima}</span>": "<span><strong>Last time:</strong> {ultima}</span>",
+  "<strong>Al menos 3 aciertos</strong>": "<strong>At least 3 matches</strong>",
+  "<strong>Al menos 3</strong>": "<strong>At least 3</strong>",
+  "<strong>Más y Súper Más más frecuentes (descriptivo):</strong>": "<strong>Most frequent Más and Súper Más (descriptive):</strong>",
+  "<strong>Suele salir junto a:</strong> {list}.": "<strong>Often comes up with:</strong> {list}.",
+  "<strong>{n}</strong> — {veces} veces ({pct}% de los sorteos)": "<strong>{n}</strong> — {veces} times ({pct}% of draws)",
+  "<strong>{valores} valores</strong> registrados{missing}. Esperado por azar: <strong>{esperado} veces</strong> por número ({pct}% de los valores). Más frecuente(s): <strong>{hot}</strong>. Menos frecuente(s): <strong>{cold}</strong>. Chi-cuadrado de uniformidad: <strong>χ² = {chi2}, {df} gl, p = {p}</strong> — {verdict} Cualquier {label} tiene la misma probabilidad en el próximo sorteo.": "<strong>{valores} values</strong> recorded{missing}. Expected by chance: <strong>{esperado} times</strong> per number ({pct}% of values). Most frequent: <strong>{hot}</strong>. Least frequent: <strong>{cold}</strong>. Chi-square uniformity test: <strong>χ² = {chi2}, {df} df, p = {p}</strong> — {verdict} Every {label} has the same probability in the next draw.",
+  "Acertar Más y Súper Más": "Matching Más and Súper Más",
+  "Acertar ambos (Más y Súper Más, sin contar los 6): 1 en 180 (0,556%). ": "Matching both (Más and Súper Más, not counting the 6): 1 in 180 (0.556%). ",
+  "Acertar el Más": "Matching the Más",
+  "Acertar el Súper Más": "Matching the Súper Más",
+  "Acierto": "Match",
+  "Aciertos": "Matches",
+  "Aciertos esperados por boleto:": "Expected matches per ticket:",
+  "Aciertos esperados/sorteo": "Expected matches/draw",
+  "Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.": "When looking at 40 numbers, one standing out like this is expected by chance. It is not significant.",
+  "Analizar mi boleto": "Analyze my ticket",
+  "Análisis avanzado calculado sobre 301 sorteos hasta 2026-12-09; no se recalcula automáticamente al ampliar el dataset.": "Advanced analysis computed over 301 draws through 2026-12-09; it is not recalculated automatically when the dataset grows.",
+  "Atraso": "Overdue",
+  "Atraso (sorteos)": "Overdue (draws)",
+  "Backtests calculados sobre 301 sorteos hasta 2026-12-09; no se recalculan automáticamente al ampliar el dataset.": "Backtests computed over 301 draws through 2026-12-09; they are not recalculated automatically when the dataset grows.",
+  "Barra": "Bar",
+  "Boleto cargado desde el enlace y analizado abajo. Historia, no pronóstico: 6/6 = 1 en 3.838.380.": "Ticket loaded from the link and analyzed below. History, not a forecast: 6/6 = 1 in 3,838,380.",
+  "Boleto jugado: <strong>{nums}</strong> en {n} sorteos simulados.": "Ticket played: <strong>{nums}</strong> in {n} simulated draws.",
+  "Boleto {n}": "Ticket {n}",
+  "Boleto «{name}» borrado.": "Ticket “{name}” deleted.",
+  "Boleto «{name}» cargado y analizado arriba.": "Ticket “{name}” loaded and analyzed above.",
+  "Boleto: {nums}{extras}": "Ticket: {nums}{extras}",
+  "Boletos distintos": "Distinct tickets",
+  "Borrar": "Delete",
+  "Borrar el boleto guardado {name}": "Delete saved ticket {name}",
+  "Buscar": "Search",
+  "C(40,6) = 40!/(6!·34!) = 3.838.380.": "C(40,6) = 40!/(6!·34!) = 3,838,380.",
+  "Cada número debe ser un entero entre 1 y 40.": "Each number must be a whole number between 1 and 40.",
+  "Calculando…": "Calculating…",
+  "Calcular": "Calculate",
+  "Caliente": "Hot",
+  "Calientes (top 5)": "Hot (top 5)",
+  "Cargar": "Load",
+  "Cargar y analizar el boleto {name}": "Load and analyze ticket {name}",
+  "Chi-cuadrado de uniformidad:": "Chi-square uniformity test:",
+  "Color más intenso = más frecuente en la historia. ": "More intense color = more frequent in history. ",
+  "Color más intenso = más frecuente en la historia. La tabla de frecuencia de arriba es la alternativa en texto de este gráfico.": "More intense color = more frequent in history. The frequency table above is the text alternative for this chart.",
+  "Color más intenso = más sorteos sin salir (atraso histórico). ": "More intense color = more draws without coming up (historical overdue gap). ",
+  "Combinaciones posibles:": "Possible combinations:",
+  "Combinadas con los 6 números:": "Combined with the 6 numbers:",
+  "Comparación descriptiva (sin ranking: ninguno tiene más probabilidad)": "Descriptive comparison (no ranking: none is more likely)",
+  "Compartir boleto": "Share ticket",
+  "Compatible con el azar.": "Consistent with chance.",
+  "Compatible con el azar: un sorteo no “hereda” números del anterior.": "Consistent with chance: a draw does not “inherit” numbers from the previous one.",
+  "Comprobar": "Check",
+  "Con": "With",
+  "Con <strong>{n}</strong> boleto(s) distinto(s): probabilidad de pegar los 6 = <strong>{pct}</strong> (1 en {unoEn}), costo <strong>RD${costo}</strong>. Es la misma probabilidad por boleto para cualquier combinación: solo sube comprando más combinaciones distintas. (Costo asumiendo RD$50 por boleto; verifica el precio actual.)": "With <strong>{n}</strong> distinct ticket(s): probability of matching all 6 = <strong>{pct}</strong> (1 in {unoEn}), cost <strong>RD${costo}</strong>. It is the same probability per ticket for any combination: it only goes up by buying more distinct combinations. (Cost assumes RD$50 per ticket; check the current price.)",
+  "Con Más y/o Súper Más, el denominador exacto crece: 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700 y 6/6+ambos = 1 en 690.908.400 (ver": "With Más and/or Súper Más, the exact denominator grows: 6/6+Más = 1 in 46,060,560, 6/6+Súper Más = 1 in 57,575,700, and 6/6+both = 1 in 690,908,400 (see",
+  "Contracción bayesiana": "Bayesian shrinkage",
+  "Copia el texto del cuadro que se abrió.": "Copy the text from the box that opened.",
+  "Copia este texto:": "Copy this text:",
+  "Copiar análisis": "Copy analysis",
+  "Copiar código del widget": "Copy widget code",
+  "Corrección de Bonferroni:": "Bonferroni correction:",
+  "Costo": "Cost",
+  "Costos asumiendo RD$50 por boleto; verifica el precio actual antes de comprar.": "Costs assume RD$50 per ticket; check the current price before buying.",
+  "Código HTML del widget embebible": "HTML code for the embeddable widget",
+  "Código para copiar:": "Code to copy:",
+  "Código y datos en GitHub — HackingByJT/loto-leidsa-lab": "Code and data on GitHub — HackingByJT/loto-leidsa-lab",
+  "Datos JSON (api/draws.json)": "JSON data (api/draws.json)",
+  "Datos reconstruidos sorteo por sorteo desde agregadores públicos (elnumerodehoy.com, deultimominuto.com, elboletoganador.com, loterianacional.com.do, lotodatard.com, entre otros), cruzados con al menos 2 fuentes cuando fue posible. El resultado que vale es siempre el oficial de Leidsa. Informe completo en el repositorio:": "Data reconstructed draw by draw from public aggregators (elnumerodehoy.com, deultimominuto.com, elboletoganador.com, loterianacional.com.do, lotodatard.com, among others), cross-checked with at least 2 sources where possible. The result that counts is always Leidsa's official one. Full report in the repository:",
+  "Desviación": "Deviation",
+  "Detalle histórico del número {n}": "Historical detail for number {n}",
+  "Diez pruebas estadísticas sobre los 301 sorteos (reproducibles con": "Ten statistical tests over the 301 draws (reproducible with",
+  "Diferencia": "Difference",
+  "Déjalos vacíos si no juegas Más/Súper Más. Cualquier valor tiene la misma probabilidad: Más 1/12 y Súper Más 1/15.": "Leave them empty if you don't play Más/Súper Más. Every value has the same probability: Más 1/12 and Súper Más 1/15.",
+  "Ej.: Mi boleto": "E.g.: My ticket",
+  "Ejemplo: 10, 35, 22, 29, 14, 2": "Example: 10, 35, 22, 29, 14, 2",
+  "El boleto del enlace no es válido: deben ser 6 números distintos entre 1 y 40.": "The ticket in the link is not valid: it must be 6 distinct numbers between 1 and 40.",
+  "El enlace no es válido: {error}": "The link is not valid: {error}",
+  "El número más caliente (22 = 62)": "The hottest number (22 = 62)",
+  "El par más repetido es normal cuando hay 780 pares posibles.": "The most repeated pair is normal when there are 780 possible pairs.",
+  "El {label} debe ser un entero entre 1 y {max} (o déjalo vacío).": "The {label} must be a whole number between 1 and {max} (or leave it empty).",
+  "En ventana": "In window",
+  "Entrenar 2024 (103) → probar 2025 (100)": "Train 2024 (103) → test 2025 (100)",
+  "Entrenar 2024–2025 (203) → probar 2026 (98)": "Train 2024–2025 (203) → test 2026 (98)",
+  "Entrenar con el pasado, probar en el futuro. Azar esperado:": "Train on the past, test on the future. Expected by chance:",
+  "Esperado 5,79 por par; máximo 20-22 = 15 (percentil Monte Carlo 79,7)": "Expected 5.79 per pair; maximum 20-22 = 15 (Monte Carlo percentile 79.7)",
+  "Esperado por azar: {esperado} veces por pareja (780 parejas). La más repetida es {a}-{b} con {veces} veces (marcada en rojo), normal al mirar tantas parejas. Ninguna pareja tiene ventaja en el próximo sorteo.": "Expected by chance: {esperado} times per pair (780 pairs). The most repeated is {a}-{b} with {veces} times (outlined in red), normal when looking at so many pairs. No pair has an advantage in the next draw.",
+  "Estabilidad por año": "Year-to-year stability",
+  "Estadística histórica descriptiva del Loto de Leidsa. Boleto sugerido con probabilidad real y analizador de boleto. Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.": "Descriptive historical statistics for the Leidsa Loto. Suggested ticket with its real probability and a ticket analyzer. History, not a forecast: 6/6 = 1 in 3,838,380 for any ticket.",
+  "Estadísticas JSON (api/stats.json)": "JSON statistics (api/stats.json)",
+  "Esto es estadística histórica descriptiva,": "This is descriptive historical statistics,",
+  "Fecha": "Date",
+  "Fecha (miércoles o sábado):": "Date (Wednesday or Saturday):",
+  "Fecha del sorteo contra el que comprobar el boleto": "Date of the draw to check the ticket against",
+  "Fecha del sorteo:": "Draw date:",
+  "Feed RSS (feed.xml)": "RSS feed (feed.xml)",
+  "Frecuencia": "Frequency",
+  "Frecuencia de cada número (1–40)": "Frequency of each number (1–40)",
+  "Frecuencia esperada de Más/Súper Más:": "Expected Más/Súper Más frequency:",
+  "Frecuencia esperada por número:": "Expected frequency per number:",
+  "Frecuencia media histórica": "Mean historical frequency",
+  "Frecuencia por número (esperado: {expected})": "Frequency by number (expected: {expected})",
+  "Fría": "Cold",
+  "Fríos (top 5)": "Cold (top 5)",
+  "Generar un boleto al azar": "Generate a random ticket",
+  "Gráfico de barras de frecuencia por número": "Bar chart of frequency by number",
+  "Guardar boleto actual": "Save current ticket",
+  "Histograma de la suma de los 6 números": "Histogram of the sum of the 6 numbers",
+  "Histograma de la suma de los 6 números en {total} sorteos; media observada {media}, media teórica 123": "Histogram of the sum of the 6 numbers in {total} draws; observed mean {media}, theoretical mean 123",
+  "Historia descriptiva del": "Descriptive history of the",
+  "Historia, no pronóstico. Estadística histórica descriptiva del Loto de Leidsa: ningún boleto tiene ventaja y 6/6 = 1 en 3.838.380 para cualquier boleto.": "History, not a forecast. Descriptive historical statistics for the Leidsa Loto: no ticket has an advantage and 6/6 = 1 in 3,838,380 for any ticket.",
+  "Historia, no pronóstico: el pasado no cambia la probabilidad del próximo sorteo.": "History, not a forecast: the past does not change the next draw's probability.",
+  "Histórico": "History",
+  "Hueco medio entre apariciones:": "Mean gap between appearances:",
+  "Huecos entre apariciones": "Gaps between appearances",
+  "Interpretación": "Interpretation",
+  "Introduce exactamente 6 números.": "Enter exactly 6 numbers.",
+  "Introduce tus 6 números (1–40, sin repetir) y mira su historia en": "Enter your 6 numbers (1–40, no repeats) and see their history across",
+  "Introduce un entero entre 1 y 3.838.380 boletos distintos.": "Enter a whole number between 1 and 3,838,380 distinct tickets.",
+  "Juego responsable:": "Responsible play:",
+  "La caliente quedó por debajo del azar en 2025 y apenas por encima en 2026; los controles fijos hicieron lo mismo o mejor. Ninguna estrategia llegó a 5 ni 6 aciertos.": "The hot strategy came in below chance in 2025 and barely above it in 2026; the fixed controls did the same or better. No strategy reached 5 or 6 matches.",
+  "La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.": "The estimate moves toward the theoretical 15%; picking the maximum biases it upward.",
+  "La tabla de frecuencia de arriba es la alternativa en texto de este gráfico. Ni la frecuencia ni el atraso cambian la probabilidad del próximo sorteo (15% por número).": "The frequency table above is the text alternative for this chart. Neither frequency nor overdue gap changes the next draw's probability (15% per number).",
+  "Lo caliente un año no se mantiene caliente al siguiente.": "What is hot one year does not stay hot the next.",
+  "Los 6 números deben ser distintos, sin repetir.": "The 6 numbers must be distinct, with no repeats.",
+  "Los 6 números más frecuentes de": "The 6 most frequent numbers from",
+  "Los atrasos siguen la geométrica del azar. Estar atrasado no acerca la salida.": "Overdue gaps follow the geometric distribution of chance. Being overdue does not bring a number closer to coming up.",
+  "LotoLeidsa Lab © 2026 Enmanuel / HackingByJT · Estadística histórica descriptiva, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.": "LotoLeidsa Lab © 2026 Enmanuel / HackingByJT · Descriptive historical statistics, not a forecast: 6/6 = 1 in 3,838,380 for any ticket.",
+  "LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa": "LotoLeidsa Lab — Honest historical analysis of the Leidsa Loto",
+  "LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa, historia, no pronóstico": "LotoLeidsa Lab — Honest historical analysis of the Leidsa Loto, history, not a forecast",
+  "LotoLeidsa Lab — análisis histórico de mi boleto": "LotoLeidsa Lab — historical analysis of my ticket",
+  "LotoLeidsa Lab — último sorteo del Loto de Leidsa (historia, no pronóstico)": "LotoLeidsa Lab — latest Leidsa Loto draw (history, not a forecast)",
+  "Mapa de calor de los 40 números": "Heat map of the 40 numbers",
+  "Mapa de calor de pares: veces que cada pareja de números salió junta. Esperado por azar {esperado} por pareja; máximo {a}-{b} con {veces} veces": "Pair heat map: times each pair of numbers came up together. Expected by chance {esperado} per pair; maximum {a}-{b} with {veces} times",
+  "Mapa de calor: cada celda es un número del 1 al 40; actívala para ver su detalle": "Heat map: each cell is a number from 1 to 40; activate it to see its detail",
+  "Mapa de pares (qué números salen juntos)": "Pair map (which numbers come up together)",
+  "Media 0,843 (esperada 0,900); χ² p = 0,276": "Mean 0.843 (expected 0.900); χ² p = 0.276",
+  "Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,388; χ² p = 0,432": "Mean 6.54 draws (expected 6.67); KS p ≈ 0.388; χ² p = 0.432",
+  "Media observada: {media} frente a 123,0 teórica en {total} sorteos. La forma es la campana esperada por azar; una suma «típica» no tiene más probabilidad de ganar.": "Observed mean: {media} vs. 123.0 theoretical in {total} draws. The shape is the bell curve expected by chance; a “typical” sum is no more likely to win.",
+  "Media: <strong>{media} aciertos/sorteo</strong> (esperado por azar: 0,900) · Máximo: <strong>{max}</strong> · Al menos 3 aciertos: <strong>{pct}</strong> (teórico: 3,343%).": "Mean: <strong>{media} matches/draw</strong> (expected by chance: 0.900) · Maximum: <strong>{max}</strong> · At least 3 matches: <strong>{pct}</strong> (theoretical: 3.343%).",
+  "Mejor coincidencia histórica": "Best historical match",
+  "Mejor coincidencia histórica: {best} aciertos en {total} sorteos{exact}": "Best historical match: {best} matches in {total} draws{exact}",
+  "Menos frecuente(s). Es solo una descripción del pasado: estar «caliente», «frío» o atrasado no cambia la probabilidad del próximo sorteo.": "Least frequent. This is only a description of the past: being “hot”, “cold”, or overdue does not change the next draw's probability.",
+  "Metodología y limitaciones": "Methodology and limitations",
+  "Misma probabilidad exacta que el sugerido.": "Exactly the same probability as the suggested one.",
+  "Miércoles (149) vs. sábado (152)": "Wednesday (149) vs. Saturday (152)",
+  "Modo del mapa de calor": "Heat map mode",
+  "Monte Carlo (10.000 periodos de 301 sorteos)": "Monte Carlo (10,000 periods of 301 draws)",
+  "Muestra el último sorteo del Loto de Leidsa en tu sitio web o blog pegando este código donde quieras que aparezca. El widget incluye siempre, fijo y sin opción de quitarlo, el aviso de honestidad: es historia, no pronóstico, y 6/6 = 1 en 3.838.380 para cualquier boleto.": "Show the latest Leidsa Loto draw on your website or blog by pasting this code where you want it to appear. The widget always includes, fixed with no option to remove it, the honesty disclaimer: this is history, not a forecast, and 6/6 = 1 in 3,838,380 for any ticket.",
+  "Más (1–12)": "Más (1–12)",
+  "Más (1–12) y Súper Más (1–15)": "Más (1–12) and Súper Más (1–15)",
+  "Más (opcional, 1–12):": "Más (optional, 1–12):",
+  "Más frecuente(s) en la historia ·": "Most frequent in history ·",
+  "Más opcional, de 1 a 12": "Optional Más, from 1 to 12",
+  "Más por debajo de su histórico (últimos {n})": "Most below their history (last {n})",
+  "Más por encima de su histórico (últimos {n})": "Most above their history (last {n})",
+  "Más y Súper Más": "Más and Súper Más",
+  "Más y Súper Más más frecuentes: calculando…": "Most frequent Más and Súper Más: calculating…",
+  "Más y Súper Más:": "Más and Súper Más:",
+  "NO una predicción": "NOT a prediction",
+  "Nada extremo: periodos puramente aleatorios producen lo mismo o más.": "Nothing extreme: purely random periods produce the same or more.",
+  "No es una predicción:": "This is not a prediction:",
+  "No hay patrón predictivo, ni con 301 sorteos.": "There is no predictive pattern, not even with 301 draws.",
+  "No hay sorteo registrado el {fecha} en este dataset{rango}": "There is no draw recorded on {fecha} in this dataset{rango}",
+  "No se pudo copiar automáticamente en este navegador.": "Could not copy automatically in this browser.",
+  "No tienen más probabilidad que cualquier otro boleto.": "They are no more likely than any other ticket.",
+  "Nombre": "Name",
+  "Nombre para guardar el boleto": "Name for saving the ticket",
+  "Nombre:": "Name:",
+  "Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset, así que el Más tiene 300 valores registrados y el Súper Más 301. Los porcentajes y el valor esperado de cada tabla usan esos totales.": "Data note: the Más for the 2024-01-10 draw is missing from the dataset, so Más has 300 recorded values and Súper Más 301. Each table's percentages and expected value use those totals.",
+  "Nota: el aviso de «historia, no pronóstico» va fijo dentro del widget y forma parte del código embebido; no se puede desactivar. Ningún boleto tiene ventaja: todas las combinaciones tienen la misma probabilidad (6/6 = 1 en 3.838.380).": "Note: the “history, not a forecast” disclaimer is fixed inside the widget and is part of the embedded code; it cannot be turned off. No ticket has an advantage: every combination has the same probability (6/6 = 1 in 3,838,380).",
+  "Número": "Number",
+  "Número 1": "Number 1",
+  "Número 2": "Number 2",
+  "Número 3": "Number 3",
+  "Número 4": "Number 4",
+  "Número 5": "Number 5",
+  "Número 6": "Number 6",
+  "Número de boletos distintos:": "Number of distinct tickets:",
+  "Número {n}: {label}. Ver detalle": "Number {n}: {label}. View detail",
+  "Números": "Numbers",
+  "P = n / 3.838.380. Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100 (asumiendo RD$50 por boleto; verifica el precio actual).": "P = n / 3,838,380. For 90%: n = 0.90 × 3,838,380 = 3,454,542 tickets × RD$50 = RD$172,727,100 (assuming RD$50 per ticket; check the current price).",
+  "P(6/6+Más) = 1/(3.838.380 × 12) = 1 en": "P(6/6+Más) = 1/(3,838,380 × 12) = 1 in",
+  "P(Más) = 1/12 = 8,333% · P(Súper Más) = 1/15 = 6,667% · P(ambos) = 1/12 × 1/15 = 1/180 = 0,556%, igual para cualquier valor elegido.": "P(Más) = 1/12 = 8.333% · P(Súper Más) = 1/15 = 6.667% · P(both) = 1/12 × 1/15 = 1/180 = 0.556%, the same for any chosen value.",
+  "P(k) = C(6,k)·C(34,6−k) / C(40,6). Para k = 6: 1/3.838.380 = 0,000026%.": "P(k) = C(6,k)·C(34,6−k) / C(40,6). For k = 6: 1/3,838,380 = 0.000026%.",
+  "Par {a}-{b}: {veces} veces (esperado {esperado})": "Pair {a}-{b}: {veces} times (expected {esperado})",
+  "Pares": "Even",
+  "Pares que salen juntos": "Pairs that come up together",
+  "Periodo:": "Period:",
+  "Porcentaje": "Percentage",
+  "Preferencias de la aplicación": "App preferences",
+  "Probabilidad": "Probability",
+  "Probabilidad con n boletos distintos:": "Probability with n distinct tickets:",
+  "Probabilidad conjunta exacta de 6/6 + {extras}: 1 en {den} ({pct}), igual para cualquier combinación.": "Exact joint probability of 6/6 + {extras}: 1 in {den} ({pct}), the same for any combination.",
+  "Probabilidad de 6/6": "Probability of 6/6",
+  "Probabilidad de k aciertos (hipergeométrica):": "Probability of k matches (hypergeometric):",
+  "Probabilidad de éxito de cualquier boleto": "Success probability of any ticket",
+  "Probabilidad exacta": "Exact probability",
+  "Probabilidad exacta de 6/6: 1 en 3.838.380 (0,000026%), igual que cualquier boleto.": "Exact probability of 6/6: 1 in 3,838,380 (0.000026%), the same as any ticket.",
+  "Probabilidad exacta de tu boleto en el próximo sorteo": "Exact probability of your ticket in the next draw",
+  "Probabilidades exactas (iguales para cualquier número)": "Exact probabilities (the same for any number)",
+  "Prueba": "Test",
+  "Próximo sorteo: calculando…": "Next draw: calculating…",
+  "Próximo sorteo: {fecha}, 8:55 p. m. (hora de Rep. Dom.) — faltan {dias} día(s), {horas} h, {mins} min, {segs} s.": "Next draw: {fecha}, 8:55 p.m. (Dominican Republic time) — {dias} day(s), {horas} h, {mins} min, {segs} s to go.",
+  "Que un número haya salido más no significa que saldrá más en el próximo sorteo.": "A number having come up more does not mean it will come up more in the next draw.",
+  "RD$1.919.200": "RD$1,919,200",
+  "RD$172.727.100": "RD$172,727,100",
+  "RD$19.191.900": "RD$19,191,900",
+  "RD$95.959.500": "RD$95,959,500",
+  "Resultado": "Result",
+  "Resumen del periodo": "Period summary",
+  "Saltar al contenido": "Skip to content",
+  "Se guardan solo en este navegador (localStorage), en el orden en que los añadas. La comparación es descriptiva:": "They are saved only in this browser (localStorage), in the order you add them. The comparison is descriptive:",
+  "Selecciona un número en el mapa o en la tabla de frecuencia para ver su detalle histórico.": "Select a number in the map or in the frequency table to see its historical detail.",
+  "Simula 10.000 sorteos aleatorios y juega el boleto sugerido [": "Simulates 10,000 random draws and plays the suggested ticket [",
+  "Simular 10.000 sorteos": "Simulate 10,000 draws",
+  "Sin diferencia significativa entre días.": "No significant difference between days.",
+  "Solapamiento entre sorteos consecutivos": "Overlap between consecutive draws",
+  "Solapamiento esperado entre sorteos consecutivos:": "Expected overlap between consecutive draws:",
+  "Sorteos:": "Draws:",
+  "Suma": "Sum",
+  "Suma de los 6 números (rangos de 10)": "Sum of the 6 numbers (ranges of 10)",
+  "Suma media 120,8 (esperada 123,0; p = 0,141); pares χ² p = 0,461": "Mean sum 120.8 (expected 123.0; p = 0.141); even count χ² p = 0.461",
+  "Suma y pares/impares": "Sum and even/odd",
+  "Suma {desde}–{hasta}: {veces} sorteos": "Sum {desde}–{hasta}: {veces} draws",
+  "Suma: {suma} · Pares: {pares}, impares: {impares}": "Sum: {suma} · Even: {pares}, odd: {impares}",
+  "Súper Más (1–15)": "Súper Más (1–15)",
+  "Súper Más (opcional, 1–15):": "Súper Más (optional, 1–15):",
+  "Súper Más opcional, de 1 a 15": "Optional Súper Más, from 1 to 15",
+  "Tamaño de la ventana móvil": "Rolling window size",
+  "También compatibles con el azar.": "Also consistent with chance.",
+  "Todos los sorteos (": "All draws (",
+  "Tu boleto ({nums}{extras}) habría tenido <strong>{hits} acierto(s)</strong>{list}.": "Your ticket ({nums}{extras}) would have had <strong>{hits} match(es)</strong>{list}.",
+  "Tu boleto: {nums}{extras}": "Your ticket: {nums}{extras}",
+  "Usa los 6 números de arriba (y el Más/Súper Más opcionales, si los pusiste) y una fecha del dataset. Es historia: acertar en el pasado no cambia la probabilidad futura (6/6 = 1 en 3.838.380).": "Uses the 6 numbers above (and the optional Más/Súper Más, if you entered them) and a date from the dataset. This is history: matching in the past does not change future probability (6/6 = 1 in 3,838,380).",
+  "Veces": "Times",
+  "Veces en {total} sorteos": "Times in {total} draws",
+  "Ventana móvil: últimos sorteos vs. histórico completo": "Rolling window: latest draws vs. full history",
+  "Ver detalle del número {n}": "View detail for number {n}",
+  "Veredicto:": "Verdict:",
+  "Visualizaciones descriptivas de la historia registrada. Toca o pulsa Enter en cualquier número para ver su detalle. Que un número se vea «caliente», «frío» o atrasado": "Descriptive visualizations of the recorded history. Tap or press Enter on any number to see its detail. A number looking “hot”, “cold”, or overdue",
+  "] en todos. Sirve para ver cómo se comporta el azar: la media debe rondar 0,90 aciertos por sorteo y pegar 6 es 0,000026% por sorteo, igual que con cualquier boleto.": "] in all of them. It shows how chance behaves: the mean should be around 0.90 matches per draw and matching 6 is 0.000026% per draw, the same as with any ticket.",
+  "acierto ✅": "match ✅",
+  "aciertos/sorteo.": "matches/draw.",
+  "al probar 40 números, el umbral es p < 0,05/40 = 0,00125. El 22 tiene p = 0,0065: no lo supera.": "when testing 40 numbers, the threshold is p < 0.05/40 = 0.00125. Number 22 has p = 0.0065: it does not pass it.",
+  "boletos distintos, la probabilidad de pegar los 6 con al menos uno es exactamente": "distinct tickets, the probability of matching all 6 with at least one is exactly",
+  "calculando…": "calculating…",
+  "compatible con el azar (p &gt; 0,05); no hay patrón aprovechable.": "consistent with chance (p &gt; 0.05); there is no exploitable pattern.",
+  "de": "of",
+  "de cobertura": "coverage",
+  "en el próximo sorteo cualquier valor del Más tiene exactamente la misma probabilidad (1/12 = 8,333%) y cualquier valor del Súper Más también (1/15 = 6,667%), haya salido mucho, poco o nada antes.": "in the next draw every Más value has exactly the same probability (1/12 = 8.333%) and so does every Súper Más value (1/15 = 6.667%), whether it came up often, rarely, or never before.",
+  "en el próximo sorteo: cada número sale con probabilidad 6/40 = 15%.": "in the next draw: each number comes up with probability 6/40 = 15%.",
+  "esperado {expected}": "expected {expected}",
+  "fechas esperadas (": "expected dates (",
+  "la lotería es entretenimiento, nunca una fuente de ingresos. Juega solo dinero que puedas permitirte perder y solo si eres mayor de edad.": "the lottery is entertainment, never a source of income. Only play money you can afford to lose, and only if you are of legal age.",
+  "media teórica 123": "theoretical mean 123",
+  "n / 3.838.380": "n / 3,838,380",
+  "ninguna": "none",
+  "ninguna prueba encuentra un patrón aprovechable. La precisión está en medir bien el azar, no en predecirlo.": "no test finds an exploitable pattern. The precision is in measuring chance well, not in predicting it.",
+  "ningún boleto guardado tiene más probabilidad que otro": "no saved ticket is more likely than another",
+  "no cambia su probabilidad": "does not change its probability",
+  "no hace el próximo sorteo más predecible": "does not make the next draw more predictable",
+  "nunca salió completa{extras} en los {total} sorteos del dataset": "never came up in full{extras} in the {total} draws in the dataset",
+  "por debajo de 0,05; aun así no convierte el pasado en predicción.": "below 0.05; even so, it does not turn the past into a prediction.",
+  "salió {count} vez/veces en el dataset: el {fechas}": "came up {count} time(s) in the dataset: on {fechas}",
+  "sin acierto": "no match",
+  "sorteos × 6/40 =": "draws × 6/40 =",
+  "sorteos. Es un análisis histórico, no un veredicto: tu boleto tiene exactamente la misma probabilidad que cualquier otro (6/6 = 0,000026%).": "draws. This is a historical analysis, not a verdict: your ticket has exactly the same probability as any other (6/6 = 0.000026%).",
+  "valores ÷ 12 para el Más y valores ÷ 15 para el Súper Más (": "values ÷ 12 for Más and values ÷ 15 for Súper Más (",
+  "veces (15% de los sorteos).": "times (15% of draws).",
+  "y el": "and the",
+  "z = +2,72; p = 0,0065, pero Bonferroni (40 números) p = 0,261": "z = +2.72; p = 0.0065, but Bonferroni (40 numbers) p = 0.261",
+  "{atraso} sorteos sin salir": "{atraso} draws without coming up",
+  "{a} a {b}": "{a} to {b}",
+  "{chi} (p calculado con la gamma incompleta regularizada)": "{chi} (p computed with the regularized incomplete gamma function)",
+  "{diff} pp": "{diff} pp",
+  "{freq} veces": "{freq} times",
+  "{h} aciertos": "{h} matches",
+  "{label} {valor}: {veces} veces en {valores} valores ({pct}%), última vez {ultima}, atraso {atraso} sorteo(s); probabilidad exacta 1 en {den} ({prob}), igual que cualquier {label}.": "{label} {valor}: {veces} times in {valores} values ({pct}%), last time {ultima}, overdue {atraso} draw(s); exact probability 1 in {den} ({prob}), the same as any {label}.",
+  "{mas} ÷ 12 = {masEsp} y {supermas} ÷ 15 = {supEsp}": "{mas} ÷ 12 = {masEsp} and {supermas} ÷ 15 = {supEsp}",
+  "{n} ({veces} veces)": "{n} ({veces} times)",
+  "{total} × 0,15 = {expected} veces": "{total} × 0.15 = {expected} times",
+  "{valor} ({veces} veces, atraso {atraso})": "{valor} ({veces} times, overdue {atraso})",
+  "{veces} veces": "{veces} times",
+  "{veces} veces en {valores} valores{tie} — probabilidad exacta 1/12 = 8,333%, la misma que cualquier Más": "{veces} times in {valores} values{tie} — exact probability 1/12 = 8.333%, the same as any Más",
+  "{veces} veces en {valores} valores{tie} — probabilidad exacta 1/15 = 6,667%, la misma que cualquier Súper Más. Ser el más frecuente en la historia no da ninguna ventaja.": "{veces} times in {valores} values{tie} — exact probability 1/15 = 6.667%, the same as any Súper Más. Being the most frequent in history gives no advantage.",
+  "· Licencia": "· License",
+  "· Licencia Apache 2.0.": "· Apache 2.0 license.",
+  "· P(6/6+Súper Más) = 1/(3.838.380 × 15) = 1 en": "· P(6/6+Súper Más) = 1/(3,838,380 × 15) = 1 in",
+  "· P(6/6+ambos) = 1/(3.838.380 × 180) = 1 en": "· P(6/6+both) = 1/(3,838,380 × 180) = 1 in",
+  "¿Cuántos boletos para una probabilidad dada? (asumiendo RD$50 por boleto; verifica el precio actual)": "How many tickets for a given probability? (assuming RD$50 per ticket; check the current price)",
+  "Última vez": "Last time",
+  "Último sorteo del dataset: calculando…": "Latest draw in the dataset: calculating…",
+  "Último sorteo del dataset: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.": "Latest draw in the dataset: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.",
+  "Últimos 30": "Last 30",
+  "Últimos 90": "Last 90",
+  "χ² = 45,08; p permutación = 0,082": "χ² = 45.08; permutation p = 0.082",
+  "χ² = {chi2}, {df} gl, p = {p}": "χ² = {chi2}, {df} df, p = {p}",
+  "χ² = Σ (observado − esperado)² / esperado =": "χ² = Σ (observed − expected)² / expected =",
+  "χ² observado en percentil 68,1; frecuencia máxima 62 en percentil 87,0; backtest caliente en percentil 85,0": "Observed χ² at percentile 68.1; maximum frequency 62 at percentile 87.0; hot backtest at percentile 85.0",
+  "χ² p = 0,713 y p = 0,110": "χ² p = 0.713 and p = 0.110",
+  "χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,269. Correlaciones r = −0,28 / 0,05 / 0,07": "χ² p: 2024 = 0.320; 2025 = 0.534; 2026 = 0.269. Correlations r = −0.28 / 0.05 / 0.07",
+  "— compatible con el azar. Al ampliar desde 2024 no apareció ningún patrón.": "— consistent with chance. Expanding back to 2024 revealed no pattern.",
+  "∑ Fórmulas usadas (con los números puestos)": "∑ Formulas used (with the numbers plugged in)",
+  "☀️ Tema claro": "☀️ Light theme",
+  "⚠️ Con 30 o 90 sorteos el ruido es grande: diferencias así aparecen por puro azar. Es descripción del pasado reciente, no una señal; la probabilidad futura de cada número sigue siendo 15%.": "⚠️ With 30 or 90 draws the noise is large: differences like these appear by pure chance. This describes the recent past, it is not a signal; each number's future probability is still 15%.",
+  "⚠️ El almacenamiento local no está disponible (p. ej. modo privado); no se pudo guardar.": "⚠️ Local storage is not available (e.g. private mode); could not save.",
+  "⚠️ Historia, no pronóstico.": "⚠️ History, not a forecast.",
+  "⚠️ Historia, no pronóstico: estas fórmulas calculan probabilidades exactas del azar; ninguna convierte el pasado en predicción.": "⚠️ History, not a forecast: these formulas compute exact probabilities of chance; none of them turns the past into a prediction.",
+  "⚠️ Historia, no pronóstico: estas probabilidades son idénticas para cualquier Más y cualquier Súper Más que elijas. Ningún valor tiene ventaja por su frecuencia o su atraso históricos.": "⚠️ History, not a forecast: these probabilities are identical for any Más and any Súper Más you pick. No value has an advantage because of its historical frequency or overdue gap.",
+  "⚠️ Introduce primero un boleto válido de 6 números distintos (1–40).": "⚠️ First enter a valid ticket of 6 distinct numbers (1–40).",
+  "⚠️ No hay sorteo registrado el {fecha} en este dataset.": "⚠️ There is no draw recorded on {fecha} in this dataset.",
+  "⚠️ No se pudo borrar (almacenamiento no disponible).": "⚠️ Could not delete (storage unavailable).",
+  "⚠️ No se pudo guardar (almacenamiento no disponible o lleno).": "⚠️ Could not save (storage unavailable or full).",
+  "⚠️ Ya tienes {max} boletos guardados; borra alguno primero.": "⚠️ You already have {max} saved tickets; delete one first.",
+  "⚠️ {error} Completa el boleto antes de compartirlo.": "⚠️ {error} Complete the ticket before sharing it.",
+  "⚠️ {error} Completa el boleto antes de comprobarlo.": "⚠️ {error} Complete the ticket before checking it.",
+  "⚠️ {error} Completa el boleto antes de guardarlo.": "⚠️ {error} Complete the ticket before saving it.",
+  "✅ Análisis copiado en texto plano.": "✅ Analysis copied as plain text.",
+  "✅ Código del widget copiado: pégalo en tu sitio. El aviso de historia, no pronóstico va fijo dentro del widget.": "✅ Widget code copied: paste it into your site. The history, not a forecast disclaimer is fixed inside the widget.",
+  "✅ Enlace copiado: quien lo abra verá este boleto analizado. Misma probabilidad que cualquier boleto.": "✅ Link copied: whoever opens it will see this ticket analyzed. Same probability as any ticket.",
+  "✅ Guardado «{name}» en este navegador. Recuerda: misma probabilidad que cualquier boleto (6/6 = 1 en 3.838.380).": "✅ Saved “{name}” in this browser. Remember: same probability as any ticket (6/6 = 1 in 3,838,380).",
+  "➕ Más y Súper Más": "➕ Más and Súper Más",
+  "🌙 Tema oscuro": "🌙 Dark theme",
+  "🎟️ Boleto sugerido (con su probabilidad real)": "🎟️ Suggested ticket (with its real probability)",
+  "🎲 Simulador Monte Carlo (simulación del azar, no predicción)": "🎲 Monte Carlo simulator (simulation of chance, not a prediction)",
+  "💾 Guardar y comparar tus boletos": "💾 Save and compare your tickets",
+  "📅 Comprobar el boleto actual contra un sorteo": "📅 Check the current ticket against a draw",
+  "📊 Gráficas y exploración por número": "📊 Charts and per-number exploration",
+  "📐 Análisis avanzado: ¿alguna fórmula encuentra un patrón?": "📐 Advanced analysis: does any formula find a pattern?",
+  "📲 Instalar app": "📲 Install app",
+  "🔎 Buscar un sorteo por fecha": "🔎 Look up a draw by date",
+  "🔥 Más frecuentes / ❄️ Menos frecuentes": "🔥 Most frequent / ❄️ Least frequent",
+  "🔬 Analiza tu boleto": "🔬 Analyze your ticket",
+  "🧩 Widget embebible": "🧩 Embeddable widget",
+  "🧪 Backtests: ¿servía jugar a los calientes?": "🧪 Backtests: did playing the hot numbers work?",
+  "🧮 Calculadora de probabilidad exacta": "🧮 Exact probability calculator"
+};
+  function t(key, params) {
+    var str = (currentLang === 'en' && EN[key]) ? EN[key] : key;
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        var v = params[k];
+        if (v && typeof v === 'object' && v.__tkey) v = t(v.__tkey, v.__params);
+        str = str.split('{' + k + '}').join(String(v));
+      });
+    }
+    return str;
+  }
+  // Plantilla diferida (p. ej. un error) para re-traducirla al cambiar idioma.
+  function tp(key, params) { return { __tkey: key, __params: params || {} }; }
+  function errResult(key, params) {
+    return { error: t(key, params), errorTpl: tp(key, params) };
+  }
+  function widgetSnippet() {
+    return '<iframe src="https://hackingbyjt.github.io/loto-leidsa-lab/widget.html" ' +
+      'width="360" height="260" loading="lazy" title="' +
+      t('LotoLeidsa Lab — último sorteo del Loto de Leidsa (historia, no pronóstico)') +
+      '"></iframe>';
+  }
+  var staticTextNodes = [], staticAttrs = [];
+  function normalizeWs(str) { return String(str).replace(/\s+/g, ' ').trim(); }
+  function captureStatic(node) {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      var core = normalizeWs(node.nodeValue);
+      if (core) staticTextNodes.push({ node: node, original: node.nodeValue, core: core });
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = (node.tagName || '').toUpperCase();
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return;
+    ['aria-label', 'placeholder', 'alt', 'title', 'content'].forEach(function (attr) {
+      if (!node.getAttribute) return;
+      if (attr === 'content' && node.getAttribute('property') === 'og:locale') return;
+      var v = node.getAttribute(attr);
+      if (v && normalizeWs(v))
+        staticAttrs.push({ node: node, attr: attr, original: v, core: normalizeWs(v) });
+    });
+    var kids = node.childNodes || [];
+    for (var i = 0; i < kids.length; i++) captureStatic(kids[i]);
+  }
+  function applyStaticI18n() {
+    try { document.documentElement.setAttribute('lang', currentLang); } catch (e) {}
+    staticTextNodes.forEach(function (item) {
+      if (currentLang === 'en' && EN[item.core]) {
+        var lead = /^\s*/.exec(item.original)[0];
+        var trail = /\s*$/.exec(item.original)[0];
+        item.node.nodeValue = lead + EN[item.core] + trail;
+      } else {
+        item.node.nodeValue = item.original;
+      }
+    });
+    staticAttrs.forEach(function (item) {
+      item.node.setAttribute(item.attr,
+        (currentLang === 'en' && EN[item.core]) ? EN[item.core] : item.original);
+    });
+    try {
+      var ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', currentLang === 'en' ? 'en_US' : 'es_DO');
+    } catch (e) {}
+    var snippet = el('widget-snippet');
+    if (snippet) {
+      snippet.textContent = widgetSnippet();
+      snippet.value = widgetSnippet();
+    }
+    var langBtn = el('lang-toggle');
+    if (langBtn) {
+      langBtn.textContent = currentLang === 'en' ? '🌐 ES' : '🌐 EN';
+      langBtn.setAttribute('aria-pressed', currentLang === 'en' ? 'true' : 'false');
+      langBtn.setAttribute('aria-label', currentLang === 'en'
+        ? 'Switch to Spanish (Español)' : 'Cambiar a inglés (English)');
+    }
+  }
+  try { captureStatic(document.documentElement); } catch (e) {}
+  applyStaticI18n();
+
+
   // Frecuencias, última vez y atraso
   var freq = {}, lastIdx = {};
   for (var n = 1; n <= 40; n++) { freq[n] = 0; lastIdx[n] = -1; }
@@ -39,9 +559,8 @@
     return out;
   }
   function fmtPct(p) {
-    if (p < 0.001) return p.toFixed(6) + '%';
-    if (p < 0.01) return p.toFixed(6) + '%';
-    return p.toFixed(3) + '%';
+    if (p < 0.01) return fmtDec(p, 6) + '%';
+    return fmtDec(p, 3) + '%';
   }
   function ballsHtml(nums, hits) {
     return nums.map(function (x) {
@@ -54,25 +573,39 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function fmtDec(x, digits) { return x.toFixed(digits).replace('.', ','); }
+  function fmtDec(x, digits) { // es-DO: 0,90 · en-US: 0.90
+    var str = Number(x).toFixed(digits);
+    return currentLang === 'en' ? str : str.replace('.', ',');
+  }
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
     'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  var MESES_CORTOS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug',
+    'Sep', 'Oct', 'Nov', 'Dec'];
+  var DIAS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   function parseIsoDate(iso) { // 'YYYY-MM-DD' como fecha UTC (sin zona)
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
   }
   function isoOf(dateUtc) { return dateUtc.toISOString().slice(0, 10); }
+  function fechaLargaParts(dow, day, month, year) {
+    if (currentLang === 'en')
+      return DIAS_EN[dow] + ', ' + MESES_EN[month] + ' ' + day + ', ' + year;
+    return DIAS[dow] + ' ' + day + ' de ' + MESES[month] + ' de ' + year;
+  }
   function fechaLarga(iso) {
     var d = parseIsoDate(iso);
     if (!d) return iso;
-    return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] +
-      ' de ' + d.getUTCFullYear();
+    return fechaLargaParts(d.getUTCDay(), d.getUTCDate(), d.getUTCMonth(), d.getUTCFullYear());
   }
   function fechaCorta(iso) {
     var d = parseIsoDate(iso);
     if (!d) return iso;
+    if (currentLang === 'en')
+      return MESES_CORTOS_EN[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
     return d.getUTCDate() + ' ' + MESES_CORTOS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
   }
 
@@ -118,7 +651,10 @@
 
   // --- Más (1-12) y Súper Más (1-15): historia descriptiva, no predicción.
   // Todo se deriva de LOTO_DRAWS; el Más puede faltar (null) en algún sorteo.
-  function fmtIntEs(x) { return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function fmtIntEs(x) { // es-DO: 3.838.380 · en-US: 3,838,380
+    return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,
+      currentLang === 'en' ? ',' : '.');
+  }
   function fmtPctEs(pct) { // pct ya en porcentaje; coma decimal española
     if (pct >= 0.01) return fmtDec(pct, 3) + '%';
     if (pct >= 0.0001) return fmtDec(pct, 6) + '%';
@@ -168,7 +704,8 @@
     if (value === null || value === undefined || value === '') return { valor: null };
     var v = typeof value === 'string' ? (/^\d+$/.test(value.trim()) ? Number(value.trim()) : NaN) : value;
     if (!Number.isInteger(v) || v < 1 || v > max)
-      return { error: 'El ' + label + ' debe ser un entero entre 1 y ' + max + ' (o déjalo vacío).' };
+      return errResult('El {label} debe ser un entero entre 1 y {max} (o déjalo vacío).',
+        { label: label, max: max });
     return { valor: v };
   }
   function normalizeExtras(extras) {
@@ -209,10 +746,10 @@
     }
     return null; // inalcanzable: siempre hay mié/sáb en 7 días
   }
-  function fechaSorteoLarga(date) { // fecha AST de un instante, en español
+  function fechaSorteoLarga(date) { // fecha AST de un instante, según idioma
     var wall = new Date(date.getTime() - AST_OFFSET_MS);
-    return DIAS[wall.getUTCDay()] + ' ' + wall.getUTCDate() + ' de ' +
-      MESES[wall.getUTCMonth()] + ' de ' + wall.getUTCFullYear();
+    return fechaLargaParts(wall.getUTCDay(), wall.getUTCDate(),
+      wall.getUTCMonth(), wall.getUTCFullYear());
   }
 
   // Boleto compartido por URL: ?boleto=2,3,10,20,22,35[&mas=5][&supermas=1]
@@ -229,12 +766,13 @@
     var nums = parts.map(function (x) { return /^\d+$/.test(x) ? Number(x) : NaN; });
     if (nums.length !== 6 || nums.some(function (x) { return !Number.isInteger(x) || x < 1 || x > 40; }) ||
         new Set(nums).size !== 6) {
-      return { error: 'El boleto del enlace no es válido: deben ser 6 números distintos entre 1 y 40.' };
+      return errResult('El boleto del enlace no es válido: deben ser 6 números distintos entre 1 y 40.');
     }
     var extras = normalizeExtras({ mas: getParam(search, 'mas'),
       supermas: getParam(search, 'supermas') });
     if (extras.error)
-      return { error: 'El enlace no es válido: ' + extras.error };
+      return errResult('El enlace no es válido: {error}',
+        { error: extras.errorTpl || extras.error });
     return { numeros: nums.slice().sort(function (a, b) { return a - b; }),
       mas: extras.mas, supermas: extras.supermas };
   }
@@ -248,57 +786,67 @@
       if (norm.mas !== null) q += '&mas=' + norm.mas;
       if (norm.supermas !== null) q += '&supermas=' + norm.supermas;
     }
+    if (currentLang === 'en') q += '&lang=en';
     return url + q + '#analizador';
   }
 
   // Boleto sugerido: 6 más frecuentes históricos (misma probabilidad que todos)
   var calientes6 = stats.slice().sort(function (a, b) { return b.veces - a.veces || a.n - b.n; }).slice(0, 6);
   var sugerido = calientes6.map(function (s) { return s.n; }).sort(function (a, b) { return a - b; });
-  if (el('boleto-sugerido')) {
-    el('boleto-sugerido').innerHTML = ballsHtml(sugerido) +
-      ' <span class="small">(' + sugerido.join(', ') + ' — 6/6 = 0,000026%, igual que cualquier boleto)</span>';
+  function renderSuggested() {
+    if (el('boleto-sugerido')) {
+      el('boleto-sugerido').innerHTML = ballsHtml(sugerido) +
+        ' <span class="small">' +
+        t('({nums} — 6/6 = 0,000026%, igual que cualquier boleto)',
+          { nums: sugerido.join(', ') }) + '</span>';
+    }
+    if (el('sugerido-mas-supermas') && masStats.sugerido && supermasStats.sugerido) {
+      var tieNote = function (st) {
+        return st.calientes.length > 1
+          ? t(' (empatado con {nums})',
+              { nums: st.calientes.slice(1).map(function (x) { return x.n; }).join(', ') })
+          : '';
+      };
+      el('sugerido-mas-supermas').innerHTML =
+        t('<strong>Más y Súper Más más frecuentes (descriptivo):</strong>') +
+        extraBallHtml('Más', masStats.sugerido.n, 'mas') +
+        ' <span class="small">' + t(
+          '{veces} veces en {valores} valores{tie} — probabilidad exacta 1/12 = 8,333%, la misma que cualquier Más',
+          { veces: masStats.sugerido.veces, valores: masStats.valores,
+            tie: tieNote(masStats) }) + '</span>' +
+        extraBallHtml('Súper Más', supermasStats.sugerido.n, 'supermas') +
+        ' <span class="small">' + t(
+          '{veces} veces en {valores} valores{tie} — probabilidad exacta 1/15 = 6,667%, la misma que cualquier Súper Más. Ser el más frecuente en la historia no da ninguna ventaja.',
+          { veces: supermasStats.sugerido.veces, valores: supermasStats.valores,
+            tie: tieNote(supermasStats) }) + '</span>';
+    }
   }
-  if (el('sugerido-mas-supermas') && masStats.sugerido && supermasStats.sugerido) {
-    var tieNote = function (st) {
-      return st.calientes.length > 1
-        ? ' (empatado con ' + st.calientes.slice(1).map(function (s) { return s.n; }).join(', ') + ')'
-        : '';
-    };
-    el('sugerido-mas-supermas').innerHTML =
-      '<strong>Más y Súper Más más frecuentes (descriptivo):</strong>' +
-      extraBallHtml('Más', masStats.sugerido.n, 'mas') +
-      ' <span class="small">' + masStats.sugerido.veces + ' veces en ' + masStats.valores +
-      ' valores' + tieNote(masStats) + ' — probabilidad exacta 1/12 = 8,333%, ' +
-      'la misma que cualquier Más</span>' +
-      extraBallHtml('Súper Más', supermasStats.sugerido.n, 'supermas') +
-      ' <span class="small">' + supermasStats.sugerido.veces + ' veces en ' +
-      supermasStats.valores + ' valores' + tieNote(supermasStats) +
-      ' — probabilidad exacta 1/15 = 6,667%, la misma que cualquier Súper Más. ' +
-      'Ser el más frecuente en la historia no da ninguna ventaja.</span>';
-  }
+  renderSuggested();
   // Sección Más y Súper Más: tablas, chi-cuadrado y probabilidades exactas
-  (function renderMasSupermas() {
+  function renderMasSupermas() {
     function renderExtra(st, resumenId, tablaId, label, cls) {
       var resumen = el(resumenId), tabla = el(tablaId);
       if (!resumen && !tabla) return;
       var hot = st.calientes.map(function (s) { return s.n; });
       var cold = st.frios.map(function (s) { return s.n; });
       var fmtList = function (list) {
-        return list.map(function (s) { return s.n + ' (' + s.veces + ' veces)'; }).join(', ');
+        return list.map(function (x) {
+          return t('{n} ({veces} veces)', { n: x.n, veces: x.veces });
+        }).join(', ');
       };
       if (resumen) {
-        resumen.innerHTML = '<strong>' + st.valores + ' valores</strong> registrados' +
-          (st.faltantes.length
-            ? ' (sin dato el ' + st.faltantes.join(', ') + ')' : '') +
-          '. Esperado por azar: <strong>' + fmtDec(st.esperado, 2) + ' veces</strong> por número (' +
-          fmtDec(100 / st.max, 3) + '% de los valores). Más frecuente(s): <strong>' +
-          fmtList(st.calientes) + '</strong>. Menos frecuente(s): <strong>' + fmtList(st.frios) +
-          '</strong>. Chi-cuadrado de uniformidad: <strong>χ² = ' + fmtDec(st.chi.chi2, 2) +
-          ', ' + st.chi.df + ' gl, p = ' + fmtDec(st.chi.p, 3) + '</strong> — ' +
-          (st.chi.p > 0.05
-            ? 'compatible con el azar (p &gt; 0,05); no hay patrón aprovechable.'
-            : 'por debajo de 0,05; aun así no convierte el pasado en predicción.') +
-          ' Cualquier ' + label + ' tiene la misma probabilidad en el próximo sorteo.';
+        resumen.innerHTML = t(
+          '<strong>{valores} valores</strong> registrados{missing}. Esperado por azar: <strong>{esperado} veces</strong> por número ({pct}% de los valores). Más frecuente(s): <strong>{hot}</strong>. Menos frecuente(s): <strong>{cold}</strong>. Chi-cuadrado de uniformidad: <strong>χ² = {chi2}, {df} gl, p = {p}</strong> — {verdict} Cualquier {label} tiene la misma probabilidad en el próximo sorteo.',
+          { valores: st.valores,
+            missing: st.faltantes.length
+              ? t(' (sin dato el {fechas})', { fechas: st.faltantes.join(', ') }) : '',
+            esperado: fmtDec(st.esperado, 2), pct: fmtDec(100 / st.max, 3),
+            hot: fmtList(st.calientes), cold: fmtList(st.frios),
+            chi2: fmtDec(st.chi.chi2, 2), df: st.chi.df, p: fmtDec(st.chi.p, 3),
+            verdict: t(st.chi.p > 0.05
+              ? 'compatible con el azar (p &gt; 0,05); no hay patrón aprovechable.'
+              : 'por debajo de 0,05; aun así no convierte el pasado en predicción.'),
+            label: label });
       }
       if (tabla) {
         var maxF = Math.max.apply(null, st.numeros.map(function (s) { return s.veces; }));
@@ -319,40 +867,46 @@
     if (tablaProb) {
       var ep = extraProbabilities();
       var rows = [
-        ['Acertar el Más', ep.mas], ['Acertar el Súper Más', ep.supermas],
-        ['Acertar Más y Súper Más', ep.ambos],
+        [t('Acertar el Más'), ep.mas], [t('Acertar el Súper Más'), ep.supermas],
+        [t('Acertar Más y Súper Más'), ep.ambos],
         ['6/6 + Más', ep.seisMas], ['6/6 + Súper Más', ep.seisSupermas],
         ['6/6 + Más + Súper Más', ep.seisAmbos]
       ];
       tablaProb.querySelector('tbody').innerHTML = rows.map(function (r) {
-        return '<tr><td>' + r[0] + '</td><td>1 en ' + fmtIntEs(r[1].denominador) +
-          ' (1/' + fmtIntEs(r[1].denominador) + ')</td><td>' + fmtPctEs(r[1].pct) + '</td></tr>';
+        return '<tr><td>' + r[0] + '</td><td>' +
+          t('1 en {den} (1/{den})', { den: fmtIntEs(r[1].denominador) }) +
+          '</td><td>' + fmtPctEs(r[1].pct) + '</td></tr>';
       }).join('');
       var setT = function (id, txt) { if (el(id)) el(id).textContent = txt; };
       setT('formula-6-mas', fmtIntEs(ep.seisMas.denominador));
       setT('formula-6-supermas', fmtIntEs(ep.seisSupermas.denominador));
       setT('formula-6-ambos', fmtIntEs(ep.seisAmbos.denominador));
-      setT('formula-esperado-mas', masStats.valores + ' ÷ 12 = ' + fmtDec(masStats.esperado, 2) +
-        ' y ' + supermasStats.valores + ' ÷ 15 = ' + fmtDec(supermasStats.esperado, 2));
+      setT('formula-esperado-mas', t('{mas} ÷ 12 = {masEsp} y {supermas} ÷ 15 = {supEsp}',
+        { mas: masStats.valores, masEsp: fmtDec(masStats.esperado, 2),
+          supermas: supermasStats.valores, supEsp: fmtDec(supermasStats.esperado, 2) }));
     }
-  })();
+  }
+  renderMasSupermas();
   // Titulares derivados de data.js (nada de conteos fijos en el HTML)
-  (function fillHeadlines() {
+  function fillHeadlines() {
     if (!total) return;
     var first = draws[0], last = draws[total - 1];
     var setText = function (id, text) { if (el(id)) el(id).textContent = text; };
-    setText('periodo', fechaLarga(first.fecha).replace(/^\S+ /, '') + ' a ' +
-      fechaLarga(last.fecha).replace(/^\S+ /, ''));
+    setText('periodo', t('{a} a {b}', {
+      a: fechaLarga(first.fecha).replace(/^\S+ /, ''),
+      b: fechaLarga(last.fecha).replace(/^\S+ /, '') }));
     setText('analizador-total', total);
     setText('todos-total', total);
     setText('frecuencia-esperada', fmtDec(expected, 2));
     setText('sugerido-periodo', first.fecha.slice(0, 4) + '–' + last.fecha.slice(0, 4));
     setText('simulador-boleto', sugerido.join(', '));
-    setText('formula-frecuencia', total + ' × 0,15 = ' + fmtDec(expected, 2) + ' veces');
+    setText('formula-frecuencia', t('{total} × 0,15 = {expected} veces',
+      { total: total, expected: fmtDec(expected, 2) }));
     var chi = chiSquare();
-    var chiText = 'χ² = ' + fmtDec(chi.chi2, 2) + ', ' + chi.df + ' gl, p = ' + fmtDec(chi.p, 3);
+    var chiText = t('χ² = {chi2}, {df} gl, p = {p}',
+      { chi2: fmtDec(chi.chi2, 2), df: chi.df, p: fmtDec(chi.p, 3) });
     setText('chi-cuadrado', chiText);
-    setText('formula-chi', chiText + ' (p calculado con la gamma incompleta regularizada)');
+    setText('formula-chi', t('{chi} (p calculado con la gamma incompleta regularizada)', { chi: chiText }));
     // Fechas esperadas mié/sáb entre el primer y el último sorteo
     var have = {};
     draws.forEach(function (d) { have[d.fecha] = true; });
@@ -368,15 +922,19 @@
     }
     setText('sorteos-esperados', expectedCount);
     setText('cobertura-pct', fmtDec(total / expectedCount * 100, 1) + '%');
-    setText('fechas-sin-sorteo', missing.length ? missing.join(', ') : 'ninguna');
+    setText('fechas-sin-sorteo', missing.length ? missing.join(', ') : t('ninguna'));
     var pad2 = function (x) { return x === null || x === undefined ? '—' : (x < 10 ? '0' + x : '' + x); };
-    setText('ultimo-sorteo', 'Último sorteo del dataset: ' + fechaLarga(last.fecha) + ' — ' +
-      last.numeros.join(', ') + ' · Más ' + pad2(last.mas) + ' · Súper Más ' + pad2(last.supermas) + '.');
+    setText('ultimo-sorteo', t(
+      'Último sorteo del dataset: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.',
+      { fecha: fechaLarga(last.fecha), nums: last.numeros.join(', '),
+        mas: pad2(last.mas), supermas: pad2(last.supermas) }));
     var fechaInput = el('fecha');
     if (fechaInput) {
-      fechaInput.min = first.fecha; fechaInput.max = last.fecha; fechaInput.value = last.fecha;
+      fechaInput.min = first.fecha; fechaInput.max = last.fecha;
+      if (!fechaInput.value) fechaInput.value = last.fecha;
     }
-  })();
+  }
+  fillHeadlines();
 
   function randomTicket() {
     var pool = []; for (var i = 1; i <= 40; i++) pool.push(i);
@@ -385,35 +943,45 @@
     }
     return pool.slice(0, 6).sort(function (a, b) { return a - b; });
   }
+  var lastRandom = null;
+  function renderRandom(ticket) {
+    if (!el('boleto-azar-resultado')) return;
+    el('boleto-azar-resultado').innerHTML = ballsHtml(ticket) +
+      ' <span class="small">' +
+      t('({nums} — 6/6 = 0,000026%, igual que cualquier boleto)',
+        { nums: ticket.join(', ') }) + '</span>';
+  }
   if (el('boleto-azar')) {
     el('boleto-azar').addEventListener('click', function () {
-      var t = randomTicket();
-      el('boleto-azar-resultado').innerHTML = ballsHtml(t) +
-        ' <span class="small">(' + t.join(', ') + ' — 6/6 = 0,000026%, igual que cualquier boleto)</span>';
+      lastRandom = randomTicket();
+      renderRandom(lastRandom);
     });
   }
-  if (el('tabla-probabilidades')) {
+  function renderProbabilities() {
+    if (!el('tabla-probabilidades')) return;
     var pr = probabilities();
-    var rowsHtml = [6, 5, 4, 3].map(function (h) {
-      return '<tr><td>' + h + ' aciertos</td><td>' + fmtPct(pr[h]) + '</td></tr>';
-    }).join('') +
-      '<tr><td><strong>Al menos 3 aciertos</strong></td><td><strong>' + fmtPct(pr.atLeast3) + '</strong></td></tr>' +
-      [2, 1, 0].map(function (h) {
-        return '<tr><td>' + h + ' aciertos</td><td>' + fmtPct(pr[h]) + '</td></tr>';
-      }).join('');
-    el('tabla-probabilidades').querySelector('tbody').innerHTML = rowsHtml;
+    var row = function (h) {
+      return '<tr><td>' + t('{h} aciertos', { h: h }) + '</td><td>' +
+        fmtPct(pr[h]) + '</td></tr>';
+    };
+    el('tabla-probabilidades').querySelector('tbody').innerHTML =
+      [6, 5, 4, 3].map(row).join('') +
+      '<tr><td>' + t('<strong>Al menos 3 aciertos</strong>') + '</td><td><strong>' +
+      fmtPct(pr.atLeast3) + '</strong></td></tr>' +
+      [2, 1, 0].map(row).join('');
   }
+  renderProbabilities();
 
   // Analizador de boleto (histórico/descriptivo, sin veredicto)
   function analyzeTicket(nums, extras) {
     var norm = normalizeExtras(extras);
-    if (norm.error) return { error: norm.error };
-    if (!Array.isArray(nums) || nums.length !== 6) return { error: 'Introduce exactamente 6 números.' };
+    if (norm.error) return norm;
+    if (!Array.isArray(nums) || nums.length !== 6) return errResult('Introduce exactamente 6 números.');
     for (var i = 0; i < 6; i++) {
       if (!Number.isInteger(nums[i]) || nums[i] < 1 || nums[i] > 40)
-        return { error: 'Cada número debe ser un entero entre 1 y 40.' };
+        return errResult('Cada número debe ser un entero entre 1 y 40.');
     }
-    if (new Set(nums).size !== 6) return { error: 'Los 6 números deben ser distintos, sin repetir.' };
+    if (new Set(nums).size !== 6) return errResult('Los 6 números deben ser distintos, sin repetir.');
     var sorted = nums.slice().sort(function (a, b) { return a - b; });
     var perNumber = sorted.map(function (x) {
       var s = stats[x - 1];
@@ -467,67 +1035,76 @@
     if (res.error) return '<p class="error">⚠️ ' + res.error + '</p>';
     var pr = res.probabilities;
     var extrasTxt = extrasLabel(res.extras);
-    var html = '<h3>Tu boleto: ' + res.numeros.join(', ') +
-      (extrasTxt ? ' · ' + extrasTxt : '') + '</h3><p class="balls">' + ballsHtml(res.numeros) +
+    var html = '<h3>' + t('Tu boleto: {nums}{extras}',
+        { nums: res.numeros.join(', '), extras: extrasTxt ? ' · ' + extrasTxt : '' }) +
+      '</h3><p class="balls">' + ballsHtml(res.numeros) +
       extraBallHtml('Más', res.mas, 'mas') + extraBallHtml('Súper Más', res.supermas, 'supermas') + '</p>';
-    html += '<div class="table-wrap"><table><thead><tr><th>Número</th><th>Veces en ' + res.total +
-      ' sorteos</th><th>% sorteos</th><th>Última vez</th><th>Atraso (sorteos)</th></tr></thead><tbody>' +
-      res.perNumber.map(function (s) {
-        return '<tr><td><button type="button" class="num-btn" data-numero="' + s.n +
-      '" aria-label="Ver detalle del número ' + s.n + '">' + s.n + '</button></td><td>' + s.veces + '</td><td>' +
-          s.pct.toFixed(1) + '%</td><td>' + s.ultima + '</td><td>' + s.atraso + '</td></tr>';
+    html += '<div class="table-wrap"><table><thead><tr><th>' + t('Número') + '</th><th>' +
+      t('Veces en {total} sorteos', { total: res.total }) + '</th><th>' + t('% sorteos') +
+      '</th><th>' + t('Última vez') + '</th><th>' + t('Atraso (sorteos)') +
+      '</th></tr></thead><tbody>' +
+      res.perNumber.map(function (x) {
+        return '<tr><td><button type="button" class="num-btn" data-numero="' + x.n +
+          '" aria-label="' + t('Ver detalle del número {n}', { n: x.n }) + '">' + x.n +
+          '</button></td><td>' + x.veces + '</td><td>' +
+          fmtDec(x.pct, 1) + '%</td><td>' + x.ultima + '</td><td>' + x.atraso + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     var extraLi = function (det) {
       if (!det) return '';
-      return '<li><strong>' + det.label + ' ' + det.valor + ':</strong> salió ' + det.veces +
-        ' veces en ' + det.valores + ' valores (' + fmtDec(det.pct, 1) +
-        '%; esperado por azar: ' + fmtDec(det.esperado, 2) + ' veces), última vez el ' +
-        det.ultima + ', atraso de ' + det.atraso + ' sorteo(s). Probabilidad exacta de ' +
-        'acertarlo: 1 en ' + det.denominador + ' (' + fmtPctEs(det.probabilidadPct) +
-        '), la misma que cualquier ' + det.label + '.</li>';
+      return t('<li><strong>{label} {valor}:</strong> salió {veces} veces en {valores} valores ({pct}%; esperado por azar: {esperado} veces), última vez el {ultima}, atraso de {atraso} sorteo(s). Probabilidad exacta de acertarlo: 1 en {den} ({prob}), la misma que cualquier {label}.</li>',
+        { label: det.label, valor: det.valor, veces: det.veces, valores: det.valores,
+          pct: fmtDec(det.pct, 1), esperado: fmtDec(det.esperado, 2),
+          ultima: det.ultima, atraso: det.atraso, den: det.denominador,
+          prob: fmtPctEs(det.probabilidadPct) });
     };
+    var exactResult = res.exactWithExtrasDates.length
+      ? t('salió {count} vez/veces en el dataset: el {fechas}',
+          { count: res.exactWithExtrasDates.length,
+            fechas: res.exactWithExtrasDates.join(', ') })
+      : t('nunca salió completa{extras} en los {total} sorteos del dataset',
+          { extras: extrasTxt ? t(' con ese Más/Súper Más') : '', total: res.total });
     html += '<ul>' +
-      '<li><strong>Suma:</strong> ' + res.suma + ' (media histórica por sorteo: ' + res.sumaMedia.toFixed(1) + '; esperada por azar: 123,0)</li>' +
-      '<li><strong>Pares/impares:</strong> ' + res.pares + ' pares, ' + res.impares + ' impares</li>' +
+      t('<li><strong>Suma:</strong> {suma} (media histórica por sorteo: {media}; esperada por azar: 123,0)</li>',
+        { suma: res.suma, media: fmtDec(res.sumaMedia, 1) }) +
+      t('<li><strong>Pares/impares:</strong> {pares} pares, {impares} impares</li>',
+        { pares: res.pares, impares: res.impares }) +
       extraLi(res.masDetalle) + extraLi(res.supermasDetalle) +
-      '<li><strong>Combinación exacta' + (extrasTxt ? ' (6 números + ' + extrasTxt + ')' : '') +
-      ':</strong> ' + (res.exactWithExtrasDates.length
-        ? 'salió ' + res.exactWithExtrasDates.length + ' vez/veces en el dataset: el ' +
-          res.exactWithExtrasDates.join(', ')
-        : 'nunca salió completa' + (extrasTxt ? ' con ese Más/Súper Más' : '') +
-          ' en los ' + res.total + ' sorteos del dataset') + '</li>' +
+      t('<li><strong>Combinación exacta{extras}:</strong> {result}</li>',
+        { extras: extrasTxt ? t(' (6 números + {extras})', { extras: extrasTxt }) : '',
+          result: exactResult }) +
       (extrasTxt && res.exactDates.length !== res.exactWithExtrasDates.length
-        ? '<li><strong>Los 6 números sin Más/Súper Más:</strong> salieron el ' +
-          res.exactDates.join(', ') + '.</li>' : '') +
-      '<li><strong>Mejor coincidencia histórica:</strong> ' + res.bestMatch + ' aciertos. ' +
-      'Sorteos pasados con 3 aciertos: ' + res.hitDist[3] + ', con 4: ' + res.hitDist[4] +
-      ', con 5: ' + res.hitDist[5] + ', con 6: ' + res.hitDist[6] + '.</li>' +
-      '<li><strong>Co-ocurrencias de tus pares</strong> (veces que salieron juntos en ' + res.total + ' sorteos): ' +
-      res.pairs.map(function (p) { return p.pair[0] + '-' + p.pair[1] + ': ' + p.veces; }).join(' · ') + '</li>' +
-      '<li><strong>Aciertos esperados por sorteo:</strong> 0,90</li></ul>';
-    html += '<h4>Probabilidad exacta de tu boleto en el próximo sorteo</h4>' +
-      '<div class="table-wrap"><table><thead><tr><th>Aciertos</th><th>Probabilidad</th></tr></thead><tbody>' +
+        ? t('<li><strong>Los 6 números sin Más/Súper Más:</strong> salieron el {fechas}.</li>',
+            { fechas: res.exactDates.join(', ') }) : '') +
+      t('<li><strong>Mejor coincidencia histórica:</strong> {best} aciertos. Sorteos pasados con 3 aciertos: {h3}, con 4: {h4}, con 5: {h5}, con 6: {h6}.</li>',
+        { best: res.bestMatch, h3: res.hitDist[3], h4: res.hitDist[4],
+          h5: res.hitDist[5], h6: res.hitDist[6] }) +
+      t('<li><strong>Co-ocurrencias de tus pares</strong> (veces que salieron juntos en {total} sorteos): {pairs}</li>',
+        { total: res.total,
+          pairs: res.pairs.map(function (x) {
+            return x.pair[0] + '-' + x.pair[1] + ': ' + x.veces;
+          }).join(' · ') }) +
+      t('<li><strong>Aciertos esperados por sorteo:</strong> 0,90</li>') + '</ul>';
+    html += '<h4>' + t('Probabilidad exacta de tu boleto en el próximo sorteo') + '</h4>' +
+      '<div class="table-wrap"><table><thead><tr><th>' + t('Aciertos') + '</th><th>' +
+      t('Probabilidad') + '</th></tr></thead><tbody>' +
       [6, 5, 4, 3, 2, 1, 0].map(function (h) {
         return '<tr><td>' + h + '</td><td>' + fmtPct(pr[h]) + '</td></tr>';
       }).join('') +
-      '<tr><td><strong>Al menos 3</strong></td><td><strong>' + fmtPct(pr.atLeast3) + '</strong></td></tr>' +
+      '<tr><td>' + t('<strong>Al menos 3</strong>') + '</td><td><strong>' +
+      fmtPct(pr.atLeast3) + '</strong></td></tr>' +
       '</tbody></table></div>' +
       (extrasTxt
-        ? '<p><strong>Probabilidad conjunta exacta de 6/6 + ' + extrasTxt + ':</strong> 1 en ' +
-          fmtIntEs(res.jointProbability.denominador) + ' (' + fmtPctEs(res.jointProbability.pct) +
-          '), igual para cualquier combinación. ' +
-          (res.mas !== null && res.supermas !== null
-            ? 'Acertar ambos (Más y Súper Más, sin contar los 6): 1 en 180 (0,556%). '
-            : '') + '</p>'
-        : '<p class="small">Si añades Más y/o Súper Más arriba, aquí verás también su ' +
-          'probabilidad conjunta exacta (6/6+Más = 1 en 46.060.560; ' +
-          '6/6+Súper Más = 1 en 57.575.700; 6/6+ambos = 1 en 690.908.400).</p>') +
-      '<p class="small">⚠️ Historia, no pronóstico: esta probabilidad es idéntica para ' +
-      'cualquier boleto. Que tus números hayan salido mucho o poco antes no cambia ' +
-      'su probabilidad en el próximo sorteo (6/6 = 0,000026%).</p>';
+        ? t('<p><strong>Probabilidad conjunta exacta de 6/6 + {extras}:</strong> 1 en {den} ({pct}), igual para cualquier combinación. {both}</p>',
+            { extras: extrasTxt, den: fmtIntEs(res.jointProbability.denominador),
+              pct: fmtPctEs(res.jointProbability.pct),
+              both: (res.mas !== null && res.supermas !== null)
+                ? t('Acertar ambos (Más y Súper Más, sin contar los 6): 1 en 180 (0,556%). ')
+                : '' })
+        : t('<p class="small">Si añades Más y/o Súper Más arriba, aquí verás también su probabilidad conjunta exacta (6/6+Más = 1 en 46.060.560; 6/6+Súper Más = 1 en 57.575.700; 6/6+ambos = 1 en 690.908.400).</p>')) +
+      t('<p class="small">⚠️ Historia, no pronóstico: esta probabilidad es idéntica para cualquier boleto. Que tus números hayan salido mucho o poco antes no cambia su probabilidad en el próximo sorteo (6/6 = 0,000026%).</p>');
     return html;
   }
-  var lastAnalysis = null;
+  var lastAnalysis = null, lastAnalysisState = null;
   function readTicketInputs() {
     var inputs = document.querySelectorAll('.boleto-num'), nums = [];
     for (var i = 0; i < inputs.length; i++)
@@ -553,6 +1130,7 @@
   }
   function runAnalysis(nums, extras) {
     if (extras === undefined) extras = readExtrasInputs();
+    lastAnalysisState = { nums: nums.slice(), extras: extras };
     var res = analyzeTicket(nums, extras);
     lastAnalysis = res.error ? null : res;
     if (el('resultado-analisis')) el('resultado-analisis').innerHTML = renderAnalysis(res);
@@ -565,14 +1143,26 @@
   }
 
   // Compartir / copiar (con degradación elegante si no hay portapapeles)
-  function setFeedback(id, msg, isError) {
+  var feedbackState = {};
+  function setFeedback(id, msg, isError, tpl, params) {
     var box = el(id);
     if (!box) return;
     box.textContent = msg;
     box.className = 'feedback' + (isError ? ' error' : ' ok');
+    if (tpl) feedbackState[id] = { tpl: tpl, params: params || {}, isError: !!isError };
+    else delete feedbackState[id];
   }
-  function copyText(text, feedbackId, okMsg) {
-    var done = function () { setFeedback(feedbackId, okMsg, false); };
+  function setFeedbackT(id, tpl, params, isError) {
+    setFeedback(id, t(tpl, params), isError, tpl, params);
+  }
+  function reapplyFeedbacks() {
+    Object.keys(feedbackState).forEach(function (id) {
+      var f = feedbackState[id];
+      setFeedback(id, t(f.tpl, f.params), f.isError, f.tpl, f.params);
+    });
+  }
+  function copyText(text, feedbackId, okTpl) {
+    var done = function () { setFeedbackT(feedbackId, okTpl, {}, false); };
     var fallback = function () {
       try {
         var ta = document.createElement('textarea');
@@ -584,10 +1174,10 @@
         if (ok) { done(); return; }
       } catch (e) { /* sigue al prompt */ }
       if (typeof prompt !== 'undefined') {
-        prompt('Copia este texto:', text);
-        setFeedback(feedbackId, 'Copia el texto del cuadro que se abrió.', false);
+        prompt(t('Copia este texto:'), text);
+        setFeedbackT(feedbackId, 'Copia el texto del cuadro que se abrió.', {}, false);
       } else {
-        setFeedback(feedbackId, 'No se pudo copiar automáticamente en este navegador.', true);
+        setFeedbackT(feedbackId, 'No se pudo copiar automáticamente en este navegador.', {}, true);
       }
     };
     if (typeof navigator !== 'undefined' && navigator.clipboard &&
@@ -598,36 +1188,40 @@
   function analysisSummaryText(res, url) {
     var extrasTxt = extrasLabel(res.extras);
     var extraLine = function (det) {
-      return det ? det.label + ' ' + det.valor + ': ' + det.veces + ' veces en ' +
-        det.valores + ' valores (' + fmtDec(det.pct, 1) + '%), última vez ' + det.ultima +
-        ', atraso ' + det.atraso + ' sorteo(s); probabilidad exacta 1 en ' +
-        det.denominador + ' (' + fmtPctEs(det.probabilidadPct) + '), igual que cualquier ' +
-        det.label + '.\n' : '';
+      return det ? t('{label} {valor}: {veces} veces en {valores} valores ({pct}%), última vez {ultima}, atraso {atraso} sorteo(s); probabilidad exacta 1 en {den} ({prob}), igual que cualquier {label}.',
+        { label: det.label, valor: det.valor, veces: det.veces, valores: det.valores,
+          pct: fmtDec(det.pct, 1), ultima: det.ultima, atraso: det.atraso,
+          den: det.denominador, prob: fmtPctEs(det.probabilidadPct) }) + '\n' : '';
     };
-    return 'LotoLeidsa Lab — análisis histórico de mi boleto\n' +
-      'Boleto: ' + res.numeros.join(', ') + (extrasTxt ? ' · ' + extrasTxt : '') + '\n' +
-      'Suma: ' + res.suma + ' · Pares: ' + res.pares + ', impares: ' + res.impares + '\n' +
+    var exactTxt = res.exactWithExtrasDates.length
+      ? t(' (la combinación exacta{extras} salió el {fechas})',
+          { extras: extrasTxt ? t(' con {extras}', { extras: extrasTxt }) : '',
+            fechas: res.exactWithExtrasDates.join(', ') })
+      : t(' (la combinación exacta{extras} nunca salió completa en el dataset)',
+          { extras: extrasTxt ? t(' con {extras}', { extras: extrasTxt }) : '' });
+    return t('LotoLeidsa Lab — análisis histórico de mi boleto') + '\n' +
+      t('Boleto: {nums}{extras}',
+        { nums: res.numeros.join(', '), extras: extrasTxt ? ' · ' + extrasTxt : '' }) + '\n' +
+      t('Suma: {suma} · Pares: {pares}, impares: {impares}',
+        { suma: res.suma, pares: res.pares, impares: res.impares }) + '\n' +
       extraLine(res.masDetalle) + extraLine(res.supermasDetalle) +
-      'Mejor coincidencia histórica: ' + res.bestMatch + ' aciertos en ' + res.total + ' sorteos' +
-      (res.exactWithExtrasDates.length
-        ? ' (la combinación exacta' + (extrasTxt ? ' con ' + extrasTxt : '') +
-          ' salió el ' + res.exactWithExtrasDates.join(', ') + ')'
-        : ' (la combinación exacta' + (extrasTxt ? ' con ' + extrasTxt : '') +
-          ' nunca salió completa en el dataset)') + '\n' +
-      'Probabilidad exacta de 6/6: 1 en 3.838.380 (0,000026%), igual que cualquier boleto.\n' +
+      t('Mejor coincidencia histórica: {best} aciertos en {total} sorteos{exact}',
+        { best: res.bestMatch, total: res.total, exact: exactTxt }) + '\n' +
+      t('Probabilidad exacta de 6/6: 1 en 3.838.380 (0,000026%), igual que cualquier boleto.') + '\n' +
       (extrasTxt
-        ? 'Probabilidad conjunta exacta de 6/6 + ' + extrasTxt + ': 1 en ' +
-          fmtIntEs(res.jointProbability.denominador) + ' (' +
-          fmtPctEs(res.jointProbability.pct) + '), igual para cualquier combinación.\n'
+        ? t('Probabilidad conjunta exacta de 6/6 + {extras}: 1 en {den} ({pct}), igual para cualquier combinación.',
+            { extras: extrasTxt, den: fmtIntEs(res.jointProbability.denominador),
+              pct: fmtPctEs(res.jointProbability.pct) }) + '\n'
         : '') +
-      'Historia, no pronóstico: el pasado no cambia la probabilidad del próximo sorteo.\n' +
+      t('Historia, no pronóstico: el pasado no cambia la probabilidad del próximo sorteo.') + '\n' +
       (url || buildShareUrl(res.numeros, null, res.extras));
   }
   if (el('compartir-boleto')) {
     el('compartir-boleto').addEventListener('click', function () {
       var res = analyzeTicket(readTicketInputs(), readExtrasInputs());
       if (res.error) {
-        setFeedback('compartir-feedback', '⚠️ ' + res.error + ' Completa el boleto antes de compartirlo.', true);
+        setFeedbackT('compartir-feedback', '⚠️ {error} Completa el boleto antes de compartirlo.',
+          { error: res.errorTpl || res.error }, true);
         return;
       }
       copyText(buildShareUrl(res.numeros, null, res.extras), 'compartir-feedback',
@@ -640,7 +1234,7 @@
       var res = probe.error && lastAnalysis ? lastAnalysis
         : runAnalysis(readTicketInputs(), readExtrasInputs());
       if (!res || res.error) {
-        setFeedback('compartir-feedback', '⚠️ Introduce primero un boleto válido de 6 números distintos (1–40).', true);
+        setFeedbackT('compartir-feedback', '⚠️ Introduce primero un boleto válido de 6 números distintos (1–40).', {}, true);
         return;
       }
       copyText(analysisSummaryText(res), 'compartir-feedback', '✅ Análisis copiado en texto plano.');
@@ -650,13 +1244,14 @@
   if (typeof location !== 'undefined' && location.search) {
     var fromUrl = parseBoletoParam(location.search);
     if (fromUrl && fromUrl.error) {
-      setFeedback('compartir-feedback', '⚠️ ' + fromUrl.error, true);
+      setFeedbackT('compartir-feedback', '⚠️ {error}',
+        { error: fromUrl.errorTpl || fromUrl.error }, true);
     } else if (fromUrl) {
       setTicketInputs(fromUrl.numeros);
       setExtrasInputs(fromUrl);
       runAnalysis(fromUrl.numeros, fromUrl);
-      setFeedback('compartir-feedback',
-        'Boleto cargado desde el enlace y analizado abajo. Historia, no pronóstico: 6/6 = 1 en 3.838.380.', false);
+      setFeedbackT('compartir-feedback',
+        'Boleto cargado desde el enlace y analizado abajo. Historia, no pronóstico: 6/6 = 1 en 3.838.380.', {}, false);
     }
   }
 
@@ -715,77 +1310,81 @@
     if (!ul || !comp) return;
     if (list === null) {
       ul.innerHTML = '';
-      comp.innerHTML = '<p class="small">El almacenamiento local no está disponible en este ' +
-        'navegador (p. ej. modo privado), así que no se pueden guardar boletos.</p>';
+      comp.innerHTML = t('<p class="small">El almacenamiento local no está disponible en este navegador (p. ej. modo privado), así que no se pueden guardar boletos.</p>');
       return;
     }
     if (!list.length) {
-      ul.innerHTML = '<li class="small">Todavía no has guardado ningún boleto.</li>';
+      ul.innerHTML = t('<li class="small">Todavía no has guardado ningún boleto.</li>');
       comp.innerHTML = '';
       return;
     }
-    ul.innerHTML = list.map(function (t, i) {
-      var extrasTxt = extrasLabel(t);
-      return '<li><strong>' + escapeHtml(t.name) + '</strong> ' + ballsHtml(t.numeros) +
-        extraBallHtml('Más', t.mas, 'mas') + extraBallHtml('Súper Más', t.supermas, 'supermas') +
-        ' <span class="small">(' + t.numeros.join(', ') +
+    ul.innerHTML = list.map(function (tk, i) {
+      var extrasTxt = extrasLabel(tk);
+      return '<li><strong>' + escapeHtml(tk.name) + '</strong> ' + ballsHtml(tk.numeros) +
+        extraBallHtml('Más', tk.mas, 'mas') + extraBallHtml('Súper Más', tk.supermas, 'supermas') +
+        ' <span class="small">(' + tk.numeros.join(', ') +
         (extrasTxt ? ' · ' + extrasTxt : '') + ')</span>' +
         ' <button type="button" class="secondary" data-accion="cargar" data-indice="' + i +
-        '" aria-label="Cargar y analizar el boleto ' + escapeHtml(t.name) + '">Cargar</button>' +
+        '" aria-label="' + escapeHtml(t('Cargar y analizar el boleto {name}', { name: tk.name })) +
+        '">' + t('Cargar') + '</button>' +
         ' <button type="button" class="secondary" data-accion="borrar" data-indice="' + i +
-        '" aria-label="Borrar el boleto guardado ' + escapeHtml(t.name) + '">Borrar</button></li>';
+        '" aria-label="' + escapeHtml(t('Borrar el boleto guardado {name}', { name: tk.name })) +
+        '">' + t('Borrar') + '</button></li>';
     }).join('');
-    comp.innerHTML = '<h4>Comparación descriptiva (sin ranking: ninguno tiene más probabilidad)</h4>' +
-      '<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Números</th><th>Más</th>' +
-      '<th>Súper Más</th><th>Suma</th>' +
-      '<th>Pares</th><th>Frecuencia media histórica</th><th>Mejor coincidencia histórica</th>' +
-      '<th>Aciertos esperados/sorteo</th></tr></thead><tbody>' +
-      list.map(function (t) {
-        var s = ticketSummary(t.numeros, t);
+    comp.innerHTML = '<h4>' + t('Comparación descriptiva (sin ranking: ninguno tiene más probabilidad)') + '</h4>' +
+      '<div class="table-wrap"><table><thead><tr><th>' + t('Nombre') + '</th><th>' +
+      t('Números') + '</th><th>Más</th><th>Súper Más</th><th>' + t('Suma') + '</th>' +
+      '<th>' + t('Pares') + '</th><th>' + t('Frecuencia media histórica') + '</th><th>' +
+      t('Mejor coincidencia histórica') + '</th><th>' + t('Aciertos esperados/sorteo') +
+      '</th></tr></thead><tbody>' +
+      list.map(function (tk) {
+        var s = ticketSummary(tk.numeros, tk);
         var cell = function (det) {
-          return det ? det.valor + ' (' + det.veces + ' veces, atraso ' + det.atraso + ')' : '—';
+          return det ? t('{valor} ({veces} veces, atraso {atraso})',
+            { valor: det.valor, veces: det.veces, atraso: det.atraso }) : '—';
         };
-        return '<tr><td>' + escapeHtml(t.name) + '</td><td>' + t.numeros.join(', ') +
+        return '<tr><td>' + escapeHtml(tk.name) + '</td><td>' + tk.numeros.join(', ') +
           '</td><td>' + cell(s.masDetalle) + '</td><td>' + cell(s.supermasDetalle) +
           '</td><td>' + s.suma + '</td><td>' + s.pares + '</td><td>' +
-          fmtDec(s.frecuenciaMedia, 1) + ' veces</td><td>' + s.mejorCoincidencia +
-          '</td><td>0,90</td></tr>';
+          t('{freq} veces', { freq: fmtDec(s.frecuenciaMedia, 1) }) + '</td><td>' +
+          s.mejorCoincidencia + '</td><td>' + fmtDec(0.90, 2) + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
-      '<p class="small">Todos tienen la misma probabilidad exacta: 6/6 = 1 en 3.838.380; ' +
-      'cualquier Más vale 1/12 y cualquier Súper Más 1/15. ' +
-      'Las diferencias de la tabla son solo historia.</p>';
+      t('<p class="small">Todos tienen la misma probabilidad exacta: 6/6 = 1 en 3.838.380; cualquier Más vale 1/12 y cualquier Súper Más 1/15. Las diferencias de la tabla son solo historia.</p>');
   }
   if (el('guardar-boleto')) {
     el('guardar-boleto').addEventListener('click', function () {
       var res = analyzeTicket(readTicketInputs(), readExtrasInputs());
       if (res.error) {
-        setFeedback('guardados-feedback', '⚠️ ' + res.error + ' Completa el boleto antes de guardarlo.', true);
+        setFeedbackT('guardados-feedback', '⚠️ {error} Completa el boleto antes de guardarlo.',
+          { error: res.errorTpl || res.error }, true);
         return;
       }
       var list = loadSaved();
       if (list === null) {
-        setFeedback('guardados-feedback',
-          '⚠️ El almacenamiento local no está disponible (p. ej. modo privado); no se pudo guardar.', true);
+        setFeedbackT('guardados-feedback',
+          '⚠️ El almacenamiento local no está disponible (p. ej. modo privado); no se pudo guardar.', {}, true);
         return;
       }
       if (list.length >= MAX_SAVED) {
-        setFeedback('guardados-feedback', '⚠️ Ya tienes ' + MAX_SAVED + ' boletos guardados; borra alguno primero.', true);
+        setFeedbackT('guardados-feedback', '⚠️ Ya tienes {max} boletos guardados; borra alguno primero.',
+          { max: MAX_SAVED }, true);
         return;
       }
       var name = el('nombre-boleto') ? el('nombre-boleto').value.trim().slice(0, 60) : '';
-      if (!name) name = 'Boleto ' + (list.length + 1);
+      if (!name) name = t('Boleto {n}', { n: list.length + 1 });
       var entry = { name: name, numeros: res.numeros };
       if (res.mas !== null) entry.mas = res.mas;
       if (res.supermas !== null) entry.supermas = res.supermas;
       list.push(entry);
       if (!persistSaved(list)) {
-        setFeedback('guardados-feedback', '⚠️ No se pudo guardar (almacenamiento no disponible o lleno).', true);
+        setFeedbackT('guardados-feedback', '⚠️ No se pudo guardar (almacenamiento no disponible o lleno).', {}, true);
         return;
       }
       if (el('nombre-boleto')) el('nombre-boleto').value = '';
       renderSaved();
-      setFeedback('guardados-feedback', '✅ Guardado «' + name + '» en este navegador. ' +
-        'Recuerda: misma probabilidad que cualquier boleto (6/6 = 1 en 3.838.380).', false);
+      setFeedbackT('guardados-feedback',
+        '✅ Guardado «{name}» en este navegador. Recuerda: misma probabilidad que cualquier boleto (6/6 = 1 en 3.838.380).',
+        { name: name }, false);
     });
   }
   if (el('lista-guardados')) {
@@ -800,16 +1399,18 @@
         setTicketInputs(ticket.numeros);
         setExtrasInputs(ticket);
         runAnalysis(ticket.numeros, ticket);
-        setFeedback('guardados-feedback', 'Boleto «' + ticket.name + '» cargado y analizado arriba.', false);
+        setFeedbackT('guardados-feedback', 'Boleto «{name}» cargado y analizado arriba.',
+          { name: ticket.name }, false);
         if (el('analizador') && el('analizador').scrollIntoView)
           el('analizador').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (btn.getAttribute('data-accion') === 'borrar') {
         list.splice(idx, 1);
         if (persistSaved(list)) {
           renderSaved();
-          setFeedback('guardados-feedback', 'Boleto «' + ticket.name + '» borrado.', false);
+          setFeedbackT('guardados-feedback', 'Boleto «{name}» borrado.',
+            { name: ticket.name }, false);
         } else {
-          setFeedback('guardados-feedback', '⚠️ No se pudo borrar (almacenamiento no disponible).', true);
+          setFeedbackT('guardados-feedback', '⚠️ No se pudo borrar (almacenamiento no disponible).', {}, true);
         }
       }
     });
@@ -818,49 +1419,63 @@
 
   // Comprobar el boleto actual contra un sorteo concreto del dataset
   var fechaSelect = el('fecha-comprobar');
-  if (fechaSelect) {
+  function renderFechaOptions() {
+    if (!fechaSelect) return;
+    var current = fechaSelect.value;
     fechaSelect.innerHTML = draws.slice().reverse().map(function (d) {
-      return '<option value="' + d.fecha + '">' + d.fecha + ' — ' + d.numeros.join(', ') + '</option>';
+      return '<option value="' + d.fecha + '">' + fechaCorta(d.fecha) + ' (' + d.fecha +
+        ') — ' + d.numeros.join(', ') + '</option>';
     }).join('');
+    if (current) fechaSelect.value = current;
+  }
+  renderFechaOptions();
+  var lastCheck = null;
+  function renderCheck(nums, extras, fecha) {
+    var box = el('resultado-comprobacion');
+    if (!box) return;
+    var res = analyzeTicket(nums, extras);
+    if (res.error) {
+      box.innerHTML = '<p class="error">' +
+        t('⚠️ {error} Completa el boleto antes de comprobarlo.',
+          { error: res.errorTpl || res.error }) + '</p>';
+      return;
+    }
+    var draw = draws.find(function (d) { return d.fecha === fecha; });
+    if (!draw) {
+      box.innerHTML = '<p class="error">' +
+        t('⚠️ No hay sorteo registrado el {fecha} en este dataset.',
+          { fecha: escapeHtml(fecha) }) + '</p>';
+      return;
+    }
+    var hits = res.numeros.filter(function (x) { return draw.numeros.indexOf(x) >= 0; });
+    var extraCheck = function (label, mine, drawn) {
+      if (mine === null || mine === undefined) return '';
+      if (drawn === null || drawn === undefined)
+        return t('<li><strong>{label}:</strong> tu {mine} — sin dato en ese sorteo del dataset, no se puede comprobar.</li>',
+          { label: label, mine: mine });
+      return t('<li><strong>{label}:</strong> tu {mine} vs. {drawn} del sorteo — <strong>{result}</strong> (probabilidad exacta de acertarlo: 1 en {den}, igual que cualquier {label}).</li>',
+        { label: label, mine: mine, drawn: drawn,
+          result: t(mine === drawn ? 'acierto ✅' : 'sin acierto'),
+          den: label === 'Más' ? 12 : 15 });
+    };
+    var extrasHtml = extraCheck('Más', res.mas, draw.mas) +
+      extraCheck('Súper Más', res.supermas, draw.supermas);
+    box.innerHTML = '<p><strong>' + fechaLarga(draw.fecha) + ':</strong> ' +
+      ballsHtml(draw.numeros, hits) + ' · Más ' +
+      (draw.mas === null ? '—' : draw.mas) + ' · Súper Más ' +
+      (draw.supermas === null ? '—' : draw.supermas) + '</p>' +
+      '<p>' + t('Tu boleto ({nums}{extras}) habría tenido <strong>{hits} acierto(s)</strong>{list}.',
+        { nums: res.numeros.join(', '),
+          extras: extrasLabel(res.extras) ? ' · ' + extrasLabel(res.extras) : '',
+          hits: hits.length, list: hits.length ? ': ' + hits.join(', ') : '' }) + '</p>' +
+      (extrasHtml ? '<ul>' + extrasHtml + '</ul>' : '') +
+      t('<p class="small">Historia, no pronóstico: ese resultado pasado no cambia tu probabilidad en el próximo sorteo (6/6 = 1 en 3.838.380, igual que cualquier boleto).</p>');
   }
   if (el('comprobar-fecha')) {
     el('comprobar-fecha').addEventListener('click', function () {
-      var box = el('resultado-comprobacion');
-      var res = analyzeTicket(readTicketInputs(), readExtrasInputs());
-      if (res.error) {
-        box.innerHTML = '<p class="error">⚠️ ' + res.error + ' Completa el boleto antes de comprobarlo.</p>';
-        return;
-      }
-      var fecha = fechaSelect ? fechaSelect.value : '';
-      var draw = draws.find(function (d) { return d.fecha === fecha; });
-      if (!draw) {
-        box.innerHTML = '<p class="error">⚠️ No hay sorteo registrado el ' + escapeHtml(fecha) + ' en este dataset.</p>';
-        return;
-      }
-      var hits = res.numeros.filter(function (x) { return draw.numeros.indexOf(x) >= 0; });
-      var extraCheck = function (label, mine, drawn) {
-        if (mine === null || mine === undefined) return '';
-        if (drawn === null || drawn === undefined)
-          return '<li><strong>' + label + ':</strong> tu ' + mine +
-            ' — sin dato en ese sorteo del dataset, no se puede comprobar.</li>';
-        return '<li><strong>' + label + ':</strong> tu ' + mine + ' vs. ' + drawn +
-          ' del sorteo — <strong>' + (mine === drawn ? 'acierto ✅' : 'sin acierto') +
-          '</strong> (probabilidad exacta de acertarlo: 1 en ' +
-          (label === 'Más' ? 12 : 15) + ', igual que cualquier ' + label + ').</li>';
-      };
-      var extrasHtml = extraCheck('Más', res.mas, draw.mas) +
-        extraCheck('Súper Más', res.supermas, draw.supermas);
-      box.innerHTML = '<p><strong>' + fechaLarga(draw.fecha) + ':</strong> ' +
-        ballsHtml(draw.numeros, hits) + ' · Más ' +
-        (draw.mas === null ? '—' : draw.mas) + ' · Súper Más ' +
-        (draw.supermas === null ? '—' : draw.supermas) + '</p>' +
-        '<p>Tu boleto (' + res.numeros.join(', ') +
-        (extrasLabel(res.extras) ? ' · ' + extrasLabel(res.extras) : '') +
-        ') habría tenido <strong>' + hits.length +
-        ' acierto(s)</strong>' + (hits.length ? ': ' + hits.join(', ') : '') + '.</p>' +
-        (extrasHtml ? '<ul>' + extrasHtml + '</ul>' : '') +
-        '<p class="small">Historia, no pronóstico: ese resultado pasado no cambia tu ' +
-        'probabilidad en el próximo sorteo (6/6 = 1 en 3.838.380, igual que cualquier boleto).</p>';
+      lastCheck = { nums: readTicketInputs(), extras: readExtrasInputs(),
+        fecha: fechaSelect ? fechaSelect.value : '' };
+      renderCheck(lastCheck.nums, lastCheck.extras, lastCheck.fecha);
     });
   }
 
@@ -868,7 +1483,7 @@
   var TOTAL_COMBOS = 3838380, TICKET_PRICE = 50;
   function multiTicketProbability(n) {
     if (!Number.isInteger(n) || n < 1 || n > TOTAL_COMBOS)
-      return { error: 'Introduce un entero entre 1 y 3.838.380 boletos distintos.' };
+      return errResult('Introduce un entero entre 1 y 3.838.380 boletos distintos.');
     return { boletos: n, probabilidadPct: n / TOTAL_COMBOS * 100,
       costo: n * TICKET_PRICE, unoEn: TOTAL_COMBOS / n };
   }
@@ -876,19 +1491,21 @@
     var n = Math.ceil(pct / 100 * TOTAL_COMBOS);
     return { boletos: n, costo: n * TICKET_PRICE };
   }
-  function fmtInt(x) { return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function fmtInt(x) { return fmtIntEs(x); }
+  var lastCalcN = null;
+  function renderCalc(n) {
+    if (!el('resultado-calculadora')) return;
+    var res = multiTicketProbability(n);
+    el('resultado-calculadora').innerHTML = res.error
+      ? '<p class="error">⚠️ ' + res.error + '</p>'
+      : '<p>' + t('Con <strong>{n}</strong> boleto(s) distinto(s): probabilidad de pegar los 6 = <strong>{pct}</strong> (1 en {unoEn}), costo <strong>RD${costo}</strong>. Es la misma probabilidad por boleto para cualquier combinación: solo sube comprando más combinaciones distintas. (Costo asumiendo RD$50 por boleto; verifica el precio actual.)',
+          { n: fmtInt(res.boletos), pct: fmtPct(res.probabilidadPct),
+            unoEn: fmtInt(res.unoEn), costo: fmtInt(res.costo) }) + '</p>';
+  }
   if (el('calcular-probabilidad')) {
     el('calcular-probabilidad').addEventListener('click', function () {
-      var n = Number(el('num-boletos').value);
-      var res = multiTicketProbability(n);
-      el('resultado-calculadora').innerHTML = res.error
-        ? '<p class="error">⚠️ ' + res.error + '</p>'
-        : '<p>Con <strong>' + fmtInt(res.boletos) + '</strong> boleto(s) distinto(s): ' +
-          'probabilidad de pegar los 6 = <strong>' + fmtPct(res.probabilidadPct) + '</strong> ' +
-          '(1 en ' + fmtInt(res.unoEn) + '), costo <strong>RD$' + fmtInt(res.costo) + '</strong>. ' +
-          'Es la misma probabilidad por boleto para cualquier combinación: ' +
-          'solo sube comprando más combinaciones distintas. ' +
-          '(Costo asumiendo RD$50 por boleto; verifica el precio actual.)</p>';
+      lastCalcN = Number(el('num-boletos').value);
+      renderCalc(lastCalcN);
     });
   }
 
@@ -912,47 +1529,58 @@
     return { sorteos: drawsCount, dist: dist, media: totalHits / drawsCount,
       maximo: best, pctAlMenos3: (dist[3] + dist[4] + dist[5] + dist[6]) / drawsCount * 100 };
   }
+  var lastSim = null;
+  function renderSim(res) {
+    if (!el('resultado-simulacion')) return;
+    el('resultado-simulacion').innerHTML =
+      '<p>' + t('Boleto jugado: <strong>{nums}</strong> en {n} sorteos simulados.',
+        { nums: sugerido.join(', '), n: fmtInt(res.sorteos) }) + '</p>' +
+      '<div class="table-wrap"><table><thead><tr><th>' + t('Aciertos') + '</th><th>' +
+      t('Veces') + '</th><th>%</th></tr></thead><tbody>' +
+      [6, 5, 4, 3, 2, 1, 0].map(function (h) {
+        return '<tr><td>' + h + '</td><td>' + fmtInt(res.dist[h]) + '</td><td>' +
+          fmtDec(res.dist[h] / res.sorteos * 100, 3) + '%</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p>' + t('Media: <strong>{media} aciertos/sorteo</strong> (esperado por azar: 0,900) · Máximo: <strong>{max}</strong> · Al menos 3 aciertos: <strong>{pct}</strong> (teórico: 3,343%).',
+        { media: fmtDec(res.media, 3), max: res.maximo,
+          pct: fmtDec(res.pctAlMenos3, 3) + '%' }) + '</p>' +
+      t('<p class="small">⚠️ Simulación del azar, no predicción: cualquier otro boleto daría la misma distribución. Pegar los 6 sigue siendo 0,000026% por sorteo.</p>');
+  }
   if (el('simular')) {
     el('simular').addEventListener('click', function () {
-      var res = simulate(sugerido, 10000);
-      el('resultado-simulacion').innerHTML =
-        '<p>Boleto jugado: <strong>' + sugerido.join(', ') + '</strong> en ' +
-        fmtInt(res.sorteos) + ' sorteos simulados.</p>' +
-        '<div class="table-wrap"><table><thead><tr><th>Aciertos</th><th>Veces</th><th>%</th></tr></thead><tbody>' +
-        [6, 5, 4, 3, 2, 1, 0].map(function (h) {
-          return '<tr><td>' + h + '</td><td>' + fmtInt(res.dist[h]) + '</td><td>' +
-            (res.dist[h] / res.sorteos * 100).toFixed(3) + '%</td></tr>';
-        }).join('') + '</tbody></table></div>' +
-        '<p>Media: <strong>' + res.media.toFixed(3) + ' aciertos/sorteo</strong> ' +
-        '(esperado por azar: 0,900) · Máximo: <strong>' + res.maximo + '</strong> · ' +
-        'Al menos 3 aciertos: <strong>' + res.pctAlMenos3.toFixed(3) + '%</strong> ' +
-        '(teórico: 3,343%).</p>' +
-        '<p class="small">⚠️ Simulación del azar, no predicción: cualquier otro ' +
-        'boleto daría la misma distribución. Pegar los 6 sigue siendo ' +
-        '0,000026% por sorteo.</p>';
+      lastSim = simulate(sugerido, 10000);
+      renderSim(lastSim);
     });
   }
 
   // Rankings
   var calientes = stats.slice().sort(function (a, b) { return b.veces - a.veces || a.n - b.n; }).slice(0, 5);
   var frios = stats.slice().sort(function (a, b) { return a.veces - b.veces || a.n - b.n; }).slice(0, 5);
-  if (el('top-calientes')) el('top-calientes').innerHTML = calientes.map(function (s) {
-    return '<li><strong>' + s.n + '</strong> — ' + s.veces + ' veces (' + s.pct.toFixed(1) + '% de los sorteos)</li>';
-  }).join('');
-  if (el('top-frios')) el('top-frios').innerHTML = frios.map(function (s) {
-    return '<li><strong>' + s.n + '</strong> — ' + s.veces + ' veces (' + s.pct.toFixed(1) + '% de los sorteos)</li>';
-  }).join('');
+  function renderRankings() {
+    var item = function (x) {
+      return '<li>' + t('<strong>{n}</strong> — {veces} veces ({pct}% de los sorteos)',
+        { n: x.n, veces: x.veces, pct: fmtDec(x.pct, 1) }) + '</li>';
+    };
+    if (el('top-calientes')) el('top-calientes').innerHTML = calientes.map(item).join('');
+    if (el('top-frios')) el('top-frios').innerHTML = frios.map(item).join('');
+  }
+  renderRankings();
 
   // Tabla de frecuencia
   var maxFreq = Math.max.apply(null, stats.map(function (s) { return s.veces; }));
-  if (el('tabla-frecuencia')) el('tabla-frecuencia').querySelector('tbody').innerHTML = stats.map(function (s) {
-    var w = Math.round(s.veces / maxFreq * 100);
-    return '<tr><td><button type="button" class="num-btn" data-numero="' + s.n +
-      '" aria-label="Ver detalle del número ' + s.n + '">' + s.n + '</button></td><td>' + s.veces + '</td><td>' +
-      s.pct.toFixed(1) + '%</td><td>' + (s.desv >= 0 ? '+' : '') + s.desv.toFixed(1) +
-      '</td><td>' + s.ultima + '</td><td>' + s.atraso + '</td><td><span class="bar" style="width:' +
-      w + 'px"></span></td></tr>';
-  }).join('');
+  function renderFreqTable() {
+    if (!el('tabla-frecuencia')) return;
+    el('tabla-frecuencia').querySelector('tbody').innerHTML = stats.map(function (x) {
+      var w = Math.round(x.veces / maxFreq * 100);
+      return '<tr><td><button type="button" class="num-btn" data-numero="' + x.n +
+        '" aria-label="' + t('Ver detalle del número {n}', { n: x.n }) + '">' + x.n +
+        '</button></td><td>' + x.veces + '</td><td>' +
+        fmtDec(x.pct, 1) + '%</td><td>' + (x.desv >= 0 ? '+' : '') + fmtDec(x.desv, 1) +
+        '</td><td>' + x.ultima + '</td><td>' + x.atraso + '</td><td><span class="bar" style="width:' +
+        w + 'px"></span></td></tr>';
+    }).join('');
+  }
+  renderFreqTable();
 
   // Gráfico de barras en canvas (colores según tema)
   function drawChart() {
@@ -964,7 +1592,8 @@
     var W = canvas.width, H = canvas.height, pad = 30;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = dark ? '#cbd5e1' : '#475569'; ctx.font = '11px Arial';
-    ctx.fillText('Frecuencia por número (esperado: ' + expected.toFixed(1) + ')', pad, 16);
+    ctx.fillText(t('Frecuencia por número (esperado: {expected})',
+      { expected: fmtDec(expected, 1) }), pad, 16);
     var bw = (W - pad * 2) / 40;
     stats.forEach(function (s, i) {
       var h = (s.veces / maxFreq) * (H - 70);
@@ -978,26 +1607,38 @@
     var yExp = H - 30 - (expected / maxFreq) * (H - 70);
     ctx.beginPath(); ctx.moveTo(pad, yExp); ctx.lineTo(W - pad, yExp); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = dark ? '#fca5a5' : '#dc2626'; ctx.fillText('esperado ' + expected.toFixed(1), W - 110, yExp - 4);
+    ctx.fillStyle = dark ? '#fca5a5' : '#dc2626';
+    ctx.fillText(t('esperado {expected}', { expected: fmtDec(expected, 1) }), W - 110, yExp - 4);
   }
   }
   drawChart();
 
   // Tabla de todos los sorteos (más reciente primero)
-  if (el('tabla-sorteos')) el('tabla-sorteos').querySelector('tbody').innerHTML = draws.slice().reverse().map(function (d) {
-    return '<tr><td>' + d.fecha + '</td><td>' + ballsHtml(d.numeros) + '</td><td>' +
-      (d.mas === null ? '—' : d.mas) + '</td><td>' + (d.supermas === null ? '—' : d.supermas) + '</td></tr>';
-  }).join('');
+  function renderDrawsTable() {
+    if (!el('tabla-sorteos')) return;
+    el('tabla-sorteos').querySelector('tbody').innerHTML = draws.slice().reverse().map(function (d) {
+      return '<tr><td>' + d.fecha + '</td><td>' + ballsHtml(d.numeros) + '</td><td>' +
+        (d.mas === null ? '—' : d.mas) + '</td><td>' + (d.supermas === null ? '—' : d.supermas) + '</td></tr>';
+    }).join('');
+  }
+  renderDrawsTable();
 
   // Buscador por fecha
-  function buscar() {
-    var f = el('fecha').value;
+  var lastSearch = null;
+  function renderSearch(f) {
     var d = draws.find(function (x) { return x.fecha === f; });
     el('resultado-busqueda').innerHTML = d
-      ? '<strong>' + d.fecha + ':</strong> ' + d.numeros.join(', ') + ' · Más ' +
+      ? '<strong>' + fechaLarga(d.fecha) + ' (' + d.fecha + '):</strong> ' +
+        d.numeros.join(', ') + ' · Más ' +
         (d.mas === null ? '—' : d.mas) + ' · Súper Más ' + (d.supermas === null ? '—' : d.supermas)
-      : 'No hay sorteo registrado el ' + f + ' en este dataset' +
-        (total ? ' (' + fechaCorta(draws[0].fecha) + ' – ' + fechaCorta(draws[total - 1].fecha) + ').' : '.');
+      : t('No hay sorteo registrado el {fecha} en este dataset{rango}',
+          { fecha: escapeHtml(f),
+            rango: total ? ' (' + fechaCorta(draws[0].fecha) + ' – ' +
+              fechaCorta(draws[total - 1].fecha) + ').' : '.' });
+  }
+  function buscar() {
+    lastSearch = el('fecha').value;
+    renderSearch(lastSearch);
   }
   if (el('buscar')) el('buscar').addEventListener('click', buscar);
 
@@ -1011,9 +1652,12 @@
     var diff = target.getTime() - now.getTime();
     var dias = Math.floor(diff / 86400000), horas = Math.floor(diff % 86400000 / 3600000);
     var mins = Math.floor(diff % 3600000 / 60000), segs = Math.floor(diff % 60000 / 1000);
-    box.textContent = 'Próximo sorteo: ' + fechaSorteoLarga(target) +
-      ', 8:55 p. m. (hora de Rep. Dom.) — faltan ' +
-      dias + (dias === 1 ? ' día, ' : ' días, ') + horas + ' h, ' + mins + ' min, ' + segs + ' s.';
+    box.textContent = currentLang === 'en'
+      ? t('Próximo sorteo: {fecha}, 8:55 p. m. (hora de Rep. Dom.) — faltan {dias} día(s), {horas} h, {mins} min, {segs} s.',
+          { fecha: fechaSorteoLarga(target), dias: dias, horas: horas, mins: mins, segs: segs })
+      : 'Próximo sorteo: ' + fechaSorteoLarga(target) +
+        ', 8:55 p. m. (hora de Rep. Dom.) — faltan ' +
+        dias + (dias === 1 ? ' día, ' : ' días, ') + horas + ' h, ' + mins + ' min, ' + segs + ' s.';
   }
   tick(); setInterval(tick, 1000);
 
@@ -1033,7 +1677,7 @@
     var btn = el('tema-toggle');
     if (btn) {
       btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      btn.textContent = theme === 'dark' ? '☀️ Tema claro' : '🌙 Tema oscuro';
+      btn.textContent = t(theme === 'dark' ? '☀️ Tema claro' : '🌙 Tema oscuro');
     }
     if (typeof drawChart === 'function') drawChart();
     return theme;
@@ -1176,24 +1820,25 @@
     var vals = data.map(function (d) { return d.valor; });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     box.innerHTML = data.map(function (d) {
-      var t = hi === lo ? 0 : (d.valor - lo) / (hi - lo);
+      var intensity = hi === lo ? 0 : (d.valor - lo) / (hi - lo);
       var label = heatmapMode === 'atraso'
-        ? d.atraso + ' sorteos sin salir' : d.veces + ' veces';
+        ? t('{atraso} sorteos sin salir', { atraso: d.atraso })
+        : t('{veces} veces', { veces: d.veces });
       return '<button type="button" class="heat-cell' +
         (d.n === selectedNumber ? ' selected' : '') + '" data-numero="' + d.n +
-        '" style="background:' + heatColor(t, heatmapMode) +
-        '" aria-label="Número ' + d.n + ': ' + label + '. Ver detalle">' +
+        '" style="background:' + heatColor(intensity, heatmapMode) +
+        '" aria-label="' + t('Número {n}: {label}. Ver detalle',
+          { n: d.n, label: label }) + '">' +
         d.n + '<small>' + d.valor + '</small></button>';
     }).join('');
     var bf = el('heatmap-frecuencia'), ba = el('heatmap-atraso');
     if (bf) bf.setAttribute('aria-pressed', heatmapMode === 'frecuencia' ? 'true' : 'false');
     if (ba) ba.setAttribute('aria-pressed', heatmapMode === 'atraso' ? 'true' : 'false');
     var leg = el('heatmap-leyenda');
-    if (leg) leg.textContent = (heatmapMode === 'atraso'
-      ? 'Color más intenso = más sorteos sin salir (atraso histórico). '
-      : 'Color más intenso = más frecuente en la historia. ') +
-      'La tabla de frecuencia de arriba es la alternativa en texto de este gráfico. ' +
-      'Ni la frecuencia ni el atraso cambian la probabilidad del próximo sorteo (15% por número).';
+    if (leg) leg.textContent = t(heatmapMode === 'atraso'
+        ? 'Color más intenso = más sorteos sin salir (atraso histórico). '
+        : 'Color más intenso = más frecuente en la historia. ') +
+      t('La tabla de frecuencia de arriba es la alternativa en texto de este gráfico. Ni la frecuencia ni el atraso cambian la probabilidad del próximo sorteo (15% por número).');
   }
   function renderNumberDetail(n) {
     var box = el('detalle-numero'), d = numberDetail(n);
@@ -1203,26 +1848,26 @@
       return y + ': ' + d.porAnio[y];
     }).join(' · ') || '—';
     box.innerHTML =
-      '<h4>Detalle histórico del número ' + d.n + '</h4>' +
+      '<h4>' + t('Detalle histórico del número {n}', { n: d.n }) + '</h4>' +
       '<div class="detail-grid">' +
-      '<span><strong>Veces:</strong> ' + d.veces + ' (' + fmtDec(d.pct, 1) +
-        '% de los sorteos; esperado ' + fmtDec(d.esperado, 1) + ')</span>' +
-      '<span><strong>Última vez:</strong> ' + d.ultima + '</span>' +
-      '<span><strong>Atraso:</strong> ' + d.atraso + ' sorteos</span>' +
-      '<span><strong>Hueco medio/máx:</strong> ' +
-        (d.huecoMedio === null ? '—' : fmtDec(d.huecoMedio, 1)) + ' / ' +
-        (d.huecoMax === null ? '—' : d.huecoMax) + ' sorteos</span>' +
-      '<span><strong>Por año:</strong> ' + years + '</span>' +
-      '<span><strong>Probabilidad próximo sorteo:</strong> 15% (6/40), igual que cualquier número</span>' +
+      t('<span><strong>Veces:</strong> {veces} ({pct}% de los sorteos; esperado {esperado})</span>',
+        { veces: d.veces, pct: fmtDec(d.pct, 1), esperado: fmtDec(d.esperado, 1) }) +
+      t('<span><strong>Última vez:</strong> {ultima}</span>', { ultima: d.ultima }) +
+      t('<span><strong>Atraso:</strong> {atraso} sorteos</span>', { atraso: d.atraso }) +
+      t('<span><strong>Hueco medio/máx:</strong> {medio} / {max} sorteos</span>',
+        { medio: d.huecoMedio === null ? '—' : fmtDec(d.huecoMedio, 1),
+          max: d.huecoMax === null ? '—' : d.huecoMax }) +
+      t('<span><strong>Por año:</strong> {years}</span>', { years: years }) +
+      t('<span><strong>Probabilidad próximo sorteo:</strong> 15% (6/40), igual que cualquier número</span>') +
       '</div>' +
-      '<p><strong>Suele salir junto a:</strong> ' +
-      d.coocurrencias.map(function (c) {
-        return '<button type="button" class="num-btn" data-numero="' + c.n +
-          '" aria-label="Ver detalle del número ' + c.n + '">' + c.n + '</button> (' +
-          c.veces + ' veces)';
-      }).join(', ') + '.</p>' +
-      '<p class="small"><strong>Apariciones recientes:</strong> ' +
-      d.recientes.join(', ') + '. Historia descriptiva, no predicción.</p>';
+      '<p>' + t('<strong>Suele salir junto a:</strong> {list}.',
+        { list: d.coocurrencias.map(function (c) {
+            return '<button type="button" class="num-btn" data-numero="' + c.n +
+              '" aria-label="' + t('Ver detalle del número {n}', { n: c.n }) + '">' + c.n +
+              '</button> ' + t('({veces} veces)', { veces: c.veces });
+          }).join(', ') }) + '</p>' +
+      t('<p class="small"><strong>Apariciones recientes:</strong> {fechas}. Historia descriptiva, no predicción.</p>',
+        { fechas: d.recientes.join(', ') });
     renderHeatmap();
     return d;
   }
@@ -1261,7 +1906,7 @@
   } catch (e) {}
 
   // --- Render: histograma de sumas ---
-  (function renderHistogram() {
+  function renderHistogram() {
     var box = el('histograma-sumas');
     if (!box) return;
     var h = sumHistogram(10), W = 900, H = 300, pad = 44;
@@ -1274,29 +1919,33 @@
       var bh = b.veces / maxV * (H - 80), bx = pad + i * bw, by = H - 44 - bh;
       return '<rect x="' + (bx + 1).toFixed(1) + '" y="' + by.toFixed(1) +
         '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + bh.toFixed(1) +
-        '" fill="#facc15" stroke="#b45309"><title>Suma ' + b.desde + '–' + b.hasta +
-        ': ' + b.veces + ' sorteos</title></rect>' +
+        '" fill="#facc15" stroke="#b45309"><title>' +
+        t('Suma {desde}–{hasta}: {veces} sorteos',
+          { desde: b.desde, hasta: b.hasta, veces: b.veces }) + '</title></rect>' +
         '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by - 4).toFixed(1) +
         '" font-size="12" text-anchor="middle">' + b.veces + '</text>' +
         '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (H - 26) +
         '" font-size="11" text-anchor="middle">' + b.desde + '</text>';
     }).join('');
     box.innerHTML = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H +
-      '" role="img" aria-label="Histograma de la suma de los 6 números en ' + h.total +
-      ' sorteos; media observada ' + fmtDec(h.media, 1) +
-      ', media teórica 123">' + bars +
+      '" role="img" aria-label="' +
+      t('Histograma de la suma de los 6 números en {total} sorteos; media observada {media}, media teórica 123',
+        { total: h.total, media: fmtDec(h.media, 1) }) + '">' + bars +
       '<line class="axis" x1="' + pad + '" y1="' + (H - 44) + '" x2="' + (W - pad) +
       '" y2="' + (H - 44) + '"/>' +
       '<line class="mean-line" x1="' + x(h.teorica).toFixed(1) + '" y1="18" x2="' +
       x(h.teorica).toFixed(1) + '" y2="' + (H - 44) + '"/>' +
-      '<text x="' + (x(h.teorica) + 6).toFixed(1) + '" y="30" font-size="13">media teórica 123</text>' +
-      '<text x="' + pad + '" y="' + (H - 6) + '" font-size="12">Suma de los 6 números (rangos de 10)</text>' +
+      '<text x="' + (x(h.teorica) + 6).toFixed(1) + '" y="30" font-size="13">' +
+      t('media teórica 123') + '</text>' +
+      '<text x="' + pad + '" y="' + (H - 6) + '" font-size="12">' +
+      t('Suma de los 6 números (rangos de 10)') + '</text>' +
       '</svg>';
     var res = el('histograma-resumen');
-    if (res) res.textContent = 'Media observada: ' + fmtDec(h.media, 1) +
-      ' frente a 123,0 teórica en ' + h.total + ' sorteos. La forma es la campana ' +
-      'esperada por azar; una suma «típica» no tiene más probabilidad de ganar.';
-  })();
+    if (res) res.textContent = t(
+      'Media observada: {media} frente a 123,0 teórica en {total} sorteos. La forma es la campana esperada por azar; una suma «típica» no tiene más probabilidad de ganar.',
+      { media: fmtDec(h.media, 1), total: h.total });
+  }
+  renderHistogram();
 
   // --- Render: ventana móvil ---
   var rollingWindow = 30;
@@ -1307,22 +1956,23 @@
     var row = function (f) {
       var wpx = Math.min(120, Math.abs(f.diferencia) * 6);
       return '<tr><td><button type="button" class="num-btn" data-numero="' + f.n +
-        '" aria-label="Ver detalle del número ' + f.n + '">' + f.n + '</button></td><td>' +
+        '" aria-label="' + t('Ver detalle del número {n}', { n: f.n }) + '">' + f.n +
+        '</button></td><td>' +
         f.vecesVentana + ' (' + fmtDec(f.pctVentana, 1) + '%)</td><td>' +
         fmtDec(f.pctHistorico, 1) + '%</td><td>' +
-        (f.diferencia >= 0 ? '+' : '') + fmtDec(f.diferencia, 1) +
-        ' pp <span class="rolling-bar' + (f.diferencia < 0 ? ' down' : '') +
+        t('{diff} pp', { diff: (f.diferencia >= 0 ? '+' : '') + fmtDec(f.diferencia, 1) }) +
+        ' <span class="rolling-bar' + (f.diferencia < 0 ? ' down' : '') +
         '" style="width:' + wpx.toFixed(0) + 'px"></span></td></tr>';
     };
+    var head = '<div class="table-wrap"><table><thead><tr><th>' + t('Número') +
+      '</th><th>' + t('En ventana') + '</th><th>' + t('Histórico') + '</th><th>' +
+      t('Diferencia') + '</th></tr></thead><tbody>';
     box.innerHTML =
-      '<div class="two-col"><div><h4>Más por encima de su histórico (últimos ' +
-      r.ventana + ')</h4><div class="table-wrap"><table><thead><tr><th>Número</th>' +
-      '<th>En ventana</th><th>Histórico</th><th>Diferencia</th></tr></thead><tbody>' +
-      r.suben.map(row).join('') + '</tbody></table></div></div>' +
-      '<div><h4>Más por debajo de su histórico (últimos ' + r.ventana +
-      ')</h4><div class="table-wrap"><table><thead><tr><th>Número</th>' +
-      '<th>En ventana</th><th>Histórico</th><th>Diferencia</th></tr></thead><tbody>' +
-      r.bajan.map(row).join('') + '</tbody></table></div></div></div>';
+      '<div class="two-col"><div><h4>' +
+      t('Más por encima de su histórico (últimos {n})', { n: r.ventana }) + '</h4>' +
+      head + r.suben.map(row).join('') + '</tbody></table></div></div>' +
+      '<div><h4>' + t('Más por debajo de su histórico (últimos {n})', { n: r.ventana }) +
+      '</h4>' + head + r.bajan.map(row).join('') + '</tbody></table></div></div></div>';
     var b30 = el('ventana-30'), b90 = el('ventana-90');
     if (b30) b30.setAttribute('aria-pressed', rollingWindow === 30 ? 'true' : 'false');
     if (b90) b90.setAttribute('aria-pressed', rollingWindow === 90 ? 'true' : 'false');
@@ -1336,14 +1986,15 @@
   renderRolling();
 
   // --- Render: mapa de pares 40×40 ---
-  (function renderPairs() {
+  function renderPairs() {
     var box = el('heatmap-pares');
     if (!box) return;
     var p = pairCounts(), cell = 15, off = 26, size = off + 40 * cell + 4;
     var parts = ['<svg class="chart-svg" viewBox="0 0 ' + size + ' ' + size +
-      '" role="img" aria-label="Mapa de calor de pares: veces que cada pareja de números ' +
-      'salió junta. Esperado por azar ' + fmtDec(p.esperado, 2) + ' por pareja; máximo ' +
-      p.max.a + '-' + p.max.b + ' con ' + p.max.veces + ' veces">'];
+      '" role="img" aria-label="' +
+      t('Mapa de calor de pares: veces que cada pareja de números salió junta. Esperado por azar {esperado} por pareja; máximo {a}-{b} con {veces} veces',
+        { esperado: fmtDec(p.esperado, 2), a: p.max.a, b: p.max.b, veces: p.max.veces }) +
+      '">'];
     for (var a = 1; a <= 40; a++) {
       parts.push('<text x="' + (off + (a - 1) * cell + cell / 2) + '" y="16" ' +
         'font-size="9" text-anchor="middle">' + a + '</text>');
@@ -1356,24 +2007,85 @@
             '" height="' + cell + '" fill="none" stroke="currentColor" stroke-opacity="0.25"/>');
         } else {
           var v = p.matrix[a][b];
-          var t = p.max.veces ? v / p.max.veces : 0;
+          var intensity = p.max.veces ? v / p.max.veces : 0;
           var isMax = (a === p.max.a && b === p.max.b) || (a === p.max.b && b === p.max.a);
           parts.push('<rect x="' + x + '" y="' + y + '" width="' + cell +
-            '" height="' + cell + '" fill="' + heatColor(t, 'frecuencia') + '"' +
+            '" height="' + cell + '" fill="' + heatColor(intensity, 'frecuencia') + '"' +
             (isMax ? ' stroke="#dc2626" stroke-width="2"' : '') +
-            '><title>Par ' + Math.min(a, b) + '-' + Math.max(a, b) + ': ' + v +
-            ' veces (esperado ' + fmtDec(p.esperado, 2) + ')</title></rect>');
+            '><title>' + t('Par {a}-{b}: {veces} veces (esperado {esperado})',
+              { a: Math.min(a, b), b: Math.max(a, b), veces: v,
+                esperado: fmtDec(p.esperado, 2) }) + '</title></rect>');
         }
       }
     }
     parts.push('</svg>');
     box.innerHTML = parts.join('');
     var res = el('pares-resumen');
-    if (res) res.textContent = 'Esperado por azar: ' + fmtDec(p.esperado, 2) +
-      ' veces por pareja (780 parejas). La más repetida es ' + p.max.a + '-' + p.max.b +
-      ' con ' + p.max.veces + ' veces (marcada en rojo), normal al mirar tantas parejas. ' +
-      'Ninguna pareja tiene ventaja en el próximo sorteo.';
-  })();
+    if (res) res.textContent = t(
+      'Esperado por azar: {esperado} veces por pareja (780 parejas). La más repetida es {a}-{b} con {veces} veces (marcada en rojo), normal al mirar tantas parejas. Ninguna pareja tiene ventaja en el próximo sorteo.',
+      { esperado: fmtDec(p.esperado, 2), a: p.max.a, b: p.max.b, veces: p.max.veces });
+  }
+  renderPairs();
+
+  // --- v1.6.0: widget embebible + cambio de idioma ---
+  if (el('copiar-widget')) {
+    el('copiar-widget').addEventListener('click', function () {
+      copyText(widgetSnippet(), 'widget-feedback',
+        '✅ Código del widget copiado: pégalo en tu sitio. El aviso de historia, no pronóstico va fijo dentro del widget.');
+    });
+  }
+  // Al alternar idioma se re-renderiza todo lo dinámico conservando el estado:
+  // inputs del analizador, resultado, guardados, número seleccionado, modo del
+  // mapa de calor, ventana móvil, tema y demás resultados ya mostrados.
+  function rerenderAll() {
+    applyStaticI18n();
+    renderSuggested();
+    renderMasSupermas();
+    fillHeadlines();
+    renderProbabilities();
+    renderRankings();
+    renderFreqTable();
+    drawChart();
+    renderDrawsTable();
+    renderFechaOptions();
+    tick();
+    renderHeatmap();
+    if (selectedNumber) renderNumberDetail(selectedNumber);
+    else if (el('detalle-numero'))
+      el('detalle-numero').innerHTML =
+        t('<p class="small">Selecciona un número en el mapa o en la tabla de frecuencia para ver su detalle histórico.</p>');
+    renderHistogram();
+    renderRolling();
+    renderPairs();
+    renderSaved();
+    if (lastRandom) renderRandom(lastRandom);
+    if (lastAnalysisState && el('resultado-analisis') &&
+        el('resultado-analisis').innerHTML)
+      runAnalysis(lastAnalysisState.nums, lastAnalysisState.extras);
+    if (lastCalcN !== null) renderCalc(lastCalcN);
+    if (lastSim) renderSim(lastSim);
+    if (lastCheck) renderCheck(lastCheck.nums, lastCheck.extras, lastCheck.fecha);
+    if (lastSearch !== null && el('resultado-busqueda')) renderSearch(lastSearch);
+    reapplyFeedbacks();
+    applyTheme(currentTheme(), false);
+  }
+  function setLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'es';
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set('lang', currentLang); // conserva ?boleto=, ?numero=, etc.
+      history.replaceState(null, '',
+        location.pathname + '?' + params.toString() + location.hash);
+    } catch (e) {}
+    rerenderAll();
+    return currentLang;
+  }
+  if (el('lang-toggle')) {
+    el('lang-toggle').addEventListener('click', function () {
+      setLanguage(currentLang === 'en' ? 'es' : 'en');
+    });
+  }
 
 
   // Expuesto para pruebas locales
@@ -1392,6 +2104,8 @@
       numberDetail: numberDetail, pairCounts: pairCounts,
       rollingCounts: rollingCounts, sumHistogram: sumHistogram,
       heatmapData: heatmapData, applyTheme: applyTheme,
-      currentTheme: currentTheme, selectNumber: selectNumber };
+      currentTheme: currentTheme, selectNumber: selectNumber,
+      setLanguage: setLanguage, getLanguage: function () { return currentLang; },
+      t: t, widgetSnippet: widgetSnippet };
   }
 })();

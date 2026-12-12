@@ -110,3 +110,11 @@ html[data-theme="dark"] .chart-svg .mean-line { stroke:#fca5a5; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
+
+/* v1.6.0: selector de idioma ES/EN y widget embebible */
+#lang-toggle { font-weight:bold; min-width:76px; }
+#widget label { font-weight:bold; display:block; margin:8px 0 4px; }
+.widget-snippet { width:100%; max-width:100%; font-family:ui-monospace, Menlo, Consolas, monospace;
+  font-size:.9rem; line-height:1.45; padding:10px; border:1px solid var(--line);
+  border-radius:8px; background:var(--code); color:var(--ink); resize:vertical; }
+.widget-snippet:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }

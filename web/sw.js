@@ -1,11 +1,14 @@
-/* LotoLeidsa Lab — service worker v1.5.0
+/* LotoLeidsa Lab — service worker v1.6.0
    Historia descriptiva, no predicción. Licencia Apache 2.0.
    Rutas relativas: funciona en el subpath de GitHub Pages. */
 'use strict';
-var CACHE = 'lotoleidsa-lab-v1.5.0';
+var CACHE = 'lotoleidsa-lab-v1.6.0';
 var SHELL = [
   './',
   './index.html',
+  './widget.html',
+  './sitemap.xml',
+  './robots.txt',
   './styles.css',
   './app.js',
   './data.js',
@@ -37,7 +40,7 @@ self.addEventListener('activate', function (event) {
 });
 
 function isDataRequest(url) {
-  return /\/(data\.js|api\/|feed\.xml)$/.test(url.pathname) ||
+  return /\/(data\.js|api\/|feed\.xml|sitemap\.xml)$/.test(url.pathname) ||
     url.pathname.indexOf('/api/') >= 0;
 }
 
