@@ -1,6 +1,6 @@
 ---
 name: loto-leidsa
-description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026 (v1.3.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce la web (cuenta atrás dinámica, boletos guardados, compartir por URL), la API pública JSON, el feed Atom y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
+description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026 (v1.6.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce la web bilingüe ES/EN (cuenta atrás dinámica, boletos guardados, compartir por URL), el widget embebible con disclaimer fijo, la API pública JSON, el feed Atom, Discussions/plantillas de comunidad y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed, por embeber el widget, por Discussions o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
 ---
 
 # Loto Leidsa — Skill de análisis histórico
@@ -58,6 +58,21 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   para comparar y comprobar contra una fecha del historial, y compartir
   boleto/análisis por URL (Open Graph) o copiando el texto. Guardar o
   compartir un boleto no cambia su probabilidad (1 en 3.838.380).
+- **Widget embebible y ES/EN (v1.6.0):** la web tiene selector de idioma
+  español/inglés y `web/widget.html` es un iframe compacto (~360×260)
+  con el último sorteo y el próximo, en
+  https://hackingbyjt.github.io/loto-leidsa-lab/widget.html
+  (`?lang=es|en`, `?theme=auto|light|dark`). Su aviso de honestidad es
+  **fijo** en ambos idiomas («Historia, no predicción: cada sorteo es
+  independiente; 6/6 = 1 en 3.838.380 para cualquier boleto» / "History,
+  not prediction: every draw is independent; 6/6 = 1 in 3,838,380 for
+  every ticket"): ningún parámetro lo oculta; nunca sugieras quitarlo.
+  SEO: `sitemap.xml` (lastmod = último sorteo) y `robots.txt`.
+- **Comunidad (v1.6.0):** dudas e ideas en Discussions
+  (https://github.com/HackingByJT/loto-leidsa-lab/discussions); errores,
+  mejoras y correcciones de datos van por las plantillas de issues del
+  repo (la de datos pide fecha, números publicados/correctos, Más/Súper
+  Más y fuentes; el resultado oficial de Leidsa prevalece).
 
 ## Valores verificados (recalcúlalos si tienes el CSV)
 
@@ -118,7 +133,9 @@ Esto es **estadística histórica descriptiva, NO predicción**.
 6. **Guardar/comparar/comprobar boletos:** remite a la web (boletos en
    `localStorage`, comparación y comprobación contra una fecha histórica)
    o haz la comprobación con el CSV; es historia, no predicción.
-7. **Responde en español**, con tabla breve, conclusión y disclaimer.
+7. **Responde en el idioma del usuario** (español o inglés; la web y el
+   widget son ES/EN desde v1.6.0), con tabla breve, conclusión y
+   disclaimer en ese idioma.
 
 8. **Gráficas y detalle por número (v1.5.0, en la web):** mapa de calor
    frecuencia/atraso, detalle por número (`?numero=N`), histograma de
@@ -126,6 +143,12 @@ Esto es **estadística histórica descriptiva, NO predicción**.
    la ventana móvil tiene mucho ruido y ninguna vista cambia la
    probabilidad futura (15% por número; 6/6 = 1 en 3.838.380). La web es
    además una PWA instalable con tema claro/oscuro.
+9. **Widget/Discussions (v1.6.0):** para embeber el último sorteo da el
+   iframe de `widget.html` (360×260, `loading="lazy"`, `title`
+   descriptivo; `?lang=en` y/o `?theme=dark` si los piden) y aclara que
+   el disclaimer fijo no se puede quitar. Para dudas o ideas abiertas
+   remite a Discussions; para corregir un dato, a la plantilla de
+   corrección de datos con fuentes.
 
 ## Ejemplos
 
