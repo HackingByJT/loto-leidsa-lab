@@ -12,11 +12,14 @@ fecha sale de los datos):
                        frecuencias, chi-cuadrado y probabilidades exactas
                        individuales y combinadas con el 6/6)
   web/feed.xml         Atom con los últimos 10 sorteos
+  web/sitemap.xml      sitemap SEO (v1.6.0); <lastmod> = fecha del
+                       último sorteo, determinista (nunca "ahora")
 
 Uso:
     python3 tools/build_data.py [ruta/al/csv] [--check] [--root DIR]
 
---check valida el CSV sin escribir nada (lo usa CI).
+--check valida el CSV y que web/sitemap.xml coincide con el generado
+desde los datos, sin escribir nada (lo usa CI).
 --root es la raíz del proyecto (por defecto, la carpeta padre de tools/).
 
 Aviso de honestidad: esto es historia descriptiva, NO predicción. Cada
@@ -413,8 +416,47 @@ def render_feed(draws, limit=10):
     return "\n".join(lines) + "\n"
 
 
+SITEMAP_PATHS = ["", "widget.html", "api/draws.json", "api/stats.json",
+                 "feed.xml"]
+
+
+def render_sitemap(draws):
+    """Sitemap SEO determinista: lastmod = fecha del último sorteo."""
+    lastmod = draws[-1]["fecha"]
+    lines = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        "<!-- LotoLeidsa Lab: historia descriptiva, no predicción. "
+        "6/6 = 1 en 3.838.380 para cualquier boleto. "
+        "Generado por tools/build_data.py; licencia Apache 2.0. -->",
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path in SITEMAP_PATHS:
+        lines += [
+            "  <url>",
+            f"    <loc>{xml_escape(SITE + path)}</loc>",
+            f"    <lastmod>{lastmod}</lastmod>",
+            "  </url>",
+        ]
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def check_sitemap(root, draws):
+    """--check también cubre el sitemap: debe existir y coincidir."""
+    path = os.path.join(root, "web", "sitemap.xml")
+    if not os.path.isfile(path):
+        raise DataError("Falta web/sitemap.xml; ejecuta "
+                        "python3 tools/build_data.py")
+    with open(path, encoding="utf-8") as f:
+        actual = f.read()
+    if actual != render_sitemap(draws):
+        raise DataError("web/sitemap.xml no coincide con el generado "
+                        "desde los datos (lastmod = último sorteo); "
+                        "ejecuta python3 tools/build_data.py")
+
+
 def build(root, csv_path):
-    """Valida el CSV y regenera web/data.js, web/api/*.json, web/feed.xml."""
+    """Valida el CSV y regenera data.js, api/*.json, feed.xml, sitemap."""
     draws = load_draws(csv_path)
     outputs = {
         os.path.join(root, "web", "data.js"):
@@ -425,6 +467,8 @@ def build(root, csv_path):
             render_stats_json(draws),
         os.path.join(root, "web", "feed.xml"):
             render_feed(draws),
+        os.path.join(root, "web", "sitemap.xml"):
+            render_sitemap(draws),
     }
     for path, content in outputs.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -438,7 +482,7 @@ def main(argv=None):
     ap.add_argument("csv", nargs="?", help="CSV (defecto: el más reciente "
                                            "en data/loto_leidsa_*.csv)")
     ap.add_argument("--check", action="store_true",
-                    help="solo validar el CSV, sin escribir archivos")
+                    help="validar el CSV y web/sitemap.xml, sin escribir")
     ap.add_argument("--root", default=project_root(),
                     help="raíz del proyecto (defecto: padre de tools/)")
     args = ap.parse_args(argv)
@@ -446,8 +490,11 @@ def main(argv=None):
         csv_path = find_csv(args.root, args.csv)
         if args.check:
             draws = load_draws(csv_path)
+            check_sitemap(args.root, draws)
             print(f"OK: {len(draws)} sorteos válidos en {csv_path} "
-                  f"({draws[0]['fecha']} a {draws[-1]['fecha']})")
+                  f"({draws[0]['fecha']} a {draws[-1]['fecha']}); "
+                  f"web/sitemap.xml al día (lastmod "
+                  f"{draws[-1]['fecha']})")
             return 0
         draws, outputs = build(args.root, csv_path)
     except (DataError, OSError) as e:
