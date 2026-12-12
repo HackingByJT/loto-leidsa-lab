@@ -447,7 +447,22 @@
   "🔬 Analiza tu boleto": "🔬 Analyze your ticket",
   "🧩 Widget embebible": "🧩 Embeddable widget",
   "🧪 Backtests: ¿servía jugar a los calientes?": "🧪 Backtests: did playing the hot numbers work?",
-  "🧮 Calculadora de probabilidad exacta": "🧮 Exact probability calculator"
+  "🧮 Calculadora de probabilidad exacta": "🧮 Exact probability calculator",
+  "Inicio": "Home",
+  "Mi boleto": "My ticket",
+  "Estadísticas": "Statistics",
+  "Análisis": "Analysis",
+  "Herramientas": "Tools",
+  "Sorteos": "Draws",
+  "Metodología": "Methodology",
+  "Menú": "Menu",
+  "Navegación principal": "Main navigation",
+  "Secciones": "Sections",
+  "Contraer menú lateral": "Collapse side menu",
+  "Expandir menú lateral": "Expand side menu",
+  "Abrir menú": "Open menu",
+  "Cerrar menú": "Close menu",
+  "⚠️ Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.": "⚠️ History, not a forecast: 6/6 = 1 in 3,838,380 for any ticket."
 };
   function t(key, params) {
     var str = (currentLang === 'en' && EN[key]) ? EN[key] : key;
@@ -787,7 +802,7 @@
       if (norm.supermas !== null) q += '&supermas=' + norm.supermas;
     }
     if (currentLang === 'en') q += '&lang=en';
-    return url + q + '#analizador';
+    return url + q + '#boleto';
   }
 
   // Boleto sugerido: 6 más frecuentes históricos (misma probabilidad que todos)
@@ -1887,7 +1902,12 @@
     document.addEventListener('click', function (ev) {
       var t = ev.target;
       while (t && !(t.getAttribute && t.getAttribute('data-numero'))) t = t.parentNode;
-      if (t) selectNumber(Number(t.getAttribute('data-numero')), true);
+      if (t) {
+        selectNumber(Number(t.getAttribute('data-numero')), true);
+        // El detalle vive en Estadísticas (v1.7.0): llevar allí al usuario.
+        if (typeof activateTab === 'function' && currentTab !== 'estadisticas')
+          activateTab('estadisticas', { push: true, scroll: false });
+      }
     });
   }
   if (el('heatmap-frecuencia')) el('heatmap-frecuencia').addEventListener('click', function () {
@@ -2068,6 +2088,7 @@
     if (lastSearch !== null && el('resultado-busqueda')) renderSearch(lastSearch);
     reapplyFeedbacks();
     applyTheme(currentTheme(), false);
+    if (typeof updateMenuToggleLabel === 'function') updateMenuToggleLabel();
   }
   function setLanguage(lang) {
     currentLang = lang === 'en' ? 'en' : 'es';
@@ -2088,6 +2109,230 @@
   }
 
 
+  // ---------- v1.7.0: pestañas + menú lateral desplegable ----------
+  // Una sola pestaña visible a la vez; el aviso de honestidad (.warning),
+  // el pie y el disclaimer del sidebar quedan siempre visibles.
+  // Rutas por hash: #inicio #boleto #estadisticas #analisis
+  // #herramientas #sorteos #metodologia (mismos hashes en ES y EN).
+  var TABS = ['inicio', 'boleto', 'estadisticas', 'analisis',
+    'herramientas', 'sorteos', 'metodologia'];
+  var TAB_KEY = 'lotoleidsa.tab';
+  var SIDEBAR_KEY = 'lotoleidsa.sidebar';
+  // Anclas internas antiguas -> pestaña que las contiene.
+  var SECTION_TAB = {
+    resumen: 'inicio', sugerido: 'inicio',
+    analizador: 'boleto',
+    frecuentes: 'estadisticas', frecuencia: 'estadisticas',
+    graficas: 'estadisticas', 'mas-supermas': 'estadisticas',
+    backtests: 'analisis', avanzado: 'analisis', formulas: 'analisis',
+    calculadora: 'herramientas', simulador: 'herramientas',
+    widget: 'herramientas',
+    'buscar-sorteo': 'sorteos', 'todos-sorteos': 'sorteos',
+    'metodologia-seccion': 'metodologia'
+  };
+  var currentTab = 'inicio';
+  function isMobileNav() {
+    try {
+      if (typeof window !== 'undefined' && window.matchMedia)
+        return window.matchMedia('(max-width: 860px)').matches;
+    } catch (e) {}
+    return typeof window !== 'undefined' && window.innerWidth <= 860;
+  }
+  function tabFromHash() {
+    var h = '';
+    try { h = (location.hash || '').replace(/^#/, ''); } catch (e) {}
+    if (TABS.indexOf(h) >= 0) return h;
+    if (SECTION_TAB[h]) return SECTION_TAB[h];
+    return null;
+  }
+  function updateMenuToggleLabel() {
+    var btn = el('menu-toggle'), shell = el('app-shell');
+    if (!btn || !shell) return;
+    if (isMobileNav()) {
+      var open = shell.classList.contains('drawer-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', t(open ? 'Cerrar menú' : 'Abrir menú'));
+    } else {
+      var collapsed = shell.classList.contains('sidebar-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.setAttribute('aria-label',
+        t(collapsed ? 'Expandir menú lateral' : 'Contraer menú lateral'));
+    }
+  }
+  function closeDrawer(returnFocus) {
+    var shell = el('app-shell'), backdrop = el('drawer-backdrop');
+    if (!shell) return;
+    shell.classList.remove('drawer-open');
+    if (backdrop) backdrop.hidden = true;
+    updateMenuToggleLabel();
+    if (returnFocus && el('menu-toggle')) el('menu-toggle').focus();
+  }
+  function openDrawer() {
+    var shell = el('app-shell'), backdrop = el('drawer-backdrop');
+    if (!shell) return;
+    shell.classList.add('drawer-open');
+    if (backdrop) backdrop.hidden = false;
+    updateMenuToggleLabel();
+    var first = el('tab-' + currentTab) || el('sidebar-close');
+    if (first) first.focus();
+  }
+  function activateTab(tab, opts) {
+    opts = opts || {};
+    if (TABS.indexOf(tab) < 0) tab = 'inicio';
+    currentTab = tab;
+    TABS.forEach(function (id) {
+      var panel = el('panel-' + id), btn = el('tab-' + id);
+      if (panel) panel.hidden = id !== tab;
+      if (btn) {
+        btn.setAttribute('aria-selected', id === tab ? 'true' : 'false');
+        btn.tabIndex = id === tab ? 0 : -1;
+      }
+    });
+    try { localStorage.setItem(TAB_KEY, tab); } catch (e) {}
+    if (opts.push) {
+      try {
+        history.pushState(null, '',
+          location.pathname + location.search + '#' + tab);
+      } catch (e) { try { location.hash = tab; } catch (e2) {} }
+    } else if (opts.replace) {
+      try {
+        history.replaceState(null, '',
+          location.pathname + location.search + '#' + tab);
+      } catch (e) {}
+    }
+    if (tab === 'estadisticas') {
+      // El canvas/SVG se (re)dibuja al hacerse visible el panel.
+      drawChart(); renderHeatmap(); renderHistogram(); renderPairs();
+    }
+    if (opts.focusPanel) {
+      var heading = document.querySelector('#panel-' + tab + ' .panel-title');
+      if (heading) heading.focus();
+    }
+    if (opts.scroll !== false && typeof window !== 'undefined' && window.scrollTo) {
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    return tab;
+  }
+  function initialTab() {
+    // Deep links con parámetros mandan sobre el hash y la pestaña guardada.
+    try {
+      var boleto = parseBoletoParam(location.search);
+      if (boleto && !boleto.error) return 'boleto';
+      var numero = getParam(location.search, 'numero');
+      if (numero !== null && numberDetail(Number(numero))) return 'estadisticas';
+    } catch (e) {}
+    var fromHash = tabFromHash();
+    if (fromHash) return fromHash;
+    try {
+      var stored = localStorage.getItem(TAB_KEY);
+      if (TABS.indexOf(stored) >= 0) return stored;
+    } catch (e) {}
+    return 'inicio';
+  }
+  (function initTabs() {
+    var shell = el('app-shell');
+    if (!shell || !el('panel-inicio')) return;
+    // Sidebar colapsado persistido (solo escritorio; en móvil es drawer).
+    try {
+      if (localStorage.getItem(SIDEBAR_KEY) === 'collapsed')
+        shell.classList.add('sidebar-collapsed');
+    } catch (e) {}
+    TABS.forEach(function (id) {
+      var btn = el('tab-' + id);
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        activateTab(id, { push: true, focusPanel: true });
+        if (isMobileNav()) closeDrawer(false);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        var idx = TABS.indexOf(id), next = null;
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight')
+          next = TABS[(idx + 1) % TABS.length];
+        else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft')
+          next = TABS[(idx - 1 + TABS.length) % TABS.length];
+        else if (ev.key === 'Home') next = TABS[0];
+        else if (ev.key === 'End') next = TABS[TABS.length - 1];
+        if (next) {
+          ev.preventDefault();
+          activateTab(next, { push: true });
+          var nb = el('tab-' + next);
+          if (nb) nb.focus();
+        }
+      });
+    });
+    if (el('menu-toggle')) {
+      el('menu-toggle').addEventListener('click', function () {
+        if (isMobileNav()) {
+          if (shell.classList.contains('drawer-open')) closeDrawer(true);
+          else openDrawer();
+        } else {
+          shell.classList.toggle('sidebar-collapsed');
+          try {
+            localStorage.setItem(SIDEBAR_KEY,
+              shell.classList.contains('sidebar-collapsed') ? 'collapsed' : 'expanded');
+          } catch (e) {}
+          updateMenuToggleLabel();
+        }
+      });
+    }
+    if (el('sidebar-close'))
+      el('sidebar-close').addEventListener('click', function () { closeDrawer(true); });
+    if (el('drawer-backdrop'))
+      el('drawer-backdrop').addEventListener('click', function () { closeDrawer(true); });
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && shell.classList.contains('drawer-open'))
+          closeDrawer(true);
+        // Trampa de foco sencilla dentro del drawer móvil abierto.
+        if (ev.key === 'Tab' && shell.classList.contains('drawer-open')) {
+          var focusables = shell.querySelectorAll(
+            '.sidebar button:not([hidden])');
+          if (!focusables.length) return;
+          var first = focusables[0], last = focusables[focusables.length - 1];
+          if (ev.shiftKey && document.activeElement === first) {
+            ev.preventDefault(); last.focus();
+          } else if (!ev.shiftKey && document.activeElement === last) {
+            ev.preventDefault(); first.focus();
+          }
+        }
+      });
+      // Enlaces internos a secciones (#mas-supermas, #contenido…):
+      // activan la pestaña que contiene la sección destino.
+      document.addEventListener('click', function (ev) {
+        var a = ev.target;
+        while (a && !(a.tagName === 'A' && a.getAttribute('href'))) a = a.parentNode;
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (!href || href.charAt(0) !== '#') return;
+        var target = href.slice(1);
+        if (target === 'contenido') {
+          ev.preventDefault();
+          var main = el('contenido');
+          if (main) main.focus();
+          return;
+        }
+        var tab = TABS.indexOf(target) >= 0 ? target : SECTION_TAB[target];
+        if (tab) {
+          ev.preventDefault();
+          activateTab(tab, { push: true, scroll: false });
+          var section = el(target);
+          if (section && section.scrollIntoView) {
+            try { section.scrollIntoView(); } catch (e) {}
+          }
+        }
+      });
+    }
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('hashchange', function () {
+        var tab = tabFromHash();
+        activateTab(tab || 'inicio', { scroll: false });
+      });
+      window.addEventListener('resize', updateMenuToggleLabel);
+    }
+    activateTab(initialTab(), { replace: true, scroll: false });
+    updateMenuToggleLabel();
+  })();
+
   // Expuesto para pruebas locales
   if (typeof window !== 'undefined') {
     window.LotoLab = { analyzeTicket: analyzeTicket, probabilities: probabilities,
@@ -2106,6 +2351,8 @@
       heatmapData: heatmapData, applyTheme: applyTheme,
       currentTheme: currentTheme, selectNumber: selectNumber,
       setLanguage: setLanguage, getLanguage: function () { return currentLang; },
+      activateTab: activateTab, getTab: function () { return currentTab; },
+      tabs: TABS.slice(),
       t: t, widgetSnippet: widgetSnippet };
   }
 })();

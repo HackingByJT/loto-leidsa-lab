@@ -118,3 +118,55 @@ html[data-theme="dark"] .chart-svg .mean-line { stroke:#fca5a5; }
   font-size:.9rem; line-height:1.45; padding:10px; border:1px solid var(--line);
   border-radius:8px; background:var(--code); color:var(--ink); resize:vertical; }
 .widget-snippet:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+
+/* v1.7.0: navegación por pestañas + menú lateral desplegable.
+   Sin JS todo el contenido queda visible apilado (mejora progresiva):
+   el layout con sidebar y el ocultado de paneles solo aplican con .js. */
+.sidebar, .drawer-backdrop, #menu-toggle { display:none; }
+html.js #menu-toggle { display:inline-block; }
+html.js .app-shell { display:flex; align-items:stretch; min-height:100vh; }
+html.js .sidebar { display:flex; flex-direction:column; flex:0 0 232px; width:232px;
+  background:var(--bg); color:#fff; padding:16px 12px; position:sticky; top:0;
+  height:100vh; overflow-y:auto; transition:flex-basis .2s ease, width .2s ease; z-index:40; }
+html.js .app-main { flex:1 1 auto; min-width:0; }
+.sidebar-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px; }
+.sidebar-brand { font-weight:bold; font-size:1.05rem; white-space:nowrap; }
+#sidebar-close { display:none; background:#1e293b; color:#fff; border:1px solid #475569;
+  border-radius:8px; padding:4px 10px; margin:0; }
+.nav-tabs { display:flex; flex-direction:column; gap:6px; }
+.nav-tab { display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  background:transparent; color:#e2e8f0; border:1px solid transparent; border-radius:10px;
+  padding:11px 12px; margin:0; font-size:1rem; cursor:pointer; }
+.nav-tab:hover { background:#1e293b; }
+.nav-tab[aria-selected="true"] { background:#1e293b; color:#fff; border-color:var(--gold);
+  box-shadow:inset 3px 0 0 var(--gold); font-weight:bold; }
+.nav-icon { font-size:1.15rem; line-height:1; flex:0 0 auto; }
+.nav-label { white-space:nowrap; }
+.sidebar-disclaimer { margin-top:auto; padding-top:16px; color:#cbd5e1; font-size:.82rem; line-height:1.45; }
+html.js .app-shell.sidebar-collapsed .sidebar { flex-basis:72px; width:72px; padding:16px 8px; }
+html.js .app-shell.sidebar-collapsed .nav-label,
+html.js .app-shell.sidebar-collapsed .sidebar-brand,
+html.js .app-shell.sidebar-collapsed .sidebar-disclaimer { display:none; }
+html.js .app-shell.sidebar-collapsed .nav-tab { justify-content:center; padding:11px 4px; }
+.panel-title { font-size:1.6rem; margin:18px 0 4px; }
+.panel-title:focus { outline:3px solid var(--focus); outline-offset:3px; border-radius:4px; }
+html.js .tab-panel[hidden] { display:none; }
+html.js .tab-panel { animation:panel-in .18s ease; }
+@keyframes panel-in { from { opacity:.35; } to { opacity:1; } }
+.drawer-backdrop { position:fixed; inset:0; background:rgba(2,6,23,.62); z-index:39; }
+html.js .drawer-backdrop:not([hidden]) { display:block; }
+@media (max-width:860px) {
+  html.js .sidebar { position:fixed; left:0; top:0; height:100dvh; width:min(300px,86vw);
+    flex-basis:auto; transform:translateX(-105%); transition:transform .22s ease;
+    box-shadow:4px 0 24px rgba(0,0,0,.45); }
+  html.js .app-shell.drawer-open .sidebar { transform:translateX(0); }
+  html.js .app-shell.sidebar-collapsed .sidebar { width:min(300px,86vw); padding:16px 12px; }
+  html.js .app-shell.sidebar-collapsed .nav-label,
+  html.js .app-shell.sidebar-collapsed .sidebar-brand,
+  html.js .app-shell.sidebar-collapsed .sidebar-disclaimer { display:block; }
+  html.js .app-shell.sidebar-collapsed .nav-tab { justify-content:flex-start; padding:11px 12px; }
+  #sidebar-close { display:inline-block; }
+  .warning { margin:12px; }
+  main { padding:0 12px 28px; }
+  .card { padding:16px; }
+}

@@ -28,15 +28,37 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LotoLeidsa Lab">
-<script>(function(){try{var t=localStorage.getItem('lotoleidsa.theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='es')?q:localStorage.getItem('lotoleidsa.lang');if(l==='en'||l==='es')document.documentElement.setAttribute('lang',l);}catch(e){}})();</script>
+<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('lotoleidsa.theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='es')?q:localStorage.getItem('lotoleidsa.lang');if(l==='en'||l==='es')document.documentElement.setAttribute('lang',l);}catch(e){}})();</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="app-shell" id="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">LotoLeidsa Lab</span>
+      <button id="sidebar-close" type="button" aria-label="Cerrar menú">✕</button>
+    </div>
+    <nav aria-label="Navegación principal">
+      <div class="nav-tabs" role="tablist" aria-orientation="vertical" aria-label="Secciones">
+        <button class="nav-tab" type="button" role="tab" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true" tabindex="0" data-tab="inicio"><span class="nav-icon" aria-hidden="true">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-tab" type="button" role="tab" id="tab-boleto" aria-controls="panel-boleto" aria-selected="false" tabindex="-1" data-tab="boleto"><span class="nav-icon" aria-hidden="true">🎟️</span><span class="nav-label">Mi boleto</span></button>
+        <button class="nav-tab" type="button" role="tab" id="tab-estadisticas" aria-controls="panel-estadisticas" aria-selected="false" tabindex="-1" data-tab="estadisticas"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Estadísticas</span></button>
+        <button class="nav-tab" type="button" role="tab" id="tab-analisis" aria-controls="panel-analisis" aria-selected="false" tabindex="-1" data-tab="analisis"><span class="nav-icon" aria-hidden="true">📐</span><span class="nav-label">Análisis</span></button>
+        <button class="nav-tab" type="button" role="tab" id="tab-herramientas" aria-controls="panel-herramientas" aria-selected="false" tabindex="-1" data-tab="herramientas"><span class="nav-icon" aria-hidden="true">🧰</span><span class="nav-label">Herramientas</span></button>
+        <button class="nav-tab" type="button" role="tab" id="tab-sorteos" aria-controls="panel-sorteos" aria-selected="false" tabindex="-1" data-tab="sorteos"><span class="nav-icon" aria-hidden="true">🔎</span><span class="nav-label">Sorteos</span></button>
+        <button class="nav-tab" type="button" role="tab" id="tab-metodologia" aria-controls="panel-metodologia" aria-selected="false" tabindex="-1" data-tab="metodologia"><span class="nav-icon" aria-hidden="true">ℹ️</span><span class="nav-label">Metodología</span></button>
+      </div>
+    </nav>
+    <p class="sidebar-disclaimer">⚠️ Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.</p>
+  </aside>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <div class="app-main">
 <header class="top">
   <img src="assets/banner.svg" alt="LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa, historia, no pronóstico" class="banner">
   <div class="toolbar" role="group" aria-label="Preferencias de la aplicación">
+    <button id="menu-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Contraer menú lateral">☰ <span class="menu-toggle-label">Menú</span></button>
     <button id="lang-toggle" type="button" aria-pressed="false" aria-label="Cambiar a inglés (English)">🌐 EN</button>
     <button id="instalar-app" type="button" hidden>📲 Instalar app</button>
     <button id="tema-toggle" type="button" aria-pressed="false">🌙 Tema oscuro</button>
@@ -53,355 +75,386 @@
 </section>
 
 <main id="contenido" tabindex="-1">
-  <section class="card" id="resumen">
-    <h2>Resumen del periodo</h2>
-    <p><strong>Periodo:</strong> <span id="periodo">calculando…</span>.</p>
-    <p><strong>Sorteos:</strong> <span id="total-sorteos">…</span> de <span id="sorteos-esperados">…</span> fechas esperadas
-    (<strong><span id="cobertura-pct">…</span> de cobertura</strong>). Sin sorteo en el dataset:
-    <span id="fechas-sin-sorteo">calculando…</span>.</p>
-    <p><strong>Frecuencia esperada por número:</strong> <span id="frecuencia-esperada">…</span> veces (15% de los sorteos).</p>
-    <p><strong>Chi-cuadrado de uniformidad:</strong> <span id="chi-cuadrado">calculando…</span> — compatible con el azar.
-    Al ampliar desde 2024 no apareció ningún patrón.</p>
-    <div class="countdown" id="countdown" aria-live="off">Próximo sorteo: calculando…</div>
-    <p class="small" id="ultimo-sorteo">Último sorteo del dataset: calculando…</p>
-  </section>
+  <div class="tab-panel" id="panel-inicio" role="tabpanel" aria-labelledby="tab-inicio">
+    <h2 class="panel-title" tabindex="-1">Inicio</h2>
 
-  <section class="card" id="sugerido">
-    <h2>🎟️ Boleto sugerido (con su probabilidad real)</h2>
-    <p>Los 6 números más frecuentes de <span id="sugerido-periodo">…</span>, como referencia histórica.
-    <strong>No tienen más probabilidad que cualquier otro boleto.</strong></p>
-    <p id="boleto-sugerido" class="balls"></p>
-    <p id="sugerido-mas-supermas" aria-live="polite">Más y Súper Más más frecuentes: calculando…</p>
-    <p><button id="boleto-azar" type="button">Generar un boleto al azar</button>
-    <span class="small">Misma probabilidad exacta que el sugerido.</span></p>
-    <p id="boleto-azar-resultado" class="balls" aria-live="polite"></p>
-    <h3>Probabilidad de éxito de cualquier boleto</h3>
-    <div class="table-wrap"><table id="tabla-probabilidades">
-      <thead><tr><th>Aciertos</th><th>Probabilidad</th></tr></thead><tbody></tbody>
-    </table></div>
-    <p class="small">6/6 = <strong>0,000026%</strong> (1 en 3.838.380) · 5/6 = 0,005315% ·
-    4/6 = 0,219% · 3/6 = 3,118% · al menos 3 = 3,343% · aciertos esperados: 0,90 por sorteo.
-    Es la misma tabla para el boleto sugerido, el de azar y el tuyo.</p>
-  </section>
+    <section class="card" id="resumen">
+      <h2>Resumen del periodo</h2>
+      <p><strong>Periodo:</strong> <span id="periodo">calculando…</span>.</p>
+      <p><strong>Sorteos:</strong> <span id="total-sorteos">…</span> de <span id="sorteos-esperados">…</span> fechas esperadas
+      (<strong><span id="cobertura-pct">…</span> de cobertura</strong>). Sin sorteo en el dataset:
+      <span id="fechas-sin-sorteo">calculando…</span>.</p>
+      <p><strong>Frecuencia esperada por número:</strong> <span id="frecuencia-esperada">…</span> veces (15% de los sorteos).</p>
+      <p><strong>Chi-cuadrado de uniformidad:</strong> <span id="chi-cuadrado">calculando…</span> — compatible con el azar.
+      Al ampliar desde 2024 no apareció ningún patrón.</p>
+      <div class="countdown" id="countdown" aria-live="off">Próximo sorteo: calculando…</div>
+      <p class="small" id="ultimo-sorteo">Último sorteo del dataset: calculando…</p>
+    </section>
 
-  <section class="card" id="analizador">
-    <h2>🔬 Analiza tu boleto</h2>
-    <p>Introduce tus 6 números (1–40, sin repetir) y mira su historia en
-    <span id="analizador-total">…</span> sorteos. Es un análisis histórico, no un veredicto: tu boleto tiene
-    exactamente la misma probabilidad que cualquier otro (6/6 = 0,000026%).</p>
-    <div class="boleto-inputs">
-      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 1" placeholder="1">
-      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 2" placeholder="2">
-      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 3" placeholder="3">
-      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 4" placeholder="4">
-      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 5" placeholder="5">
-      <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 6" placeholder="6">
-      <button id="analizar-boleto" type="button">Analizar mi boleto</button>
-    </div>
-    <div class="boleto-inputs extra-inputs">
-      <label for="boleto-mas">Más (opcional, 1–12):</label>
-      <input type="number" id="boleto-mas" class="extra-num" min="1" max="12" step="1" inputmode="numeric" aria-label="Más opcional, de 1 a 12" placeholder="—">
-      <label for="boleto-supermas">Súper Más (opcional, 1–15):</label>
-      <input type="number" id="boleto-supermas" class="extra-num" min="1" max="15" step="1" inputmode="numeric" aria-label="Súper Más opcional, de 1 a 15" placeholder="—">
-      <span class="small">Déjalos vacíos si no juegas Más/Súper Más. Cualquier valor tiene la misma probabilidad: Más 1/12 y Súper Más 1/15.</span>
-    </div>
-    <p class="small">Ejemplo: 10, 35, 22, 29, 14, 2</p>
-    <div class="buttons-row">
-      <button id="compartir-boleto" type="button">Compartir boleto</button>
-      <button id="copiar-analisis" type="button">Copiar análisis</button>
-    </div>
-    <p class="feedback" id="compartir-feedback" aria-live="polite"></p>
-    <div id="resultado-analisis" aria-live="polite"></div>
+    <section class="card" id="sugerido">
+      <h2>🎟️ Boleto sugerido (con su probabilidad real)</h2>
+      <p>Los 6 números más frecuentes de <span id="sugerido-periodo">…</span>, como referencia histórica.
+      <strong>No tienen más probabilidad que cualquier otro boleto.</strong></p>
+      <p id="boleto-sugerido" class="balls"></p>
+      <p id="sugerido-mas-supermas" aria-live="polite">Más y Súper Más más frecuentes: calculando…</p>
+      <p><button id="boleto-azar" type="button">Generar un boleto al azar</button>
+      <span class="small">Misma probabilidad exacta que el sugerido.</span></p>
+      <p id="boleto-azar-resultado" class="balls" aria-live="polite"></p>
+      <h3>Probabilidad de éxito de cualquier boleto</h3>
+      <div class="table-wrap"><table id="tabla-probabilidades">
+        <thead><tr><th>Aciertos</th><th>Probabilidad</th></tr></thead><tbody></tbody>
+      </table></div>
+      <p class="small">6/6 = <strong>0,000026%</strong> (1 en 3.838.380) · 5/6 = 0,005315% ·
+      4/6 = 0,219% · 3/6 = 3,118% · al menos 3 = 3,343% · aciertos esperados: 0,90 por sorteo.
+      Es la misma tabla para el boleto sugerido, el de azar y el tuyo.</p>
+    </section>
+  </div>
 
-    <h3>💾 Guardar y comparar tus boletos</h3>
-    <p class="small">Se guardan solo en este navegador (localStorage), en el orden en que los añadas.
-    La comparación es descriptiva: <strong>ningún boleto guardado tiene más probabilidad que otro</strong>;
-    todos tienen 6/6 = 1 en 3.838.380 y 0,90 aciertos esperados por sorteo. No hay ranking de «calidad».</p>
-    <div class="buttons-row">
-      <label for="nombre-boleto">Nombre:</label>
-      <input type="text" id="nombre-boleto" maxlength="60" placeholder="Ej.: Mi boleto" aria-label="Nombre para guardar el boleto">
-      <button id="guardar-boleto" type="button">Guardar boleto actual</button>
-    </div>
-    <p class="feedback" id="guardados-feedback" aria-live="polite"></p>
-    <ul id="lista-guardados" class="saved-list"></ul>
-    <div id="comparacion-guardados"></div>
+  <div class="tab-panel" id="panel-boleto" role="tabpanel" aria-labelledby="tab-boleto">
+    <h2 class="panel-title" tabindex="-1">Mi boleto</h2>
 
-    <h3>📅 Comprobar el boleto actual contra un sorteo</h3>
-    <p class="small">Usa los 6 números de arriba (y el Más/Súper Más opcionales, si los pusiste) y una fecha del dataset. Es historia:
-    acertar en el pasado no cambia la probabilidad futura (6/6 = 1 en 3.838.380).</p>
-    <div class="buttons-row">
-      <label for="fecha-comprobar">Fecha del sorteo:</label>
-      <select id="fecha-comprobar" aria-label="Fecha del sorteo contra el que comprobar el boleto"></select>
-      <button id="comprobar-fecha" type="button">Comprobar</button>
-    </div>
-    <div id="resultado-comprobacion" aria-live="polite"></div>
-  </section>
+    <section class="card" id="analizador">
+      <h2>🔬 Analiza tu boleto</h2>
+      <p>Introduce tus 6 números (1–40, sin repetir) y mira su historia en
+      <span id="analizador-total">…</span> sorteos. Es un análisis histórico, no un veredicto: tu boleto tiene
+      exactamente la misma probabilidad que cualquier otro (6/6 = 0,000026%).</p>
+      <div class="boleto-inputs">
+        <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 1" placeholder="1">
+        <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 2" placeholder="2">
+        <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 3" placeholder="3">
+        <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 4" placeholder="4">
+        <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 5" placeholder="5">
+        <input type="number" class="boleto-num" min="1" max="40" inputmode="numeric" aria-label="Número 6" placeholder="6">
+        <button id="analizar-boleto" type="button">Analizar mi boleto</button>
+      </div>
+      <div class="boleto-inputs extra-inputs">
+        <label for="boleto-mas">Más (opcional, 1–12):</label>
+        <input type="number" id="boleto-mas" class="extra-num" min="1" max="12" step="1" inputmode="numeric" aria-label="Más opcional, de 1 a 12" placeholder="—">
+        <label for="boleto-supermas">Súper Más (opcional, 1–15):</label>
+        <input type="number" id="boleto-supermas" class="extra-num" min="1" max="15" step="1" inputmode="numeric" aria-label="Súper Más opcional, de 1 a 15" placeholder="—">
+        <span class="small">Déjalos vacíos si no juegas Más/Súper Más. Cualquier valor tiene la misma probabilidad: Más 1/12 y Súper Más 1/15.</span>
+      </div>
+      <p class="small">Ejemplo: 10, 35, 22, 29, 14, 2</p>
+      <div class="buttons-row">
+        <button id="compartir-boleto" type="button">Compartir boleto</button>
+        <button id="copiar-analisis" type="button">Copiar análisis</button>
+      </div>
+      <p class="feedback" id="compartir-feedback" aria-live="polite"></p>
+      <div id="resultado-analisis" aria-live="polite"></div>
 
-  <section class="card">
-    <h2>🔥 Más frecuentes / ❄️ Menos frecuentes</h2>
-    <div class="two-col">
-      <div><h3>Calientes (top 5)</h3><ol id="top-calientes"></ol></div>
-      <div><h3>Fríos (top 5)</h3><ol id="top-frios"></ol></div>
-    </div>
-    <p class="small">Que un número haya salido más no significa que saldrá más en el próximo sorteo.</p>
-  </section>
+      <h3>💾 Guardar y comparar tus boletos</h3>
+      <p class="small">Se guardan solo en este navegador (localStorage), en el orden en que los añadas.
+      La comparación es descriptiva: <strong>ningún boleto guardado tiene más probabilidad que otro</strong>;
+      todos tienen 6/6 = 1 en 3.838.380 y 0,90 aciertos esperados por sorteo. No hay ranking de «calidad».</p>
+      <div class="buttons-row">
+        <label for="nombre-boleto">Nombre:</label>
+        <input type="text" id="nombre-boleto" maxlength="60" placeholder="Ej.: Mi boleto" aria-label="Nombre para guardar el boleto">
+        <button id="guardar-boleto" type="button">Guardar boleto actual</button>
+      </div>
+      <p class="feedback" id="guardados-feedback" aria-live="polite"></p>
+      <ul id="lista-guardados" class="saved-list"></ul>
+      <div id="comparacion-guardados"></div>
 
-  <section class="card">
-    <h2>Frecuencia de cada número (1–40)</h2>
-    <canvas id="chart" width="900" height="320" aria-label="Gráfico de barras de frecuencia por número"></canvas>
-    <div class="table-wrap">
-      <table id="tabla-frecuencia">
-        <thead><tr><th>Número</th><th>Veces</th><th>% sorteos</th><th>Desviación</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
+      <h3>📅 Comprobar el boleto actual contra un sorteo</h3>
+      <p class="small">Usa los 6 números de arriba (y el Más/Súper Más opcionales, si los pusiste) y una fecha del dataset. Es historia:
+      acertar en el pasado no cambia la probabilidad futura (6/6 = 1 en 3.838.380).</p>
+      <div class="buttons-row">
+        <label for="fecha-comprobar">Fecha del sorteo:</label>
+        <select id="fecha-comprobar" aria-label="Fecha del sorteo contra el que comprobar el boleto"></select>
+        <button id="comprobar-fecha" type="button">Comprobar</button>
+      </div>
+      <div id="resultado-comprobacion" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="tab-panel" id="panel-estadisticas" role="tabpanel" aria-labelledby="tab-estadisticas">
+    <h2 class="panel-title" tabindex="-1">Estadísticas</h2>
+
+    <section class="card" id="frecuentes">
+      <h2>🔥 Más frecuentes / ❄️ Menos frecuentes</h2>
+      <div class="two-col">
+        <div><h3>Calientes (top 5)</h3><ol id="top-calientes"></ol></div>
+        <div><h3>Fríos (top 5)</h3><ol id="top-frios"></ol></div>
+      </div>
+      <p class="small">Que un número haya salido más no significa que saldrá más en el próximo sorteo.</p>
+    </section>
+
+    <section class="card" id="frecuencia">
+      <h2>Frecuencia de cada número (1–40)</h2>
+      <canvas id="chart" width="900" height="320" aria-label="Gráfico de barras de frecuencia por número"></canvas>
+      <div class="table-wrap">
+        <table id="tabla-frecuencia">
+          <thead><tr><th>Número</th><th>Veces</th><th>% sorteos</th><th>Desviación</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="graficas">
+      <h2>📊 Gráficas y exploración por número</h2>
+      <p>Visualizaciones descriptivas de la historia registrada. Toca o pulsa
+      Enter en cualquier número para ver su detalle. Que un número se vea
+      «caliente», «frío» o atrasado <strong>no cambia su probabilidad</strong>
+      en el próximo sorteo: cada número sale con probabilidad 6/40 = 15%.</p>
+
+      <h3>Mapa de calor de los 40 números</h3>
+      <div class="buttons-row" role="group" aria-label="Modo del mapa de calor">
+        <button id="heatmap-frecuencia" type="button" aria-pressed="true">Frecuencia</button>
+        <button id="heatmap-atraso" type="button" aria-pressed="false">Atraso</button>
+      </div>
+      <div id="heatmap" class="heatmap" role="group"
+        aria-label="Mapa de calor: cada celda es un número del 1 al 40; actívala para ver su detalle"></div>
+      <p class="small" id="heatmap-leyenda">Color más intenso = más frecuente en la historia.
+      La tabla de frecuencia de arriba es la alternativa en texto de este gráfico.</p>
+
+      <div id="detalle-numero" aria-live="polite">
+        <p class="small">Selecciona un número en el mapa o en la tabla de frecuencia para ver su detalle histórico.</p>
+      </div>
+
+      <h3>Histograma de la suma de los 6 números</h3>
+      <div id="histograma-sumas"></div>
+      <p class="small" id="histograma-resumen">Calculando…</p>
+
+      <h3>Ventana móvil: últimos sorteos vs. histórico completo</h3>
+      <div class="buttons-row" role="group" aria-label="Tamaño de la ventana móvil">
+        <button id="ventana-30" type="button" aria-pressed="true">Últimos 30</button>
+        <button id="ventana-90" type="button" aria-pressed="false">Últimos 90</button>
+      </div>
+      <div id="ventana-movil"></div>
+      <p class="small">⚠️ Con 30 o 90 sorteos el ruido es grande: diferencias así
+      aparecen por puro azar. Es descripción del pasado reciente, no una señal;
+      la probabilidad futura de cada número sigue siendo 15%.</p>
+
+      <h3>Mapa de pares (qué números salen juntos)</h3>
+      <div id="heatmap-pares" class="pair-wrap"></div>
+      <p class="small" id="pares-resumen">Calculando…</p>
+    </section>
+
+    <section class="card" id="mas-supermas">
+      <h2>➕ Más y Súper Más</h2>
+      <p>Historia descriptiva del <strong>Más (1–12)</strong> y el <strong>Súper Más (1–15)</strong>,
+      calculada desde los sorteos del dataset. <strong>No es una predicción:</strong> en el próximo
+      sorteo cualquier valor del Más tiene exactamente la misma probabilidad (1/12 = 8,333%) y
+      cualquier valor del Súper Más también (1/15 = 6,667%), haya salido mucho, poco o nada antes.</p>
+      <p class="small">Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset,
+      así que el Más tiene 300 valores registrados y el Súper Más 301. Los porcentajes y el
+      valor esperado de cada tabla usan esos totales.</p>
+
+      <h3>Más (1–12)</h3>
+      <p id="mas-resumen">Calculando…</p>
+      <div class="table-wrap">
+        <table id="tabla-mas">
+          <thead><tr><th>Número</th><th>Veces</th><th>% de valores</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Súper Más (1–15)</h3>
+      <p id="supermas-resumen">Calculando…</p>
+      <div class="table-wrap">
+        <table id="tabla-supermas">
+          <thead><tr><th>Número</th><th>Veces</th><th>% de valores</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small"><span class="swatch caliente"></span> Más frecuente(s) en la historia ·
+      <span class="swatch frio"></span> Menos frecuente(s). Es solo una descripción del pasado:
+      estar «caliente», «frío» o atrasado no cambia la probabilidad del próximo sorteo.</p>
+
+      <h3>Probabilidades exactas (iguales para cualquier número)</h3>
+      <div class="table-wrap"><table id="tabla-probabilidades-mas">
+        <thead><tr><th>Acierto</th><th>Probabilidad exacta</th><th>Porcentaje</th></tr></thead>
         <tbody></tbody>
-      </table>
-    </div>
-  </section>
+      </table></div>
+      <p class="small">⚠️ Historia, no pronóstico: estas probabilidades son idénticas para
+      cualquier Más y cualquier Súper Más que elijas. Ningún valor tiene ventaja por su
+      frecuencia o su atraso históricos.</p>
+    </section>
+  </div>
 
-  <section class="card" id="graficas">
-    <h2>📊 Gráficas y exploración por número</h2>
-    <p>Visualizaciones descriptivas de la historia registrada. Toca o pulsa
-    Enter en cualquier número para ver su detalle. Que un número se vea
-    «caliente», «frío» o atrasado <strong>no cambia su probabilidad</strong>
-    en el próximo sorteo: cada número sale con probabilidad 6/40 = 15%.</p>
+  <div class="tab-panel" id="panel-analisis" role="tabpanel" aria-labelledby="tab-analisis">
+    <h2 class="panel-title" tabindex="-1">Análisis</h2>
 
-    <h3>Mapa de calor de los 40 números</h3>
-    <div class="buttons-row" role="group" aria-label="Modo del mapa de calor">
-      <button id="heatmap-frecuencia" type="button" aria-pressed="true">Frecuencia</button>
-      <button id="heatmap-atraso" type="button" aria-pressed="false">Atraso</button>
-    </div>
-    <div id="heatmap" class="heatmap" role="group"
-      aria-label="Mapa de calor: cada celda es un número del 1 al 40; actívala para ver su detalle"></div>
-    <p class="small" id="heatmap-leyenda">Color más intenso = más frecuente en la historia.
-    La tabla de frecuencia de arriba es la alternativa en texto de este gráfico.</p>
+    <section class="card" id="backtests">
+      <h2>🧪 Backtests: ¿servía jugar a los calientes?</h2>
+      <p>Entrenar con el pasado, probar en el futuro. Azar esperado: <strong>0,90</strong> aciertos/sorteo.</p>
+      <p class="small">Backtests calculados sobre 301 sorteos hasta 2026-12-09; no se recalculan automáticamente al ampliar el dataset.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Prueba</th><th>Caliente</th><th>Fría</th><th>Control 1–6</th><th>Control 5,10,…,30</th></tr></thead>
+        <tbody>
+          <tr><td>Entrenar 2024 (103) → probar 2025 (100)</td><td><strong>0,76</strong></td><td>0,94</td><td>1,07</td><td>0,89</td></tr>
+          <tr><td>Entrenar 2024–2025 (203) → probar 2026 (98)</td><td><strong>0,98</strong></td><td>0,92</td><td>0,87</td><td>1,01</td></tr>
+        </tbody>
+      </table></div>
+      <p>La caliente quedó por debajo del azar en 2025 y apenas por encima en 2026;
+      los controles fijos hicieron lo mismo o mejor. Ninguna estrategia llegó a
+      5 ni 6 aciertos. <strong>No hay patrón predictivo, ni con 301 sorteos.</strong></p>
+    </section>
 
-    <div id="detalle-numero" aria-live="polite">
-      <p class="small">Selecciona un número en el mapa o en la tabla de frecuencia para ver su detalle histórico.</p>
-    </div>
+    <section class="card" id="avanzado">
+      <h2>📐 Análisis avanzado: ¿alguna fórmula encuentra un patrón?</h2>
+      <p>Diez pruebas estadísticas sobre los 301 sorteos (reproducibles con
+      <code>python3 tools/advanced.py</code>). Hacer el análisis más preciso
+      <strong>no hace el próximo sorteo más predecible</strong>: cada sorteo es
+      independiente y 6/6 = 0,000026% para cualquier boleto.</p>
+      <p class="small">Análisis avanzado calculado sobre 301 sorteos hasta 2026-12-09; no se recalcula automáticamente al ampliar el dataset.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Prueba</th><th>Resultado</th><th>Interpretación</th></tr></thead>
+        <tbody>
+          <tr><td>Solapamiento entre sorteos consecutivos</td><td>Media 0,843 (esperada 0,900); χ² p = 0,276</td><td>Compatible con el azar: un sorteo no “hereda” números del anterior.</td></tr>
+          <tr><td>Huecos entre apariciones</td><td>Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,388; χ² p = 0,432</td><td>Los atrasos siguen la geométrica del azar. Estar atrasado no acerca la salida.</td></tr>
+          <tr><td>Miércoles (149) vs. sábado (152)</td><td>χ² = 45,08; p permutación = 0,082</td><td>Sin diferencia significativa entre días.</td></tr>
+          <tr><td>Estabilidad por año</td><td>χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,269. Correlaciones r = −0,28 / 0,05 / 0,07</td><td>Lo caliente un año no se mantiene caliente al siguiente.</td></tr>
+          <tr><td>Pares que salen juntos</td><td>Esperado 5,79 por par; máximo 20-22 = 15 (percentil Monte Carlo 79,7)</td><td>El par más repetido es normal cuando hay 780 pares posibles.</td></tr>
+          <tr><td>Suma y pares/impares</td><td>Suma media 120,8 (esperada 123,0; p = 0,141); pares χ² p = 0,461</td><td>Compatible con el azar.</td></tr>
+          <tr><td>Más (1–12) y Súper Más (1–15)</td><td>χ² p = 0,713 y p = 0,110</td><td>También compatibles con el azar.</td></tr>
+          <tr><td>El número más caliente (22 = 62)</td><td>z = +2,72; p = 0,0065, pero Bonferroni (40 números) p = 0,261</td><td>Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.</td></tr>
+          <tr><td>Contracción bayesiana</td><td>22: 20,6% observado → 19,2% con prior hacia 15%; 34: 11,0% → 12,0%</td><td>La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.</td></tr>
+          <tr><td>Monte Carlo (10.000 periodos de 301 sorteos)</td><td>χ² observado en percentil 68,1; frecuencia máxima 62 en percentil 87,0; backtest caliente en percentil 85,0</td><td>Nada extremo: periodos puramente aleatorios producen lo mismo o más.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Veredicto:</strong> ninguna prueba encuentra un patrón aprovechable.
+      La precisión está en medir bien el azar, no en predecirlo.</p>
+    </section>
 
-    <h3>Histograma de la suma de los 6 números</h3>
-    <div id="histograma-sumas"></div>
-    <p class="small" id="histograma-resumen">Calculando…</p>
+    <section class="card" id="formulas">
+      <h2>∑ Fórmulas usadas (con los números puestos)</h2>
+      <ul>
+        <li><strong>Combinaciones posibles:</strong> C(40,6) = 40!/(6!·34!) = 3.838.380.</li>
+        <li><strong>Probabilidad de k aciertos (hipergeométrica):</strong>
+          P(k) = C(6,k)·C(34,6−k) / C(40,6). Para k = 6: 1/3.838.380 = 0,000026%.</li>
+        <li><strong>Aciertos esperados por boleto:</strong> 6 × 6/40 = 0,90 por sorteo.</li>
+        <li><strong>Frecuencia esperada por número:</strong> sorteos × 6/40 = <span id="formula-frecuencia">calculando…</span>.</li>
+        <li><strong>Chi-cuadrado de uniformidad:</strong> χ² = Σ (observado − esperado)² / esperado
+          = <span id="formula-chi">calculando…</span>.</li>
+        <li><strong>Hueco medio entre apariciones:</strong> 1/p con p = 6/40 = 0,15 → 6,67 sorteos (observado: 6,54).</li>
+        <li><strong>Solapamiento esperado entre sorteos consecutivos:</strong> 6 × 6/40 = 0,90 números (observado: 0,843).</li>
+        <li><strong>Probabilidad con n boletos distintos:</strong> P = n / 3.838.380.
+          Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100
+          (asumiendo RD$50 por boleto; verifica el precio actual).</li>
+        <li><strong>Corrección de Bonferroni:</strong> al probar 40 números, el umbral
+          es p &lt; 0,05/40 = 0,00125. El 22 tiene p = 0,0065: no lo supera.</li>
+        <li><strong>Más y Súper Más:</strong> P(Más) = 1/12 = 8,333% ·
+          P(Súper Más) = 1/15 = 6,667% · P(ambos) = 1/12 × 1/15 = 1/180 = 0,556%,
+          igual para cualquier valor elegido.</li>
+        <li><strong>Combinadas con los 6 números:</strong>
+          P(6/6+Más) = 1/(3.838.380 × 12) = 1 en <span id="formula-6-mas">46.060.560</span> ·
+          P(6/6+Súper Más) = 1/(3.838.380 × 15) = 1 en <span id="formula-6-supermas">57.575.700</span> ·
+          P(6/6+ambos) = 1/(3.838.380 × 180) = 1 en <span id="formula-6-ambos">690.908.400</span>.</li>
+        <li><strong>Frecuencia esperada de Más/Súper Más:</strong>
+          valores ÷ 12 para el Más y valores ÷ 15 para el Súper Más
+          (<span id="formula-esperado-mas">calculando…</span>); chi-cuadrado de uniformidad
+          con 11 y 14 grados de libertad, respectivamente (ver
+          <a href="#mas-supermas">Más y Súper Más</a>).</li>
+      </ul>
+      <p class="small">⚠️ Historia, no pronóstico: estas fórmulas calculan
+      probabilidades exactas del azar; ninguna convierte el pasado en predicción.</p>
+    </section>
+  </div>
 
-    <h3>Ventana móvil: últimos sorteos vs. histórico completo</h3>
-    <div class="buttons-row" role="group" aria-label="Tamaño de la ventana móvil">
-      <button id="ventana-30" type="button" aria-pressed="true">Últimos 30</button>
-      <button id="ventana-90" type="button" aria-pressed="false">Últimos 90</button>
-    </div>
-    <div id="ventana-movil"></div>
-    <p class="small">⚠️ Con 30 o 90 sorteos el ruido es grande: diferencias así
-    aparecen por puro azar. Es descripción del pasado reciente, no una señal;
-    la probabilidad futura de cada número sigue siendo 15%.</p>
+  <div class="tab-panel" id="panel-herramientas" role="tabpanel" aria-labelledby="tab-herramientas">
+    <h2 class="panel-title" tabindex="-1">Herramientas</h2>
 
-    <h3>Mapa de pares (qué números salen juntos)</h3>
-    <div id="heatmap-pares" class="pair-wrap"></div>
-    <p class="small" id="pares-resumen">Calculando…</p>
-  </section>
+    <section class="card" id="calculadora">
+      <h2>🧮 Calculadora de probabilidad exacta</h2>
+      <p class="small">Costos asumiendo RD$50 por boleto; verifica el precio actual antes de comprar.</p>
+      <p>Con <em>n</em> boletos distintos, la probabilidad de pegar los 6 con al
+      menos uno es exactamente <strong>n / 3.838.380</strong>. No hay fórmula
+      que mejore eso: solo comprar más combinaciones.</p>
+      <label for="num-boletos">Número de boletos distintos:</label>
+      <input type="number" id="num-boletos" min="1" max="3838380" step="1" value="1">
+      <button id="calcular-probabilidad" type="button">Calcular</button>
+      <div id="resultado-calculadora" aria-live="polite"></div>
+      <p class="small" id="calculadora-combinadas">Con Más y/o Súper Más, el denominador exacto
+      crece: 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700 y
+      6/6+ambos = 1 en 690.908.400 (ver <a href="#mas-supermas">Más y Súper Más</a>).
+      No asumimos aquí ningún precio para jugar con Más o Súper Más; el costo de arriba
+      sigue asumiendo RD$50 por boleto y debes verificar el precio actual.</p>
+      <h3>¿Cuántos boletos para una probabilidad dada? (asumiendo RD$50 por boleto; verifica el precio actual)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Probabilidad de 6/6</th><th>Boletos distintos</th><th>Costo</th></tr></thead>
+        <tbody>
+          <tr><td>1%</td><td>38.384</td><td>RD$1.919.200</td></tr>
+          <tr><td>10%</td><td>383.838</td><td>RD$19.191.900</td></tr>
+          <tr><td>50%</td><td>1.919.190</td><td>RD$95.959.500</td></tr>
+          <tr><td>90%</td><td>3.454.542</td><td>RD$172.727.100</td></tr>
+        </tbody>
+      </table></div>
+    </section>
 
-  <section class="card">
-    <h2>🧪 Backtests: ¿servía jugar a los calientes?</h2>
-    <p>Entrenar con el pasado, probar en el futuro. Azar esperado: <strong>0,90</strong> aciertos/sorteo.</p>
-    <p class="small">Backtests calculados sobre 301 sorteos hasta 2026-12-09; no se recalculan automáticamente al ampliar el dataset.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Prueba</th><th>Caliente</th><th>Fría</th><th>Control 1–6</th><th>Control 5,10,…,30</th></tr></thead>
-      <tbody>
-        <tr><td>Entrenar 2024 (103) → probar 2025 (100)</td><td><strong>0,76</strong></td><td>0,94</td><td>1,07</td><td>0,89</td></tr>
-        <tr><td>Entrenar 2024–2025 (203) → probar 2026 (98)</td><td><strong>0,98</strong></td><td>0,92</td><td>0,87</td><td>1,01</td></tr>
-      </tbody>
-    </table></div>
-    <p>La caliente quedó por debajo del azar en 2025 y apenas por encima en 2026;
-    los controles fijos hicieron lo mismo o mejor. Ninguna estrategia llegó a
-    5 ni 6 aciertos. <strong>No hay patrón predictivo, ni con 301 sorteos.</strong></p>
-  </section>
+    <section class="card" id="simulador">
+      <h2>🎲 Simulador Monte Carlo (simulación del azar, no predicción)</h2>
+      <p>Simula 10.000 sorteos aleatorios y juega el boleto sugerido
+      [<span id="simulador-boleto">…</span>] en todos. Sirve para ver cómo se comporta el azar:
+      la media debe rondar 0,90 aciertos por sorteo y pegar 6 es
+      0,000026% por sorteo, igual que con cualquier boleto.</p>
+      <button id="simular" type="button">Simular 10.000 sorteos</button>
+      <div id="resultado-simulacion" aria-live="polite"></div>
+    </section>
 
-  <section class="card" id="avanzado">
-    <h2>📐 Análisis avanzado: ¿alguna fórmula encuentra un patrón?</h2>
-    <p>Diez pruebas estadísticas sobre los 301 sorteos (reproducibles con
-    <code>python3 tools/advanced.py</code>). Hacer el análisis más preciso
-    <strong>no hace el próximo sorteo más predecible</strong>: cada sorteo es
-    independiente y 6/6 = 0,000026% para cualquier boleto.</p>
-    <p class="small">Análisis avanzado calculado sobre 301 sorteos hasta 2026-12-09; no se recalcula automáticamente al ampliar el dataset.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Prueba</th><th>Resultado</th><th>Interpretación</th></tr></thead>
-      <tbody>
-        <tr><td>Solapamiento entre sorteos consecutivos</td><td>Media 0,843 (esperada 0,900); χ² p = 0,276</td><td>Compatible con el azar: un sorteo no “hereda” números del anterior.</td></tr>
-        <tr><td>Huecos entre apariciones</td><td>Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,388; χ² p = 0,432</td><td>Los atrasos siguen la geométrica del azar. Estar atrasado no acerca la salida.</td></tr>
-        <tr><td>Miércoles (149) vs. sábado (152)</td><td>χ² = 45,08; p permutación = 0,082</td><td>Sin diferencia significativa entre días.</td></tr>
-        <tr><td>Estabilidad por año</td><td>χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,269. Correlaciones r = −0,28 / 0,05 / 0,07</td><td>Lo caliente un año no se mantiene caliente al siguiente.</td></tr>
-        <tr><td>Pares que salen juntos</td><td>Esperado 5,79 por par; máximo 20-22 = 15 (percentil Monte Carlo 79,7)</td><td>El par más repetido es normal cuando hay 780 pares posibles.</td></tr>
-        <tr><td>Suma y pares/impares</td><td>Suma media 120,8 (esperada 123,0; p = 0,141); pares χ² p = 0,461</td><td>Compatible con el azar.</td></tr>
-        <tr><td>Más (1–12) y Súper Más (1–15)</td><td>χ² p = 0,713 y p = 0,110</td><td>También compatibles con el azar.</td></tr>
-        <tr><td>El número más caliente (22 = 62)</td><td>z = +2,72; p = 0,0065, pero Bonferroni (40 números) p = 0,261</td><td>Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.</td></tr>
-        <tr><td>Contracción bayesiana</td><td>22: 20,6% observado → 19,2% con prior hacia 15%; 34: 11,0% → 12,0%</td><td>La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.</td></tr>
-        <tr><td>Monte Carlo (10.000 periodos de 301 sorteos)</td><td>χ² observado en percentil 68,1; frecuencia máxima 62 en percentil 87,0; backtest caliente en percentil 85,0</td><td>Nada extremo: periodos puramente aleatorios producen lo mismo o más.</td></tr>
-      </tbody>
-    </table></div>
-    <p><strong>Veredicto:</strong> ninguna prueba encuentra un patrón aprovechable.
-    La precisión está en medir bien el azar, no en predecirlo.</p>
-  </section>
+    <section class="card" id="widget">
+      <h2>🧩 Widget embebible</h2>
+      <p>Muestra el último sorteo del Loto de Leidsa en tu sitio web o blog
+      pegando este código donde quieras que aparezca. El widget incluye siempre,
+      fijo y sin opción de quitarlo, el aviso de honestidad: es historia, no
+      pronóstico, y 6/6 = 1 en 3.838.380 para cualquier boleto.</p>
+      <label for="widget-snippet">Código para copiar:</label>
+      <textarea id="widget-snippet" class="widget-snippet" readonly rows="4"
+        aria-label="Código HTML del widget embebible">&lt;iframe src="https://hackingbyjt.github.io/loto-leidsa-lab/widget.html" width="360" height="260" loading="lazy" title="LotoLeidsa Lab — último sorteo del Loto de Leidsa (historia, no pronóstico)"&gt;&lt;/iframe&gt;</textarea>
+      <div class="buttons-row">
+        <button id="copiar-widget" type="button">Copiar código del widget</button>
+      </div>
+      <p class="feedback" id="widget-feedback" aria-live="polite"></p>
+      <p class="small">Nota: el aviso de «historia, no pronóstico» va fijo dentro
+      del widget y forma parte del código embebido; no se puede desactivar.
+      Ningún boleto tiene ventaja: todas las combinaciones tienen la misma
+      probabilidad (6/6 = 1 en 3.838.380).</p>
+    </section>
+  </div>
 
-  <section class="card" id="mas-supermas">
-    <h2>➕ Más y Súper Más</h2>
-    <p>Historia descriptiva del <strong>Más (1–12)</strong> y el <strong>Súper Más (1–15)</strong>,
-    calculada desde los sorteos del dataset. <strong>No es una predicción:</strong> en el próximo
-    sorteo cualquier valor del Más tiene exactamente la misma probabilidad (1/12 = 8,333%) y
-    cualquier valor del Súper Más también (1/15 = 6,667%), haya salido mucho, poco o nada antes.</p>
-    <p class="small">Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset,
-    así que el Más tiene 300 valores registrados y el Súper Más 301. Los porcentajes y el
-    valor esperado de cada tabla usan esos totales.</p>
+  <div class="tab-panel" id="panel-sorteos" role="tabpanel" aria-labelledby="tab-sorteos">
+    <h2 class="panel-title" tabindex="-1">Sorteos</h2>
 
-    <h3>Más (1–12)</h3>
-    <p id="mas-resumen">Calculando…</p>
-    <div class="table-wrap">
-      <table id="tabla-mas">
-        <thead><tr><th>Número</th><th>Veces</th><th>% de valores</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
+    <section class="card" id="buscar-sorteo">
+      <h2>🔎 Buscar un sorteo por fecha</h2>
+      <label for="fecha">Fecha (miércoles o sábado):</label>
+      <input type="date" id="fecha">
+      <button id="buscar" type="button">Buscar</button>
+      <p id="resultado-busqueda" aria-live="polite"></p>
+    </section>
 
-    <h3>Súper Más (1–15)</h3>
-    <p id="supermas-resumen">Calculando…</p>
-    <div class="table-wrap">
-      <table id="tabla-supermas">
-        <thead><tr><th>Número</th><th>Veces</th><th>% de valores</th><th>Última vez</th><th>Atraso (sorteos)</th><th>Barra</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="small"><span class="swatch caliente"></span> Más frecuente(s) en la historia ·
-    <span class="swatch frio"></span> Menos frecuente(s). Es solo una descripción del pasado:
-    estar «caliente», «frío» o atrasado no cambia la probabilidad del próximo sorteo.</p>
+    <section class="card" id="todos-sorteos">
+      <h2>Todos los sorteos (<span id="todos-total">…</span>)</h2>
+      <div class="table-wrap">
+        <table id="tabla-sorteos">
+          <thead><tr><th>Fecha</th><th>Números</th><th>Más</th><th>Súper Más</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 
-    <h3>Probabilidades exactas (iguales para cualquier número)</h3>
-    <div class="table-wrap"><table id="tabla-probabilidades-mas">
-      <thead><tr><th>Acierto</th><th>Probabilidad exacta</th><th>Porcentaje</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-    <p class="small">⚠️ Historia, no pronóstico: estas probabilidades son idénticas para
-    cualquier Más y cualquier Súper Más que elijas. Ningún valor tiene ventaja por su
-    frecuencia o su atraso históricos.</p>
-  </section>
+  <div class="tab-panel" id="panel-metodologia" role="tabpanel" aria-labelledby="tab-metodologia">
+    <h2 class="panel-title" tabindex="-1">Metodología</h2>
 
-  <section class="card" id="calculadora">
-    <h2>🧮 Calculadora de probabilidad exacta</h2>
-    <p class="small">Costos asumiendo RD$50 por boleto; verifica el precio actual antes de comprar.</p>
-    <p>Con <em>n</em> boletos distintos, la probabilidad de pegar los 6 con al
-    menos uno es exactamente <strong>n / 3.838.380</strong>. No hay fórmula
-    que mejore eso: solo comprar más combinaciones.</p>
-    <label for="num-boletos">Número de boletos distintos:</label>
-    <input type="number" id="num-boletos" min="1" max="3838380" step="1" value="1">
-    <button id="calcular-probabilidad" type="button">Calcular</button>
-    <div id="resultado-calculadora" aria-live="polite"></div>
-    <p class="small" id="calculadora-combinadas">Con Más y/o Súper Más, el denominador exacto
-    crece: 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700 y
-    6/6+ambos = 1 en 690.908.400 (ver <a href="#mas-supermas">Más y Súper Más</a>).
-    No asumimos aquí ningún precio para jugar con Más o Súper Más; el costo de arriba
-    sigue asumiendo RD$50 por boleto y debes verificar el precio actual.</p>
-    <h3>¿Cuántos boletos para una probabilidad dada? (asumiendo RD$50 por boleto; verifica el precio actual)</h3>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Probabilidad de 6/6</th><th>Boletos distintos</th><th>Costo</th></tr></thead>
-      <tbody>
-        <tr><td>1%</td><td>38.384</td><td>RD$1.919.200</td></tr>
-        <tr><td>10%</td><td>383.838</td><td>RD$19.191.900</td></tr>
-        <tr><td>50%</td><td>1.919.190</td><td>RD$95.959.500</td></tr>
-        <tr><td>90%</td><td>3.454.542</td><td>RD$172.727.100</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-
-  <section class="card" id="simulador">
-    <h2>🎲 Simulador Monte Carlo (simulación del azar, no predicción)</h2>
-    <p>Simula 10.000 sorteos aleatorios y juega el boleto sugerido
-    [<span id="simulador-boleto">…</span>] en todos. Sirve para ver cómo se comporta el azar:
-    la media debe rondar 0,90 aciertos por sorteo y pegar 6 es
-    0,000026% por sorteo, igual que con cualquier boleto.</p>
-    <button id="simular" type="button">Simular 10.000 sorteos</button>
-    <div id="resultado-simulacion" aria-live="polite"></div>
-  </section>
-
-  <section class="card" id="formulas">
-    <h2>∑ Fórmulas usadas (con los números puestos)</h2>
-    <ul>
-      <li><strong>Combinaciones posibles:</strong> C(40,6) = 40!/(6!·34!) = 3.838.380.</li>
-      <li><strong>Probabilidad de k aciertos (hipergeométrica):</strong>
-        P(k) = C(6,k)·C(34,6−k) / C(40,6). Para k = 6: 1/3.838.380 = 0,000026%.</li>
-      <li><strong>Aciertos esperados por boleto:</strong> 6 × 6/40 = 0,90 por sorteo.</li>
-      <li><strong>Frecuencia esperada por número:</strong> sorteos × 6/40 = <span id="formula-frecuencia">calculando…</span>.</li>
-      <li><strong>Chi-cuadrado de uniformidad:</strong> χ² = Σ (observado − esperado)² / esperado
-        = <span id="formula-chi">calculando…</span>.</li>
-      <li><strong>Hueco medio entre apariciones:</strong> 1/p con p = 6/40 = 0,15 → 6,67 sorteos (observado: 6,54).</li>
-      <li><strong>Solapamiento esperado entre sorteos consecutivos:</strong> 6 × 6/40 = 0,90 números (observado: 0,843).</li>
-      <li><strong>Probabilidad con n boletos distintos:</strong> P = n / 3.838.380.
-        Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100
-        (asumiendo RD$50 por boleto; verifica el precio actual).</li>
-      <li><strong>Corrección de Bonferroni:</strong> al probar 40 números, el umbral
-        es p &lt; 0,05/40 = 0,00125. El 22 tiene p = 0,0065: no lo supera.</li>
-      <li><strong>Más y Súper Más:</strong> P(Más) = 1/12 = 8,333% ·
-        P(Súper Más) = 1/15 = 6,667% · P(ambos) = 1/12 × 1/15 = 1/180 = 0,556%,
-        igual para cualquier valor elegido.</li>
-      <li><strong>Combinadas con los 6 números:</strong>
-        P(6/6+Más) = 1/(3.838.380 × 12) = 1 en <span id="formula-6-mas">46.060.560</span> ·
-        P(6/6+Súper Más) = 1/(3.838.380 × 15) = 1 en <span id="formula-6-supermas">57.575.700</span> ·
-        P(6/6+ambos) = 1/(3.838.380 × 180) = 1 en <span id="formula-6-ambos">690.908.400</span>.</li>
-      <li><strong>Frecuencia esperada de Más/Súper Más:</strong>
-        valores ÷ 12 para el Más y valores ÷ 15 para el Súper Más
-        (<span id="formula-esperado-mas">calculando…</span>); chi-cuadrado de uniformidad
-        con 11 y 14 grados de libertad, respectivamente (ver
-        <a href="#mas-supermas">Más y Súper Más</a>).</li>
-    </ul>
-    <p class="small">⚠️ Historia, no pronóstico: estas fórmulas calculan
-    probabilidades exactas del azar; ninguna convierte el pasado en predicción.</p>
-  </section>
-
-  <section class="card">
-    <h2>🔎 Buscar un sorteo por fecha</h2>
-    <label for="fecha">Fecha (miércoles o sábado):</label>
-    <input type="date" id="fecha">
-    <button id="buscar" type="button">Buscar</button>
-    <p id="resultado-busqueda" aria-live="polite"></p>
-  </section>
-
-  <section class="card">
-    <h2>Todos los sorteos (<span id="todos-total">…</span>)</h2>
-    <div class="table-wrap">
-      <table id="tabla-sorteos">
-        <thead><tr><th>Fecha</th><th>Números</th><th>Más</th><th>Súper Más</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="card" id="widget">
-    <h2>🧩 Widget embebible</h2>
-    <p>Muestra el último sorteo del Loto de Leidsa en tu sitio web o blog
-    pegando este código donde quieras que aparezca. El widget incluye siempre,
-    fijo y sin opción de quitarlo, el aviso de honestidad: es historia, no
-    pronóstico, y 6/6 = 1 en 3.838.380 para cualquier boleto.</p>
-    <label for="widget-snippet">Código para copiar:</label>
-    <textarea id="widget-snippet" class="widget-snippet" readonly rows="4"
-      aria-label="Código HTML del widget embebible">&lt;iframe src="https://hackingbyjt.github.io/loto-leidsa-lab/widget.html" width="360" height="260" loading="lazy" title="LotoLeidsa Lab — último sorteo del Loto de Leidsa (historia, no pronóstico)"&gt;&lt;/iframe&gt;</textarea>
-    <div class="buttons-row">
-      <button id="copiar-widget" type="button">Copiar código del widget</button>
-    </div>
-    <p class="feedback" id="widget-feedback" aria-live="polite"></p>
-    <p class="small">Nota: el aviso de «historia, no pronóstico» va fijo dentro
-    del widget y forma parte del código embebido; no se puede desactivar.
-    Ningún boleto tiene ventaja: todas las combinaciones tienen la misma
-    probabilidad (6/6 = 1 en 3.838.380).</p>
-  </section>
-
-  <section class="card">
-    <h2>Metodología y limitaciones</h2>
-    <p>Datos reconstruidos sorteo por sorteo desde agregadores públicos
-    (elnumerodehoy.com, deultimominuto.com, elboletoganador.com,
-    loterianacional.com.do, lotodatard.com, entre otros), cruzados con al
-    menos 2 fuentes cuando fue posible. El resultado que vale es siempre el
-    oficial de Leidsa. Informe completo en el repositorio:
-    <code>docs/INFORME_LOTO_2024_2026.md</code>.</p>
-    <p><strong>Juego responsable:</strong> la lotería es entretenimiento, nunca
-    una fuente de ingresos. Juega solo dinero que puedas permitirte perder y
-    solo si eres mayor de edad.</p>
-    <p><a href="https://github.com/HackingByJT/loto-leidsa-lab">Código y datos en GitHub — HackingByJT/loto-leidsa-lab</a> ·
-    Licencia Apache 2.0.</p>
-  </section>
+    <section class="card" id="metodologia-seccion">
+      <h2>Metodología y limitaciones</h2>
+      <p>Datos reconstruidos sorteo por sorteo desde agregadores públicos
+      (elnumerodehoy.com, deultimominuto.com, elboletoganador.com,
+      loterianacional.com.do, lotodatard.com, entre otros), cruzados con al
+      menos 2 fuentes cuando fue posible. El resultado que vale es siempre el
+      oficial de Leidsa. Informe completo en el repositorio:
+      <code>docs/INFORME_LOTO_2024_2026.md</code>.</p>
+      <p><strong>Juego responsable:</strong> la lotería es entretenimiento, nunca
+      una fuente de ingresos. Juega solo dinero que puedas permitirte perder y
+      solo si eres mayor de edad.</p>
+      <p><a href="https://github.com/HackingByJT/loto-leidsa-lab">Código y datos en GitHub — HackingByJT/loto-leidsa-lab</a> ·
+      <a href="api/draws.json">Datos JSON (api/draws.json)</a> ·
+      <a href="api/stats.json">Estadísticas JSON (api/stats.json)</a> ·
+      <a href="feed.xml">Feed RSS (feed.xml)</a> ·
+      Licencia Apache 2.0.</p>
+    </section>
+  </div>
 </main>
 
 <footer>
@@ -413,6 +466,8 @@
   <a href="https://github.com/HackingByJT/loto-leidsa-lab">GitHub</a> ·
   Licencia <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
 </footer>
+  </div>
+</div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
