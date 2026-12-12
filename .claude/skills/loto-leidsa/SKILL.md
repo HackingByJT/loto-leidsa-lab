@@ -1,6 +1,6 @@
 ---
 name: loto-leidsa
-description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026 (v1.6.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce la web bilingüe ES/EN (cuenta atrás dinámica, boletos guardados, compartir por URL), el widget embebible con disclaimer fijo, la API pública JSON, el feed Atom, Discussions/plantillas de comunidad y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed, por embeber el widget, por Discussions o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
+description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026 (v1.7.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce la web bilingüe ES/EN (cuenta atrás dinámica, boletos guardados, compartir por URL), el widget embebible con disclaimer fijo, la API pública JSON, el feed Atom, Discussions/plantillas de comunidad y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed, por embeber el widget, por Discussions o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
 ---
 
 # Loto Leidsa — Skill de análisis histórico
@@ -68,6 +68,13 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   not prediction: every draw is independent; 6/6 = 1 in 3,838,380 for
   every ticket"): ningún parámetro lo oculta; nunca sugieras quitarlo.
   SEO: `sitemap.xml` (lastmod = último sorteo) y `robots.txt`.
+- **Navegación por pestañas (v1.7.0):** la web se organiza en Inicio,
+  Mi boleto, Estadísticas, Análisis, Herramientas, Sorteos y
+  Metodología, con menú lateral desplegable y rutas por hash
+  (`#inicio`, `#boleto`, `#estadisticas`, `#analisis`, `#herramientas`,
+  `#sorteos`, `#metodologia`; mismos hashes en ES y EN). Al enlazar la
+  web, usa el hash de la pestaña relevante (p. ej. el analizador vive
+  en `#boleto` y el detalle por número en `#estadisticas`).
 - **Comunidad (v1.6.0):** dudas e ideas en Discussions
   (https://github.com/HackingByJT/loto-leidsa-lab/discussions); errores,
   mejoras y correcciones de datos van por las plantillas de issues del
