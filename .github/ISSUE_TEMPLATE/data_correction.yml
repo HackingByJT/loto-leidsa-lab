@@ -1,0 +1,66 @@
+name: "🔢 Corrección de datos de un sorteo"
+description: "Un sorteo publicado en el historial parece incorrecto o incompleto."
+title: "[datos] Corrección del sorteo "
+labels: ["datos"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Los datos se corrigen solo con **fuentes verificables** y revisión
+        humana. Nunca se inventa un sorteo ni un número que falta.
+        **El resultado oficial de Leidsa siempre prevalece** sobre este
+        proyecto y sobre cualquier agregador.
+        *EN: data is only corrected with verifiable sources and human
+        review; the official Leidsa result always prevails. You may
+        write in English.*
+  - type: input
+    id: fecha
+    attributes:
+      label: "Fecha del sorteo"
+      description: "Miércoles o sábado, en formato AAAA-MM-DD."
+      placeholder: "2026-12-09"
+    validations:
+      required: true
+  - type: input
+    id: numeros-publicados
+    attributes:
+      label: "Números publicados actualmente en LotoLeidsa Lab"
+      description: "Los 6 números tal como aparecen hoy en la web/CSV."
+      placeholder: "11, 21, 29, 35, 36, 39"
+    validations:
+      required: true
+  - type: input
+    id: numeros-correctos
+    attributes:
+      label: "Números correctos propuestos"
+      description: "6 números distintos del 1 al 40."
+      placeholder: "11, 21, 29, 35, 36, 39"
+    validations:
+      required: true
+  - type: input
+    id: mas-supermas
+    attributes:
+      label: "Más (1–12) y Súper Más (1–15)"
+      description: "Publicados y propuestos; deja constancia si alguno falta o no cambia."
+      placeholder: "Más 9, Súper Más 1 (sin cambio)"
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: "Fuentes (URLs)"
+      description: "Al menos una URL verificable; idealmente dos fuentes independientes que coincidan. No se hace scraping de leidsa.com."
+      placeholder: |
+        https://…
+        https://…
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmaciones
+    attributes:
+      label: "Confirmaciones"
+      options:
+        - label: "Entiendo que el resultado oficial de Leidsa prevalece sobre este proyecto y sobre las fuentes citadas."
+          required: true
+        - label: "Las URLs anteriores muestran exactamente los números correctos propuestos para esa fecha."
+          required: true

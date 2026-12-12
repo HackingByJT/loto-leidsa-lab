@@ -1,0 +1,41 @@
+name: "💡 Propuesta de mejora"
+description: "Una función, gráfica, integración o mejora de documentación nueva."
+title: "[mejora] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        LotoLeidsa Lab es **historia descriptiva, no predicción**: cada
+        sorteo es independiente y 6/6 = 1 en 3.838.380 para cualquier
+        boleto. No se aceptan propuestas de «predicción», «números
+        seguros» ni venta de jugadas; sí nuevas formas honestas de
+        explorar la historia y las probabilidades exactas.
+        Para dudas o ideas abiertas, mejor
+        [Discussions](https://github.com/HackingByJT/loto-leidsa-lab/discussions).
+        *EN: history, not prediction — 6/6 = 1 in 3,838,380 for every
+        ticket. You may write in English.*
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: "¿Qué propones?"
+      description: "Describe la mejora y cómo se vería/usaría."
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: "¿Qué problema resuelve o qué pregunta responde?"
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: "Alternativas consideradas (opcional)"
+  - type: checkboxes
+    id: honestidad
+    attributes:
+      label: "Honestidad estadística"
+      options:
+        - label: "Mi propuesta no afirma predecir números ni mejorar la probabilidad de ganar (6/6 = 1 en 3.838.380 para cualquier boleto)."
+          required: true

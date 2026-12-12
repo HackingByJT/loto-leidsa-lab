@@ -1,0 +1,7 @@
+# LotoLeidsa Lab — historia descriptiva, no predicción (Apache 2.0).
+# History, not prediction. Dudas e ideas abiertas van a Discussions.
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 Discussions — dudas, ideas y conversación"
+    url: "https://github.com/HackingByJT/loto-leidsa-lab/discussions"
+    about: "Pregunta, propón ideas o comenta la estadística histórica. No es un servicio de predicción: 6/6 = 1 en 3.838.380 para cualquier boleto. / Questions and ideas; not a prediction service."
