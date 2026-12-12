@@ -10,6 +10,57 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 > **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
 > boleto. Ninguna versión de este proyecto predice números ganadores.
 
+## [1.7.0] - 2026-12-12
+
+<!-- Esta sección sirve también como notas de la release v1.7.0 en GitHub. -->
+
+### Resumen de la release
+
+LotoLeidsa Lab v1.7.0 **reorganiza la web por pestañas con menú lateral
+desplegable**, para que la página ya no sea una sola columna interminable.
+Mismo contenido, mismos 301 sorteos y mismas cifras: solo cambia la
+navegación. Historia, no predicción: cada sorteo es independiente;
+6/6 = 1 en 3.838.380 para cualquier boleto. *History, not prediction:
+every draw is independent; 6/6 = 1 in 3,838,380 for every ticket.*
+
+- **Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+- **Licencia:** Apache 2.0 (sin cambios).
+
+### Cambiado
+
+- **Navegación por pestañas (v1.7.0):** la web se organiza en 7
+  pestañas — **Inicio** (resumen, cuenta atrás, último sorteo y boleto
+  sugerido), **Mi boleto** (analizador, guardados/comparar y comprobar
+  por fecha), **Estadísticas** (frecuencias, gráficas, detalle por
+  número, pares y Más/Súper Más), **Análisis** (backtests, análisis
+  avanzado y fórmulas), **Herramientas** (calculadora exacta, simulador
+  Monte Carlo y widget embebible), **Sorteos** (buscar por fecha y
+  todos los sorteos) y **Metodología**. Solo se muestra una pestaña a la
+  vez; el aviso de honestidad y el pie quedan siempre visibles.
+- **Menú lateral desplegable:** en escritorio, barra lateral que se
+  colapsa a iconos (preferencia guardada en el navegador); en móvil,
+  botón ☰ que abre un drawer con fondo oscurecido, cierre con ✕, fondo
+  o tecla Esc. Navegación accesible por teclado (flechas/Home/End en la
+  lista de pestañas) y en español e inglés.
+- **Rutas por hash y enlaces profundos:** `#inicio`, `#boleto`,
+  `#estadisticas`, `#analisis`, `#herramientas`, `#sorteos` y
+  `#metodologia` (mismos hashes en ES y EN); atrás/adelante del
+  navegador funciona, la última pestaña se recuerda, `?boleto=…` abre
+  **Mi boleto** y analiza, `?numero=N` abre **Estadísticas** con el
+  detalle, y las anclas antiguas (p. ej. `#analizador`, `#mas-supermas`)
+  siguen llevando a su pestaña. El enlace de compartir boleto ahora
+  termina en `#boleto`.
+- **Sin JavaScript** todo el contenido sigue visible apilado, como
+  antes (mejora progresiva).
+- **PWA:** caché del service worker subida a `lotoleidsa-lab-v1.7.0`.
+
+### Sin cambios
+
+- Los datos (301 sorteos), el análisis, el pipeline de actualización
+  semiautomática, la API/feed, el widget y la licencia Apache 2.0. La
+  calculadora sigue etiquetando el coste como asumiendo RD$50 por
+  boleto; verifica el precio actual.
+
 ## [1.6.0] - 2026-12-11
 
 <!-- Esta sección sirve también como notas de la release v1.6.0 en GitHub. -->

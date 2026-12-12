@@ -16,7 +16,7 @@
 > todas las combinaciones, 3.454.542 boletos × RD$50 = **RD$172.727.100**
 > (asumiendo RD$50 por boleto; verifica el precio actual).
 
-**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.6.0) ·
+**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.7.0) ·
 **Comunidad:** [Discussions](https://github.com/HackingByJT/loto-leidsa-lab/discussions)
 
 **Datos públicos y feed (v1.3.0):**
@@ -56,6 +56,13 @@ Incluye:
   y aviso de honestidad **fijo**, que ningún parámetro puede ocultar.
 - 🌍 **Español e inglés (v1.6.0)** — la web tiene selector ES/EN; el
   disclaimer de honestidad se muestra en ambos idiomas.
+- 🗂️ **Navegación por pestañas (v1.7.0)** — la web se organiza en
+  **Inicio**, **Mi boleto**, **Estadísticas**, **Análisis**,
+  **Herramientas**, **Sorteos** y **Metodología**, con menú lateral
+  desplegable (colapsable a iconos en escritorio, drawer con ☰ en
+  móvil) y rutas por hash (`#inicio`, `#boleto`, `#estadisticas`,
+  `#analisis`, `#herramientas`, `#sorteos`, `#metodologia`). El aviso
+  de honestidad queda siempre visible.
 - 🧠 **Skill para Claude Code y Codex** (`skills/loto-leidsa/SKILL.md`).
 - 🔌 **Plugin de Claude Code** (`.claude-plugin/`).
 - 🐍 **CLI reproducible** (`tools/analyze.py` + `tools/advanced.py`, solo
@@ -261,7 +268,7 @@ Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
 ```text
 loto-leidsa-lab/
 ├── README.md
-├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.6.0)
+├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.7.0)
 ├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
 ├── .github/
