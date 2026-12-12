@@ -1,0 +1,42 @@
+name: CodeQL
+
+# LotoLeidsa Lab v1.8.0: análisis estático de seguridad (JavaScript y
+# Python). Historia descriptiva, no predicción. Licencia Apache 2.0.
+
+on:
+  push:
+    branches: ["project"]
+  pull_request:
+    branches: ["project"]
+  schedule:
+    # Semanal, lunes 05:37 UTC (evitar el minuto 0).
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["javascript-typescript", "python"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

@@ -45,6 +45,8 @@ jobs:
           node --check web/app.js
           node --check web/data.js
           node --check web/sw.js
+          node --check web/boot.js
+          node --check web/widget.js
 
       - name: JSON válido (plugin, marketplace y API estática)
         run: |
@@ -74,3 +76,19 @@ jobs:
 
       - name: Skill duplicada idéntica
         run: diff skills/loto-leidsa/SKILL.md .claude/skills/loto-leidsa/SKILL.md
+
+      # v1.8.0: seguridad (CSP sin inline, security.txt, SECURITY.md).
+      - name: Seguridad web (v1.8.0)
+        run: |
+          grep -q "Content-Security-Policy" web/index.html
+          grep -q "script-src 'self'" web/index.html
+          grep -q "Content-Security-Policy" web/widget.html
+          ! grep -q "<script>" web/index.html
+          ! grep -q "<script>" web/widget.html
+          ! grep -q "<style>" web/widget.html
+          test -f web/.well-known/security.txt
+          grep -q "^Contact:" web/.well-known/security.txt
+          grep -q "^Expires:" web/.well-known/security.txt
+          test -f SECURITY.md
+          test -f .github/workflows/codeql.yml
+          test -f .github/dependabot.yml
