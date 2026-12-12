@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Marketplace del plugin LotoLeidsa Lab v1.6.0: análisis histórico honesto del Loto de Leidsa, con análisis completo de Más y Súper Más, PWA instalable con gráficas y detalle por número, web ES/EN, widget embebible, Discussions, API pública JSON, feed Atom y actualización semiautomática de sorteos con revisión por PR. Estadística descriptiva, no predicción. Licencia Apache 2.0."
+    "description": "Marketplace del plugin LotoLeidsa Lab v1.7.0: análisis histórico honesto del Loto de Leidsa, con análisis completo de Más y Súper Más, PWA instalable con gráficas y detalle por número, web ES/EN, widget embebible, Discussions, API pública JSON, feed Atom y actualización semiautomática de sorteos con revisión por PR. Estadística descriptiva, no predicción. Licencia Apache 2.0."
   },
   "name": "loto-leidsa-lab-marketplace",
   "owner": {
@@ -9,10 +9,10 @@
   },
   "plugins": [
     {
-      "description": "Análisis histórico honesto del Loto de Leidsa (v1.6.0; 301 sorteos, 2024–2026). Frecuencias, atraso, chi-cuadrado, backtest, analizador de boleto, boletos guardados, compartir por URL, widget embebible ES/EN con disclaimer fijo, API JSON + feed Atom y datos actualizados con revisión humana. No predice números: 6/6 = 1 en 3.838.380.",
+      "description": "Análisis histórico honesto del Loto de Leidsa (v1.7.0; 301 sorteos, 2024–2026). Frecuencias, atraso, chi-cuadrado, backtest, analizador de boleto, boletos guardados, compartir por URL, widget embebible ES/EN con disclaimer fijo, API JSON + feed Atom y datos actualizados con revisión humana. No predice números: 6/6 = 1 en 3.838.380.",
       "name": "loto-leidsa-lab",
       "source": "./",
-      "version": "1.6.0"
+      "version": "1.7.0"
     }
   ]
 }
