@@ -272,6 +272,20 @@ estadísticas nuevas: las ventanas móviles son descripción ruidosa del
 pasado reciente y ninguna vista altera la probabilidad futura (15% por
 número; 6/6 = 1 en 3.838.380 por boleto).
 
+## Nota v1.6.0 (presentación y comunidad, sin cifras nuevas)
+
+La v1.6.0 añade un widget embebible con el último sorteo
+(`web/widget.html`, iframe ~360×260, `?lang=es|en`,
+`?theme=auto|light|dark`, aviso de honestidad fijo que ningún parámetro
+oculta), la web en español e inglés, plantillas de issues/PR y enlace a
+Discussions, y SEO básico (`sitemap.xml` con `lastmod` = fecha del
+último sorteo, regenerado por `tools/build_data.py`, y `robots.txt`).
+No introduce sorteos, pruebas ni afirmaciones estadísticas nuevas: las
+cifras de este informe (301 sorteos, χ² = 37,06, p = 0,559) quedan
+igual, y la probabilidad futura sigue siendo 15% por número y
+6/6 = 1 en 3.838.380 por boleto. *History, not prediction: every draw
+is independent; 6/6 = 1 in 3,838,380 for every ticket.*
+
 ## Licencia
 
 Apache 2.0. Copyright 2026 Enmanuel / HackingByJT. Ver `LICENSE`:
