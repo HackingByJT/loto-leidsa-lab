@@ -10,6 +10,64 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 > **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
 > boleto. Ninguna versión de este proyecto predice números ganadores.
 
+## [1.6.0] - 2026-12-11
+
+<!-- Esta sección sirve también como notas de la release v1.6.0 en GitHub. -->
+
+### Resumen de la release
+
+LotoLeidsa Lab v1.6.0 hace el proyecto **embebible, bilingüe y más fácil
+de encontrar y de conversar**: un widget iframe con el último sorteo, la
+web en español e inglés (ES/EN), plantillas de comunidad de GitHub con
+enlace a Discussions y SEO básico (`sitemap.xml` + `robots.txt`), sobre
+los mismos 301 sorteos (3 ene 2024 – 9 dic 2026). No hay cifras
+estadísticas nuevas ni ninguna afirmación nueva. Historia, no
+predicción: cada sorteo es independiente; 6/6 = 1 en 3.838.380 para
+cualquier boleto. *History, not prediction: every draw is independent;
+6/6 = 1 in 3,838,380 for every ticket.*
+
+- **Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+- **Widget:** https://hackingbyjt.github.io/loto-leidsa-lab/widget.html
+- **Licencia:** Apache 2.0 (sin cambios).
+
+### Añadido
+
+- **Widget embebible (`web/widget.html`):** página independiente y
+  compacta (~360×260) para iframe, con el último sorteo (6 números, Más
+  y Súper Más), la fecha del próximo sorteo (miércoles/sábado, 8:55 p. m.
+  hora RD, calculada en el navegador) y enlace al sitio completo.
+  Parámetros `?lang=es|en` (defecto español) y `?theme=auto|light|dark`
+  (defecto automático según el sistema). El aviso de honestidad es
+  **fijo**: ningún parámetro lo oculta ni lo modifica, en ninguno de los
+  dos idiomas. Sin recursos externos salvo `data.js`.
+- **Español e inglés (ES/EN):** selector de idioma en la web y en el
+  widget, con el disclaimer de honestidad en ambos idiomas y las mismas
+  cifras y probabilidades exactas.
+- **Comunidad GitHub:** plantillas de issues (reporte de error, propuesta
+  de mejora y corrección de datos de un sorteo con fecha, números
+  publicados/correctos, Más/Súper Más y fuentes, recordando que el
+  resultado oficial de Leidsa prevalece), plantilla de pull request con
+  checklist (disclaimer ES/EN preservado, sin afirmaciones de
+  predicción, fuentes y validación de datos, tests/CI, Apache 2.0) y
+  enlace a
+  [Discussions](https://github.com/HackingByJT/loto-leidsa-lab/discussions)
+  para dudas e ideas.
+- **SEO:** `web/sitemap.xml` (inicio, widget, API JSON y feed, con
+  `lastmod` = fecha del último sorteo, regenerado de forma determinista
+  por `tools/build_data.py` y cubierto por `--check`) y `web/robots.txt`
+  que permite todo el sitio y enlaza el sitemap. CI valida el sitemap,
+  `robots.txt`, el widget y las plantillas YAML.
+- **PWA:** caché del service worker subida a `lotoleidsa-lab-v1.6.0`, con
+  el widget (y sitemap/robots) precargados; datos/API/feed siguen en
+  stale-while-revalidate.
+
+### Sin cambios
+
+- Los datos (301 sorteos), el análisis, el pipeline de actualización
+  semiautomática, la API/feed y la licencia Apache 2.0. La calculadora
+  sigue etiquetando el coste como asumiendo RD$50 por boleto; verifica el
+  precio actual.
+
 ## [1.5.0] - 2026-12-11
 
 <!-- Esta sección sirve también como notas de la release v1.5.0 en GitHub. -->

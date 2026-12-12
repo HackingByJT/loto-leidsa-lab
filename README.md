@@ -16,7 +16,8 @@
 > todas las combinaciones, 3.454.542 boletos × RD$50 = **RD$172.727.100**
 > (asumiendo RD$50 por boleto; verifica el precio actual).
 
-**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.3.0)
+**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.6.0) ·
+**Comunidad:** [Discussions](https://github.com/HackingByJT/loto-leidsa-lab/discussions)
 
 **Datos públicos y feed (v1.3.0):**
 [sorteos en JSON](https://hackingbyjt.github.io/loto-leidsa-lab/api/draws.json) ·
@@ -49,6 +50,12 @@ Incluye:
   comprobarlos contra una fecha del historial, y **compartir boleto/análisis**
   por URL con vista previa Open Graph o copiando el texto. Sin dependencias
   externas ni build. GitHub Pages.
+- 🧩 **Widget embebible (v1.6.0)** (`web/widget.html`) — último sorteo y
+  próximo sorteo en un iframe de ~360×260, en español o inglés
+  (`?lang=es|en`), tema claro/oscuro/automático (`?theme=auto|light|dark`)
+  y aviso de honestidad **fijo**, que ningún parámetro puede ocultar.
+- 🌍 **Español e inglés (v1.6.0)** — la web tiene selector ES/EN; el
+  disclaimer de honestidad se muestra en ambos idiomas.
 - 🧠 **Skill para Claude Code y Codex** (`skills/loto-leidsa/SKILL.md`).
 - 🔌 **Plugin de Claude Code** (`.claude-plugin/`).
 - 🐍 **CLI reproducible** (`tools/analyze.py` + `tools/advanced.py`, solo
@@ -186,6 +193,45 @@ cd web && python3 -m http.server 8000
 # abre http://localhost:8000
 ```
 
+## Widget embebible (v1.6.0)
+
+Pega este iframe en tu página para mostrar el último sorteo y la fecha del
+próximo (miércoles/sábado, 8:55 p. m. hora RD):
+
+```html
+<iframe src="https://hackingbyjt.github.io/loto-leidsa-lab/widget.html"
+        width="360" height="260" loading="lazy"
+        title="LotoLeidsa Lab — último sorteo del Loto de Leidsa"
+        style="border:0;max-width:100%"></iframe>
+```
+
+Parámetros opcionales: `?lang=en` para inglés (defecto español) y
+`?theme=dark` o `?theme=light` (defecto `auto`, sigue tu sistema), p. ej.
+`widget.html?lang=en&theme=dark`. El aviso «Historia, no predicción: cada
+sorteo es independiente; 6/6 = 1 en 3.838.380 para cualquier boleto»
+("History, not prediction: every draw is independent; 6/6 = 1 in
+3,838,380 for every ticket") es **fijo**: forma parte del widget y ningún
+parámetro lo oculta ni lo modifica. Licencia Apache 2.0.
+
+## Idioma ES/EN (v1.6.0)
+
+La web y el widget están en español e inglés: usa el selector ES/EN de la
+web o el parámetro `?lang=es|en` del widget. Las cifras, probabilidades y
+el disclaimer son los mismos en ambos idiomas; historia, no predicción.
+
+## Comunidad y SEO (v1.6.0)
+
+- **Discussions:** dudas, ideas y conversación en
+  https://github.com/HackingByJT/loto-leidsa-lab/discussions
+- **Issues con plantillas:** reporte de error, propuesta de mejora y
+  corrección de datos de un sorteo (con fuentes; el resultado oficial de
+  Leidsa prevalece), más plantilla de pull request con el checklist de
+  honestidad.
+- **SEO:** `sitemap.xml` (regenerado por `tools/build_data.py` con
+  `lastmod` = fecha del último sorteo) y `robots.txt` en la raíz del
+  sitio: https://hackingbyjt.github.io/loto-leidsa-lab/sitemap.xml ·
+  https://hackingbyjt.github.io/loto-leidsa-lab/robots.txt
+
 ## Cómo usar la skill (Claude Code y Codex)
 
 La skill está en `skills/loto-leidsa/SKILL.md`.
@@ -205,7 +251,7 @@ python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 python3 tools/advanced.py   # 10 pruebas avanzadas, ~25 s
 python3 tools/mas_supermas.py   # análisis completo Más y Súper Más (v1.4.0)
 python3 tools/fetch_latest.py --dry-run   # busca/valida el último sorteo, sin escribir
-python3 tools/build_data.py              # regenera web/data.js, web/api/*.json y web/feed.xml
+python3 tools/build_data.py              # regenera web/data.js, web/api/*.json, web/feed.xml y web/sitemap.xml
 ```
 
 Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
@@ -215,13 +261,16 @@ Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
 ```text
 loto-leidsa-lab/
 ├── README.md
-├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.5.0)
+├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.6.0)
 ├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
-├── .github/workflows/
-│   ├── pages.yml              Despliegue a GitHub Pages
-│   ├── ci.yml                 Integración continua (v1.3.0)
-│   └── update-draws.yml       Actualización semiautomática vía PR (v1.3.0)
+├── .github/
+│   ├── ISSUE_TEMPLATE/        Plantillas de issues (v1.6.0)
+│   ├── PULL_REQUEST_TEMPLATE.md  Checklist de PR (v1.6.0)
+│   └── workflows/
+│       ├── pages.yml          Despliegue a GitHub Pages
+│       ├── ci.yml             Integración continua (v1.3.0)
+│       └── update-draws.yml   Actualización semiautomática vía PR (v1.3.0)
 ├── assets/
 │   ├── banner.svg / banner.png   Banner del proyecto (1280×640)
 │   ├── logo.svg
@@ -237,6 +286,9 @@ loto-leidsa-lab/
 │   ├── api/
 │   │   ├── draws.json         API pública: todos los sorteos (v1.3.0)
 │   │   └── stats.json         API pública: estadísticas descriptivas (v1.3.0)
+│   ├── widget.html            Widget embebible ES/EN (v1.6.0)
+│   ├── sitemap.xml            Sitemap SEO, lastmod = último sorteo (v1.6.0)
+│   ├── robots.txt             Robots + enlace al sitemap (v1.6.0)
 │   ├── feed.xml               Feed Atom de últimos resultados (v1.3.0)
 │   └── assets/                Banner (banner.png/banner.svg), logo y favicon
 ├── skills/loto-leidsa/SKILL.md
