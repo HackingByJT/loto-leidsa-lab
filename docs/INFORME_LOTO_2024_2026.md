@@ -157,7 +157,7 @@ preciso no hace el próximo sorteo más predecible: 6/6 = 0,000026% por boleto.
 
 La web añade además una **calculadora de probabilidad exacta**
 (P = n/3.838.380 con n boletos distintos; 90% exige 3.454.542 boletos,
-RD$172.727.100, asumiendo RD$50 por boleto; verifica el precio actual), un **simulador Monte Carlo** en el navegador (10.000
+RD$172.727.100 al precio base de RD$50 por jugada; ver nota de precios v1.8.0), un **simulador Monte Carlo** en el navegador (10.000
 sorteos jugando el boleto sugerido; media esperada 0,90 aciertos) y una
 **sección de fórmulas** con los números puestos.
 
@@ -195,9 +195,9 @@ estadística histórica descriptiva, no predicción (6/6 = 1 en 3.838.380).
   fecha concreta del historial. Comprobación histórica, no predicción.
 - **CHANGELOG y badges** en el README; historial completo en
   `../CHANGELOG.md`.
-- La calculadora de probabilidad exacta etiqueta su coste como
-  asumiendo RD$50 por boleto; verifica el precio actual (precio no
-  verificado; la probabilidad no depende del precio).
+- La calculadora de probabilidad exacta usa el boleto base de RD$50
+  (precios oficiales verificados en v1.8.0, ver abajo; la probabilidad
+  no depende del precio).
 
 Cuando el pipeline añada sorteos nuevos, las cifras narrativas de este
 informe (frecuencias, χ², backtests, atrasos) deben refrescarse
@@ -235,9 +235,20 @@ ambos 1/180 = 0,556%. Combinadas con el premio mayor: 6/6+Más = 1 en
 (0,00000174%); 6/6+ambos = 1 en 690.908.400 (0,000000145%). Al menos 3
 principales + Más ≈ 1 en 359 (0,2785%); + ambos ≈ 1 en 5.385 (0,0186%).
 La web (sección «Más y Súper Más»), el boleto sugerido, el analizador y
-`api/stats.json` incluyen estos datos desde v1.4.0. El coste se sigue
-etiquetando como asumiendo RD$50 por boleto; verifica el precio actual
-(no se afirman precios de Más/Súper Más).
+`api/stats.json` incluyen estos datos desde v1.4.0.
+
+**Nota v1.8.0 — precios y categorías de premio verificados.** La ficha
+oficial de Leidsa (leidsa.com/play/draw/leidsa-loto, consultada el
+2026-12-12) publica precios por jugada Loto RD$50, Más RD$100 y Súper
+Más RD$200, ganancia con 6/5/4/3 aciertos, acumulado repartido entre
+boletos con 6, premio mayor del Más repartido entre 6+1 y premio mayor
+del Súper Más repartido entre 6+1+1. Las guías secundarias describen
+19 formas de ganar (solo Loto 6/5/4/3; Más añade 6+1…3+1; Súper Más
+añade 6+0+1…3+0+1 y 6+1+1…0+1+1), que la pestaña Premios de la web
+lista con probabilidad exacta por patrón. Los **montos** no están en
+la ficha oficial y las fuentes secundarias se contradicen (dividendos
+variables para 3/4 aciertos), así que no se presenta ningún monto como
+oficial ni se calcula valor esperado.
 
 ## Fuentes, discrepancias y limitaciones
 
