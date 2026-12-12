@@ -132,6 +132,6 @@ hay que refrescarlas con `analyze.py`/`advanced.py` (ver
 
 Estadística histórica descriptiva, no predicción. 6/6 = 1 en 3.838.380
 (0,000026%) por boleto, igual para cualquier boleto. La calculadora de
-probabilidad exacta de la web muestra su coste asumiendo RD$50 por
-boleto; verifica el precio actual.
+probabilidad exacta de la web usa los precios oficiales por jugada
+(Loto RD$50, Más RD$100, Súper Más RD$200; ficha de Leidsa, 2026-12-12).
 Licencia Apache 2.0 (ver `../LICENSE`).
