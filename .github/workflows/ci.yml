@@ -57,5 +57,20 @@ jobs:
       - name: Feed Atom bien formado
         run: python -c "import xml.etree.ElementTree as ET; ET.parse('web/feed.xml')"
 
+      # v1.6.0: widget embebible, SEO y plantillas de comunidad.
+      - name: Widget, sitemap y robots (v1.6.0)
+        run: |
+          test -f web/widget.html
+          test -f web/robots.txt
+          grep -q "Sitemap: https://hackingbyjt.github.io/loto-leidsa-lab/sitemap.xml" web/robots.txt
+          grep -q "Historia, no predicción" web/widget.html
+          grep -q "History, not prediction" web/widget.html
+          python -c "import xml.etree.ElementTree as ET; ET.parse('web/sitemap.xml')"
+
+      - name: Plantillas de issues YAML válidas (v1.6.0)
+        run: |
+          ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml"].sort.each { |f| YAML.load_file(f); puts "OK #{f}" }'
+          test -f .github/PULL_REQUEST_TEMPLATE.md
+
       - name: Skill duplicada idéntica
         run: diff skills/loto-leidsa/SKILL.md .claude/skills/loto-leidsa/SKILL.md
