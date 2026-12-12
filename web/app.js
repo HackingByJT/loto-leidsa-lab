@@ -55,7 +55,6 @@
   "({nums} — 6/6 = 0,000026%, igual que cualquier boleto)": "({nums} — 6/6 = 0.000026%, the same as any ticket)",
   "({veces} veces)": "({veces} times)",
   "). Hacer el análisis más preciso": "). Making the analysis more precise",
-  "). No asumimos aquí ningún precio para jugar con Más o Súper Más; el costo de arriba sigue asumiendo RD$50 por boleto y debes verificar el precio actual.": "). We assume no price here for playing with Más or Súper Más; the cost above still assumes RD$50 per ticket and you should check the current price.",
   "). Sin sorteo en el dataset:": "). No draw in the dataset:",
   "); chi-cuadrado de uniformidad con 11 y 14 grados de libertad, respectivamente (ver": "); chi-square uniformity test with 11 and 14 degrees of freedom, respectively (see",
   ", calculada desde los sorteos del dataset.": ", computed from the draws in the dataset.",
@@ -165,7 +164,7 @@
   "Compatible con el azar: un sorteo no “hereda” números del anterior.": "Consistent with chance: a draw does not “inherit” numbers from the previous one.",
   "Comprobar": "Check",
   "Con": "With",
-  "Con <strong>{n}</strong> boleto(s) distinto(s): probabilidad de pegar los 6 = <strong>{pct}</strong> (1 en {unoEn}), costo <strong>RD${costo}</strong>. Es la misma probabilidad por boleto para cualquier combinación: solo sube comprando más combinaciones distintas. (Costo asumiendo RD$50 por boleto; verifica el precio actual.)": "With <strong>{n}</strong> distinct ticket(s): probability of matching all 6 = <strong>{pct}</strong> (1 in {unoEn}), cost <strong>RD${costo}</strong>. It is the same probability per ticket for any combination: it only goes up by buying more distinct combinations. (Cost assumes RD$50 per ticket; check the current price.)",
+  "Con <strong>{n}</strong> boleto(s) distinto(s): probabilidad de pegar los 6 = <strong>{pct}</strong> (1 en {unoEn}), costo <strong>RD${costo}</strong>. Es la misma probabilidad por boleto para cualquier combinación: solo sube comprando más combinaciones distintas. (Boleto base de RD$50; con Más RD$100 y con Súper Más RD$200 por jugada, ficha oficial de Leidsa.)": "With <strong>{n}</strong> distinct ticket(s): probability of matching all 6 = <strong>{pct}</strong> (1 in {unoEn}), cost <strong>RD${costo}</strong>. It is the same probability per ticket for any combination: it only goes up by buying more distinct combinations. (RD$50 base ticket; with Más RD$100 and with Súper Más RD$200 per play, Leidsa's official game page.)",
   "Con Más y/o Súper Más, el denominador exacto crece: 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700 y 6/6+ambos = 1 en 690.908.400 (ver": "With Más and/or Súper Más, the exact denominator grows: 6/6+Más = 1 in 46,060,560, 6/6+Súper Más = 1 in 57,575,700, and 6/6+both = 1 in 690,908,400 (see",
   "Contracción bayesiana": "Bayesian shrinkage",
   "Copia el texto del cuadro que se abrió.": "Copy the text from the box that opened.",
@@ -174,7 +173,6 @@
   "Copiar código del widget": "Copy widget code",
   "Corrección de Bonferroni:": "Bonferroni correction:",
   "Costo": "Cost",
-  "Costos asumiendo RD$50 por boleto; verifica el precio actual antes de comprar.": "Costs assume RD$50 per ticket; check the current price before buying.",
   "Código HTML del widget embebible": "HTML code for the embeddable widget",
   "Código para copiar:": "Code to copy:",
   "Código y datos en GitHub — HackingByJT/loto-leidsa-lab": "Code and data on GitHub — HackingByJT/loto-leidsa-lab",
@@ -292,7 +290,7 @@
   "Número de boletos distintos:": "Number of distinct tickets:",
   "Número {n}: {label}. Ver detalle": "Number {n}: {label}. View detail",
   "Números": "Numbers",
-  "P = n / 3.838.380. Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100 (asumiendo RD$50 por boleto; verifica el precio actual).": "P = n / 3,838,380. For 90%: n = 0.90 × 3,838,380 = 3,454,542 tickets × RD$50 = RD$172,727,100 (assuming RD$50 per ticket; check the current price).",
+  "P = n / 3.838.380. Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100 (boleto base; con Más la jugada es RD$100 y con Súper Más RD$200, según la ficha oficial de Leidsa consultada el 2026-12-12).": "P = n / 3,838,380. For 90%: n = 0.90 × 3,838,380 = 3,454,542 tickets × RD$50 = RD$172,727,100 (base ticket; with Más a play is RD$100 and with Súper Más RD$200, according to Leidsa's official game page checked on 2026-12-12).",
   "P(6/6+Más) = 1/(3.838.380 × 12) = 1 en": "P(6/6+Más) = 1/(3,838,380 × 12) = 1 in",
   "P(Más) = 1/12 = 8,333% · P(Súper Más) = 1/15 = 6,667% · P(ambos) = 1/12 × 1/15 = 1/180 = 0,556%, igual para cualquier valor elegido.": "P(Más) = 1/12 = 8.333% · P(Súper Más) = 1/15 = 6.667% · P(both) = 1/12 × 1/15 = 1/180 = 0.556%, the same for any chosen value.",
   "P(k) = C(6,k)·C(34,6−k) / C(40,6). Para k = 6: 1/3.838.380 = 0,000026%.": "P(k) = C(6,k)·C(34,6−k) / C(40,6). For k = 6: 1/3,838,380 = 0.000026%.",
@@ -401,7 +399,6 @@
   "· Licencia Apache 2.0.": "· Apache 2.0 license.",
   "· P(6/6+Súper Más) = 1/(3.838.380 × 15) = 1 en": "· P(6/6+Súper Más) = 1/(3,838,380 × 15) = 1 in",
   "· P(6/6+ambos) = 1/(3.838.380 × 180) = 1 en": "· P(6/6+both) = 1/(3,838,380 × 180) = 1 in",
-  "¿Cuántos boletos para una probabilidad dada? (asumiendo RD$50 por boleto; verifica el precio actual)": "How many tickets for a given probability? (assuming RD$50 per ticket; check the current price)",
   "Última vez": "Last time",
   "Último sorteo del dataset: calculando…": "Latest draw in the dataset: calculating…",
   "Último sorteo del dataset: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.": "Latest draw in the dataset: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.",
@@ -462,7 +459,102 @@
   "Expandir menú lateral": "Expand side menu",
   "Abrir menú": "Open menu",
   "Cerrar menú": "Close menu",
-  "⚠️ Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.": "⚠️ History, not a forecast: 6/6 = 1 in 3,838,380 for any ticket."
+  "⚠️ Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.": "⚠️ History, not a forecast: 6/6 = 1 in 3,838,380 for any ticket.",
+  "Premios": "Prizes",
+  "🏆 Categorías de premio y probabilidad exacta": "🏆 Prize categories and exact probability",
+  "Precios por jugada según la ficha oficial de Leidsa (consultada el 2026-12-12): Loto RD$50, Más RD$100 y Súper Más RD$200. Se gana con 6, 5, 4 o 3 aciertos de los 40 números; el Más y el Súper Más añaden las formas de ganar de la tabla.": "Prices per play according to Leidsa's official game page (checked on 2026-12-12): Loto RD$50, Más RD$100 and Súper Más RD$200. You win with 6, 5, 4 or 3 matches out of the 40 numbers; Más and Súper Más add the winning forms in the table.",
+  "Los montos de premio no están publicados en la ficha oficial y los dividendos de 3 y 4 aciertos son variables según el sorteo, así que aquí no se promete ningún monto: verifica el monto vigente con Leidsa en el punto de venta o en los resultados oficiales. La probabilidad de cada categoría es exacta y es la misma para cualquier boleto.": "Prize amounts are not published on the official game page and the dividends for 3 and 4 matches vary by draw, so no amount is promised here: check the current amount with Leidsa at the point of sale or in the official results. Each category's probability is exact and the same for any ticket.",
+  "Ficha oficial del Loto de Leidsa (leidsa.com)": "Official Leidsa Loto game page (leidsa.com)",
+  "La probabilidad de cada fila es la del patrón exacto de aciertos (por ejemplo, 3+0+1 significa exactamente 3 números, sin acertar el Más y acertando el Súper Más). Historia, no pronóstico: ninguna categoría es más probable por lo que salió antes.": "Each row's probability is for the exact match pattern (for example, 3+0+1 means exactly 3 numbers, missing the Más and matching the Súper Más). History, not a forecast: no category is more likely because of what came up before.",
+  "🎫 Comprobar si mi boleto ganó": "🎫 Check whether my ticket won",
+  "Digita tu boleto, elige la modalidad que jugaste y el sorteo, y te decimos qué categoría de premio alcanzaste. Todo se calcula en tu navegador; ningún dato sale de aquí.": "Enter your ticket, choose the modality you played and the draw, and we will tell you which prize category you reached. Everything is computed in your browser; no data leaves it.",
+  "Modalidad jugada:": "Modality played:",
+  "Modalidad jugada": "Modality played",
+  "Solo Loto (RD$50)": "Loto only (RD$50)",
+  "Con Más (RD$100)": "With Más (RD$100)",
+  "Con Súper Más (RD$200)": "With Súper Más (RD$200)",
+  "Usar mi boleto del analizador": "Use my ticket from the analyzer",
+  "Tu Más (1–12):": "Your Más (1–12):",
+  "Tu Más, de 1 a 12": "Your Más, from 1 to 12",
+  "Tu Súper Más (1–15):": "Your Súper Más (1–15):",
+  "Tu Súper Más, de 1 a 15": "Your Súper Más, from 1 to 15",
+  "Origen de los números ganadores": "Source of the winning numbers",
+  "Sorteo del historial": "Draw from the history",
+  "Digitar números ganadores": "Enter winning numbers",
+  "Fecha del sorteo:": "Draw date:",
+  "Fecha del sorteo contra el que comprobar el premio": "Draw date to check the prize against",
+  "Números ganadores del sorteo:": "Winning numbers of the draw:",
+  "Más ganador (1–12):": "Winning Más (1–12):",
+  "Más ganador, de 1 a 12": "Winning Más, from 1 to 12",
+  "Súper Más ganador (1–15):": "Winning Súper Más (1–15):",
+  "Súper Más ganador, de 1 a 15": "Winning Súper Más, from 1 to 15",
+  "Comprobar premio": "Check prize",
+  "💾 Tus boletos guardados contra el último sorteo": "💾 Your saved tickets against the latest draw",
+  "La modalidad de cada boleto guardado se deduce de sus extras: con Súper Más se comprueba como Súper Más, solo con Más como Más y sin extras como solo Loto.": "Each saved ticket's modality is inferred from its extras: with Súper Más it is checked as Súper Más, with only Más as Más, and with no extras as Loto only.",
+  "Precios por jugada según la ficha oficial de Leidsa (consultada el 2026-12-12): Loto RD$50, Más RD$100, Súper Más RD$200. Los costos de esta calculadora usan el boleto base de RD$50.": "Prices per play according to Leidsa's official game page (checked on 2026-12-12): Loto RD$50, Más RD$100, Súper Más RD$200. This calculator's costs use the RD$50 base ticket.",
+  "). El costo de arriba es del boleto base (solo Loto, RD$50 por jugada); con Más la jugada cuesta RD$100 y con Súper Más RD$200, según la ficha oficial de Leidsa (consultada el 2026-12-12).": "). The cost above is for the base ticket (Loto only, RD$50 per play); with Más a play costs RD$100 and with Súper Más RD$200, according to Leidsa's official game page (checked on 2026-12-12).",
+  "¿Cuántos boletos para una probabilidad dada? (boleto base de RD$50, ficha oficial de Leidsa)": "How many tickets for a given probability? (RD$50 base ticket, Leidsa's official game page)",
+  "P = n / 3.838.380. Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100 (boleto base; con Más la jugada es RD$100 y con Súper Más RD$200, según la ficha oficial de Leidsa consultada el 2026-12-12).": "P = n / 3,838,380. For 90%: n = 0.90 × 3,838,380 = 3,454,542 tickets × RD$50 = RD$172,727,100 (base ticket; with Más a play is RD$100 and with Súper Más RD$200, according to Leidsa's official game page checked on 2026-12-12).",
+  "Con <strong>{n}</strong> boleto(s) distinto(s): probabilidad de pegar los 6 = <strong>{pct}</strong> (1 en {unoEn}), costo <strong>RD${costo}</strong>. Es la misma probabilidad por boleto para cualquier combinación: solo sube comprando más combinaciones distintas. (Boleto base de RD$50; con Más RD$100 y con Súper Más RD$200 por jugada, ficha oficial de Leidsa.)": "With <strong>{n}</strong> distinct ticket(s): probability of matching all 6 = <strong>{pct}</strong> (1 in {unoEn}), cost <strong>RD${costo}</strong>. It is the same probability per ticket for any combination: it only goes up by buying more distinct combinations. (RD$50 base ticket; with Más RD$100 and with Súper Más RD$200 per play, Leidsa's official game page.)",
+  "Solo Loto — RD$50 por jugada": "Loto only — RD$50 per play",
+  "Con Más — RD$100 por jugada": "With Más — RD$100 per play",
+  "Con Súper Más — RD$200 por jugada": "With Súper Más — RD$200 per play",
+  "Categoría": "Category",
+  "Probabilidad exacta": "Exact probability",
+  "Tipo de premio": "Prize type",
+  "Acumulado que se reparte entre los boletos con 6 aciertos": "Jackpot split among tickets with 6 matches",
+  "Premio mayor del Más, que se reparte entre los boletos con 6+1": "Más top prize, split among tickets with 6+1",
+  "Premio mayor del Súper Más, que se reparte entre los boletos con 6+1+1": "Súper Más top prize, split among tickets with 6+1+1",
+  "Dividendo variable según el sorteo; monto no publicado en la ficha oficial, verifica el vigente con Leidsa": "Variable dividend depending on the draw; amount not published on the official game page, check the current one with Leidsa",
+  "{h} números": "{h} numbers",
+  "{h} números + Más": "{h} numbers + Más",
+  "{h} números + Súper Más (sin el Más)": "{h} numbers + Súper Más (without the Más)",
+  "{h} números + Más + Súper Más": "{h} numbers + Más + Súper Más",
+  "1 en {den}": "1 in {den}",
+  "Sin premio": "No prize",
+  "sin premio": "no prize",
+  "🏆 ¡Categoría de premio alcanzada: {categoria}!": "🏆 Prize category reached: {categoria}!",
+  "Sin premio en esta modalidad.": "No prize in this modality.",
+  "Aciertos: {hits} de 6 números{mas}{supermas}.": "Matches: {hits} of 6 numbers{mas}{supermas}.",
+  " · Más {resultado}": " · Más {resultado}",
+  " · Súper Más {resultado}": " · Súper Más {resultado}",
+  "acertado ✅": "matched ✅",
+  "sin acertar": "missed",
+  "Probabilidad exacta de este patrón de aciertos: 1 en {den} ({pct}), igual para cualquier boleto.": "Exact probability of this match pattern: 1 in {den} ({pct}), the same for any ticket.",
+  "La categoría siguiente habría sido {categoria} (1 en {den}).": "The next category up would have been {categoria} (1 in {den}).",
+  "La categoría de premio más baja en tu modalidad es {categoria} (1 en {den}).": "The lowest prize category in your modality is {categoria} (1 in {den}).",
+  "Es la categoría más alta de tu modalidad.": "It is the highest category in your modality.",
+  "Recuerda: los montos no están publicados en la ficha oficial; verifica el monto vigente y cobra solo por los canales oficiales de Leidsa.": "Remember: amounts are not published on the official game page; check the current amount and claim only through Leidsa's official channels.",
+  "Sorteo comprobado: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.": "Draw checked: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.",
+  "Números ganadores digitados: {nums} · Más {mas} · Súper Más {supermas}.": "Winning numbers entered: {nums} · Más {mas} · Súper Más {supermas}.",
+  "Para la modalidad con Más debes digitar tu Más (1–12).": "For the Más modality you must enter your Más (1–12).",
+  "Para la modalidad con Súper Más debes digitar tu Más (1–12) y tu Súper Más (1–15).": "For the Súper Más modality you must enter your Más (1–12) and your Súper Más (1–15).",
+  "Digita también el Más ganador (1–12).": "Also enter the winning Más (1–12).",
+  "Digita también el Más ganador (1–12) y el Súper Más ganador (1–15).": "Also enter the winning Más (1–12) and winning Súper Más (1–15).",
+  "Ese sorteo no tiene Más registrado en el dataset, así que no se puede comprobar la modalidad con Más/Súper Más; elige otra fecha o digita los números ganadores.": "That draw has no Más recorded in the dataset, so the Más/Súper Más modality cannot be checked; choose another date or enter the winning numbers.",
+  "Los números ganadores deben ser 6 enteros distintos entre 1 y 40.": "The winning numbers must be 6 distinct integers between 1 and 40.",
+  "Último sorteo: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.": "Latest draw: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.",
+  "Todavía no has guardado ningún boleto. Guárdalos en la pestaña Mi boleto.": "You have not saved any ticket yet. Save them in the My ticket tab.",
+  "Modalidad": "Modality",
+  "Aciertos": "Matches",
+  "Resultado": "Result",
+  "solo Loto": "Loto only",
+  "con Más": "with Más",
+  "con Súper Más": "with Súper Más",
+  "Boleto del analizador copiado aquí. Elige la modalidad y comprueba.": "Ticket from the analyzer copied here. Choose the modality and check.",
+  "Completa primero tu boleto en el analizador (6 números distintos del 1 al 40).": "First complete your ticket in the analyzer (6 distinct numbers from 1 to 40).",
+  "Número 1 de tu boleto": "Number 1 of your ticket",
+  "Número ganador 1": "Winning number 1",
+  "Número 2 de tu boleto": "Number 2 of your ticket",
+  "Número ganador 2": "Winning number 2",
+  "Número 3 de tu boleto": "Number 3 of your ticket",
+  "Número ganador 3": "Winning number 3",
+  "Número 4 de tu boleto": "Number 4 of your ticket",
+  "Número ganador 4": "Winning number 4",
+  "Número 5 de tu boleto": "Number 5 of your ticket",
+  "Número ganador 5": "Winning number 5",
+  "Número 6 de tu boleto": "Number 6 of your ticket",
+  "Número ganador 6": "Winning number 6",
 };
   function t(key, params) {
     var str = (currentLang === 'en' && EN[key]) ? EN[key] : key;
@@ -582,6 +674,18 @@
       var cls = hits && hits.indexOf(x) >= 0 ? 'ball hit' : 'ball';
       return '<span class="' + cls + '">' + x + '</span>';
     }).join('');
+  }
+
+  // CSP style-src 'self': los anchos/colores dinámicos se aplican por CSSOM
+  // (el.style), no con atributos style= en el HTML generado.
+  function applyBarStyles(scope) {
+    if (!scope || !scope.querySelectorAll) return;
+    scope.querySelectorAll('[data-w]').forEach(function (node) {
+      node.style.width = node.getAttribute('data-w') + 'px';
+    });
+    scope.querySelectorAll('[data-bg]').forEach(function (node) {
+      node.style.background = node.getAttribute('data-bg');
+    });
   }
   function escapeHtml(t) {
     return String(t).replace(/[&<>"']/g, function (c) {
@@ -871,9 +975,10 @@
           var tag = hot.indexOf(s.n) >= 0 ? ' 🔥' : (cold.indexOf(s.n) >= 0 ? ' ❄️' : '');
           return '<tr' + rowCls + '><td><strong>' + s.n + '</strong>' + tag + '</td><td>' +
             s.veces + '</td><td>' + fmtDec(s.pct, 1) + '%</td><td>' + s.ultima + '</td><td>' +
-            s.atraso + '</td><td><span class="bar ' + cls + '" style="width:' +
-            Math.round(s.veces / maxF * 100) + 'px"></span></td></tr>';
+            s.atraso + '</td><td><span class="bar ' + cls + '" data-w="' +
+            Math.round(s.veces / maxF * 100) + '"></span></td></tr>';
         }).join('');
+        applyBarStyles(tabla);
       }
     }
     renderExtra(masStats, 'mas-resumen', 'tabla-mas', 'Más', 'mas');
@@ -1365,6 +1470,7 @@
           s.mejorCoincidencia + '</td><td>' + fmtDec(0.90, 2) + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
       t('<p class="small">Todos tienen la misma probabilidad exacta: 6/6 = 1 en 3.838.380; cualquier Más vale 1/12 y cualquier Súper Más 1/15. Las diferencias de la tabla son solo historia.</p>');
+    if (typeof renderPremiosGuardados === 'function' && typeof PRIZE_ORDER !== 'undefined' && PRIZE_ORDER) renderPremiosGuardados();
   }
   if (el('guardar-boleto')) {
     el('guardar-boleto').addEventListener('click', function () {
@@ -1513,7 +1619,7 @@
     var res = multiTicketProbability(n);
     el('resultado-calculadora').innerHTML = res.error
       ? '<p class="error">⚠️ ' + res.error + '</p>'
-      : '<p>' + t('Con <strong>{n}</strong> boleto(s) distinto(s): probabilidad de pegar los 6 = <strong>{pct}</strong> (1 en {unoEn}), costo <strong>RD${costo}</strong>. Es la misma probabilidad por boleto para cualquier combinación: solo sube comprando más combinaciones distintas. (Costo asumiendo RD$50 por boleto; verifica el precio actual.)',
+      : '<p>' + t('Con <strong>{n}</strong> boleto(s) distinto(s): probabilidad de pegar los 6 = <strong>{pct}</strong> (1 en {unoEn}), costo <strong>RD${costo}</strong>. Es la misma probabilidad por boleto para cualquier combinación: solo sube comprando más combinaciones distintas. (Boleto base de RD$50; con Más RD$100 y con Súper Más RD$200 por jugada, ficha oficial de Leidsa.)',
           { n: fmtInt(res.boletos), pct: fmtPct(res.probabilidadPct),
             unoEn: fmtInt(res.unoEn), costo: fmtInt(res.costo) }) + '</p>';
   }
@@ -1591,9 +1697,10 @@
         '" aria-label="' + t('Ver detalle del número {n}', { n: x.n }) + '">' + x.n +
         '</button></td><td>' + x.veces + '</td><td>' +
         fmtDec(x.pct, 1) + '%</td><td>' + (x.desv >= 0 ? '+' : '') + fmtDec(x.desv, 1) +
-        '</td><td>' + x.ultima + '</td><td>' + x.atraso + '</td><td><span class="bar" style="width:' +
-        w + 'px"></span></td></tr>';
+        '</td><td>' + x.ultima + '</td><td>' + x.atraso + '</td><td><span class="bar" data-w="' +
+        w + '"></span></td></tr>';
     }).join('');
+    applyBarStyles(el('tabla-frecuencia'));
   }
   renderFreqTable();
 
@@ -1841,11 +1948,12 @@
         : t('{veces} veces', { veces: d.veces });
       return '<button type="button" class="heat-cell' +
         (d.n === selectedNumber ? ' selected' : '') + '" data-numero="' + d.n +
-        '" style="background:' + heatColor(intensity, heatmapMode) +
+        '" data-bg="' + heatColor(intensity, heatmapMode) +
         '" aria-label="' + t('Número {n}: {label}. Ver detalle',
           { n: d.n, label: label }) + '">' +
         d.n + '<small>' + d.valor + '</small></button>';
     }).join('');
+    applyBarStyles(box);
     var bf = el('heatmap-frecuencia'), ba = el('heatmap-atraso');
     if (bf) bf.setAttribute('aria-pressed', heatmapMode === 'frecuencia' ? 'true' : 'false');
     if (ba) ba.setAttribute('aria-pressed', heatmapMode === 'atraso' ? 'true' : 'false');
@@ -1982,7 +2090,7 @@
         fmtDec(f.pctHistorico, 1) + '%</td><td>' +
         t('{diff} pp', { diff: (f.diferencia >= 0 ? '+' : '') + fmtDec(f.diferencia, 1) }) +
         ' <span class="rolling-bar' + (f.diferencia < 0 ? ' down' : '') +
-        '" style="width:' + wpx.toFixed(0) + 'px"></span></td></tr>';
+        '" data-w="' + wpx.toFixed(0) + '"></span></td></tr>';
     };
     var head = '<div class="table-wrap"><table><thead><tr><th>' + t('Número') +
       '</th><th>' + t('En ventana') + '</th><th>' + t('Histórico') + '</th><th>' +
@@ -1993,6 +2101,7 @@
       head + r.suben.map(row).join('') + '</tbody></table></div></div>' +
       '<div><h4>' + t('Más por debajo de su histórico (últimos {n})', { n: r.ventana }) +
       '</h4>' + head + r.bajan.map(row).join('') + '</tbody></table></div></div></div>';
+    applyBarStyles(box);
     var b30 = el('ventana-30'), b90 = el('ventana-90');
     if (b30) b30.setAttribute('aria-pressed', rollingWindow === 30 ? 'true' : 'false');
     if (b90) b90.setAttribute('aria-pressed', rollingWindow === 90 ? 'true' : 'false');
@@ -2057,6 +2166,345 @@
   // Al alternar idioma se re-renderiza todo lo dinámico conservando el estado:
   // inputs del analizador, resultado, guardados, número seleccionado, modo del
   // mapa de calor, ventana móvil, tema y demás resultados ya mostrados.
+
+  // ---------- v1.8.0: Premios (categorías + comprobador) ----------
+  // Precios y formas de ganar según la ficha oficial de Leidsa
+  // (leidsa.com/play/draw/leidsa-loto, consultada el 2026-12-12):
+  // Loto RD$50, Más RD$100, Súper Más RD$200 por jugada; se gana con
+  // 6/5/4/3 aciertos y el Más/Súper Más añade formas (19 en total).
+  // Los MONTOS no están en la ficha oficial (dividendos variables):
+  // aquí solo se muestran categorías y probabilidades exactas, nunca
+  // montos como oficiales o garantizados. Historia, no pronóstico.
+  function prizePatternProb(h, masHit, supermasHit) {
+    // masHit/supermasHit: true, false o null (no aplica en la modalidad).
+    var p = probabilities()[h] / 100; // hipergeométrica exacta
+    if (masHit === true) p *= 1 / 12;
+    else if (masHit === false) p *= 11 / 12;
+    if (supermasHit === true) p *= 1 / 15;
+    else if (supermasHit === false) p *= 14 / 15;
+    return p;
+  }
+  function prizeCategories() {
+    var cats = [];
+    var add = function (modalidad, h, mas, supermas, tipo) {
+      var etiqueta = String(h) +
+        (mas === null ? '' : '+' + (mas ? 1 : 0)) +
+        (supermas === null ? '' : '+' + (supermas ? 1 : 0));
+      cats.push({ modalidad: modalidad, etiqueta: etiqueta, h: h,
+        mas: mas, supermas: supermas, tipo: tipo,
+        probabilidad: prizePatternProb(h, mas, supermas) });
+    };
+    var DIV = 'Dividendo variable según el sorteo; monto no publicado en la ficha oficial, verifica el vigente con Leidsa';
+    [6, 5, 4, 3].forEach(function (h) {
+      add('loto', h, null, null, h === 6
+        ? 'Acumulado que se reparte entre los boletos con 6 aciertos' : DIV);
+    });
+    [6, 5, 4, 3].forEach(function (h) {
+      add('mas', h, true, null, h === 6
+        ? 'Premio mayor del Más, que se reparte entre los boletos con 6+1' : DIV);
+    });
+    [6, 5, 4, 3].forEach(function (h) { add('supermas', h, false, true, DIV); });
+    [6, 5, 4, 3, 2, 1, 0].forEach(function (h) {
+      add('supermas', h, true, true, h === 6
+        ? 'Premio mayor del Súper Más, que se reparte entre los boletos con 6+1+1' : DIV);
+    });
+    return cats; // 4 + 4 + 11 = 19 formas de ganar
+  }
+  var PRIZE_ORDER = {
+    loto: ['6', '5', '4', '3'],
+    mas: ['6+1', '6', '5+1', '5', '4+1', '4', '3+1', '3'],
+    supermas: ['6+1+1', '6+1', '6+0+1', '6', '5+1+1', '5+1', '5+0+1', '5',
+      '4+1+1', '4+1', '4+0+1', '4', '3+1+1', '3+1', '3+0+1', '3',
+      '2+1+1', '1+1+1', '0+1+1']
+  };
+  function prizeCategoryLabel(cat) {
+    if (cat.mas === null) return t('{h} números', { h: cat.h });
+    if (cat.supermas === null) return t('{h} números + Más', { h: cat.h });
+    if (cat.mas && cat.supermas)
+      return t('{h} números + Más + Súper Más', { h: cat.h });
+    return t('{h} números + Súper Más (sin el Más)', { h: cat.h });
+  }
+  function findPrizeCategory(etiqueta) {
+    var cats = prizeCategories();
+    for (var i = 0; i < cats.length; i++)
+      if (cats[i].etiqueta === etiqueta) return cats[i];
+    // Categorías de una modalidad menor (p. ej. '6' jugando con Más):
+    // ya están en la lista como filas de su grupo.
+    return null;
+  }
+  // ticket: {numeros, mas, supermas}; draw: {numeros, mas, supermas}
+  function checkPrize(ticket, modalidad, draw) {
+    var norm = normalizeExtras(ticket);
+    if (norm.error) return norm;
+    var res = analyzeTicket(ticket.numeros, norm);
+    if (res.error) return res;
+    if (modalidad !== 'loto' && modalidad !== 'mas' && modalidad !== 'supermas')
+      modalidad = 'loto';
+    if (modalidad === 'mas' && norm.mas === null)
+      return errResult('Para la modalidad con Más debes digitar tu Más (1–12).');
+    if (modalidad === 'supermas' && (norm.mas === null || norm.supermas === null))
+      return errResult('Para la modalidad con Súper Más debes digitar tu Más (1–12) y tu Súper Más (1–15).');
+    if (!draw || !Array.isArray(draw.numeros) || draw.numeros.length !== 6 ||
+        draw.numeros.some(function (x) {
+          return !Number.isInteger(x) || x < 1 || x > 40;
+        }) || new Set(draw.numeros).size !== 6)
+      return errResult('Los números ganadores deben ser 6 enteros distintos entre 1 y 40.');
+    if (modalidad !== 'loto' && (draw.mas === null || draw.mas === undefined))
+      return errResult('Ese sorteo no tiene Más registrado en el dataset, así que no se puede comprobar la modalidad con Más/Súper Más; elige otra fecha o digita los números ganadores.');
+    var hits = res.numeros.filter(function (x) {
+      return draw.numeros.indexOf(x) >= 0;
+    }).length;
+    var masHit = modalidad === 'loto' ? null : norm.mas === draw.mas;
+    var supermasHit = modalidad === 'supermas'
+      ? norm.supermas === draw.supermas : null;
+    var etiqueta = null;
+    if (modalidad === 'supermas' && supermasHit && masHit)
+      etiqueta = hits + '+1+1';
+    else if (modalidad === 'supermas' && supermasHit && hits >= 3)
+      etiqueta = hits + '+0+1';
+    else if (modalidad !== 'loto' && masHit && hits >= 3)
+      etiqueta = hits + '+1';
+    else if (hits >= 3) etiqueta = String(hits);
+    var categoria = etiqueta ? findPrizeCategory(etiqueta) : null;
+    var order = PRIZE_ORDER[modalidad];
+    var siguiente = null;
+    if (categoria) {
+      var idx = order.indexOf(etiqueta);
+      if (idx > 0) siguiente = findPrizeCategory(order[idx - 1]);
+    } else {
+      siguiente = findPrizeCategory(order[order.length - 1]);
+    }
+    return { modalidad: modalidad, numeros: res.numeros, mas: norm.mas,
+      supermas: norm.supermas, hits: hits, masHit: masHit,
+      supermasHit: supermasHit, categoria: categoria,
+      probabilidadPatron: prizePatternProb(hits, masHit, supermasHit),
+      siguiente: siguiente, esMaxima: !!categoria && order.indexOf(etiqueta) === 0 };
+  }
+  function renderPremios() {
+    var box = el('tabla-premios');
+    if (!box) return;
+    var groups = [
+      ['loto', 'Solo Loto — RD$50 por jugada'],
+      ['mas', 'Con Más — RD$100 por jugada'],
+      ['supermas', 'Con Súper Más — RD$200 por jugada']
+    ];
+    var cats = prizeCategories();
+    box.innerHTML = groups.map(function (g) {
+      var rows = cats.filter(function (c) { return c.modalidad === g[0]; })
+        .map(function (c) {
+          return '<tr><td><strong>' + c.etiqueta + '</strong> — ' +
+            prizeCategoryLabel(c) + '</td><td>' +
+            t('1 en {den}', { den: fmtIntEs(1 / c.probabilidad) }) +
+            '</td><td>' + fmtPctEs(c.probabilidad * 100) + '</td><td>' +
+            t(c.tipo) + '</td></tr>';
+        }).join('');
+      return '<h3>' + t(g[1]) + '</h3><div class="table-wrap"><table><thead><tr><th>' +
+        t('Categoría') + '</th><th>' + t('Probabilidad exacta') + '</th><th>%</th><th>' +
+        t('Tipo de premio') + '</th></tr></thead><tbody>' + rows +
+        '</tbody></table></div>';
+    }).join('');
+    renderPremiosGuardados();
+  }
+  var lastPrizeCheck = null;
+  function renderPrizeResult(res, drawInfo) {
+    var box = el('resultado-premio');
+    if (!box) return;
+    if (res.error) {
+      box.innerHTML = '<p class="error">⚠️ ' +
+        t(res.errorTpl ? res.errorTpl.__tkey : res.error,
+          res.errorTpl ? res.errorTpl.__params : {}) + '</p>';
+      return;
+    }
+    var pad = function (x) {
+      return x === null || x === undefined ? '—' : x;
+    };
+    var head = drawInfo.manual
+      ? t('Números ganadores digitados: {nums} · Más {mas} · Súper Más {supermas}.',
+          { nums: drawInfo.draw.numeros.join(', '), mas: pad(drawInfo.draw.mas),
+            supermas: pad(drawInfo.draw.supermas) })
+      : t('Sorteo comprobado: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.',
+          { fecha: fechaLarga(drawInfo.draw.fecha),
+            nums: drawInfo.draw.numeros.join(', '), mas: pad(drawInfo.draw.mas),
+            supermas: pad(drawInfo.draw.supermas) });
+    var verdict = res.categoria
+      ? '<p class="prize-win">' + t('🏆 ¡Categoría de premio alcanzada: {categoria}!',
+          { categoria: res.categoria.etiqueta + ' — ' +
+              prizeCategoryLabel(res.categoria) }) + '</p>'
+      : '<p class="prize-none"><strong>' + t('Sin premio en esta modalidad.') +
+        '</strong></p>';
+    var next = '';
+    if (res.esMaxima) next = '<p>' + t('Es la categoría más alta de tu modalidad.') + '</p>';
+    else if (res.categoria && res.siguiente)
+      next = '<p>' + t('La categoría siguiente habría sido {categoria} (1 en {den}).',
+        { categoria: res.siguiente.etiqueta,
+          den: fmtIntEs(1 / res.siguiente.probabilidad) }) + '</p>';
+    else if (!res.categoria && res.siguiente)
+      next = '<p>' + t('La categoría de premio más baja en tu modalidad es {categoria} (1 en {den}).',
+        { categoria: res.siguiente.etiqueta,
+          den: fmtIntEs(1 / res.siguiente.probabilidad) }) + '</p>';
+    box.innerHTML = '<p>' + head + '</p>' + verdict +
+      '<p>' + t('Aciertos: {hits} de 6 números{mas}{supermas}.',
+        { hits: res.hits,
+          mas: res.masHit === null ? '' : t(' · Más {resultado}',
+            { resultado: t(res.masHit ? 'acertado ✅' : 'sin acertar') }),
+          supermas: res.supermasHit === null ? '' : t(' · Súper Más {resultado}',
+            { resultado: t(res.supermasHit ? 'acertado ✅' : 'sin acertar') }) }) +
+      '</p><p>' + t('Probabilidad exacta de este patrón de aciertos: 1 en {den} ({pct}), igual para cualquier boleto.',
+        { den: fmtIntEs(1 / res.probabilidadPatron),
+          pct: fmtPctEs(res.probabilidadPatron * 100) }) + '</p>' + next +
+      '<p class="small">' + t('Recuerda: los montos no están publicados en la ficha oficial; verifica el monto vigente y cobra solo por los canales oficiales de Leidsa.') + '</p>';
+  }
+  function renderPremiosGuardados() {
+    var box = el('premios-guardados');
+    if (!box || !draws.length) return;
+    var last = draws[draws.length - 1];
+    var list = loadSaved();
+    var head = '<p>' + t('Último sorteo: {fecha} — {nums} · Más {mas} · Súper Más {supermas}.',
+      { fecha: fechaLarga(last.fecha), nums: last.numeros.join(', '),
+        mas: last.mas === null ? '—' : last.mas, supermas: last.supermas }) + '</p>';
+    if (!list || !list.length) {
+      box.innerHTML = head + '<p class="small">' +
+        t('Todavía no has guardado ningún boleto. Guárdalos en la pestaña Mi boleto.') + '</p>';
+      return;
+    }
+    box.innerHTML = head + '<div class="table-wrap"><table><thead><tr><th>' +
+      t('Nombre') + '</th><th>' + t('Números') + '</th><th>' + t('Modalidad') +
+      '</th><th>' + t('Aciertos') + '</th><th>' + t('Resultado') +
+      '</th></tr></thead><tbody>' +
+      list.map(function (tk) {
+        var modalidad = tk.supermas !== undefined && tk.supermas !== null
+          ? 'supermas' : (tk.mas !== undefined && tk.mas !== null ? 'mas' : 'loto');
+        var r = checkPrize(tk, modalidad, last);
+        var modLabel = t(modalidad === 'supermas' ? 'con Súper Más'
+          : modalidad === 'mas' ? 'con Más' : 'solo Loto');
+        if (r.error)
+          return '<tr><td>' + escapeHtml(tk.name) + '</td><td>' +
+            tk.numeros.join(', ') + '</td><td>' + modLabel +
+            '</td><td>—</td><td>' + t('sin premio') + '</td></tr>';
+        return '<tr><td>' + escapeHtml(tk.name) + '</td><td>' +
+          tk.numeros.join(', ') + '</td><td>' + modLabel + '</td><td>' +
+          r.hits + '/6' +
+          (r.masHit === null ? '' : r.masHit ? ' +Más ✅' : ' +Más ✗') +
+          (r.supermasHit === null ? '' : r.supermasHit ? ' +Súper ✅' : ' +Súper ✗') +
+          '</td><td>' + (r.categoria
+            ? '🏆 ' + r.categoria.etiqueta : t('sin premio')) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function readPremioTicket() {
+    var inputs = document.querySelectorAll('.premio-num'), nums = [];
+    for (var i = 0; i < inputs.length; i++)
+      nums.push(inputs[i].value === '' ? NaN : Number(inputs[i].value));
+    var raw = function (id) {
+      var input = el(id);
+      return !input || input.value === '' ? null : Number(input.value);
+    };
+    return { numeros: nums, mas: raw('premio-mas'),
+      supermas: raw('premio-supermas') };
+  }
+  function setPremioTicket(nums, extras) {
+    var inputs = document.querySelectorAll('.premio-num');
+    for (var i = 0; i < inputs.length && i < nums.length; i++)
+      inputs[i].value = nums[i];
+    var norm = normalizeExtras(extras || {});
+    if (!norm.error) {
+      if (el('premio-mas')) el('premio-mas').value = norm.mas === null ? '' : norm.mas;
+      if (el('premio-supermas'))
+        el('premio-supermas').value = norm.supermas === null ? '' : norm.supermas;
+      if (el('premio-modalidad'))
+        el('premio-modalidad').value = norm.supermas !== null ? 'supermas'
+          : norm.mas !== null ? 'mas' : 'loto';
+    }
+  }
+  function renderPremioFechaOptions() {
+    var sel = el('premio-fecha');
+    if (!sel) return;
+    var current = sel.value;
+    sel.innerHTML = draws.slice().reverse().map(function (d) {
+      return '<option value="' + d.fecha + '">' + fechaCorta(d.fecha) +
+        ' (' + d.fecha + ') — ' + d.numeros.join(', ') + '</option>';
+    }).join('');
+    if (current) sel.value = current;
+  }
+  function runPrizeCheck() {
+    var ticket = readPremioTicket();
+    var modalidad = el('premio-modalidad') ? el('premio-modalidad').value : 'loto';
+    var manual = el('premio-origen-manual') && el('premio-origen-manual').checked;
+    var draw, drawInfo;
+    if (manual) {
+      var winputs = document.querySelectorAll('.premio-ganador-num'), wnums = [];
+      for (var i = 0; i < winputs.length; i++)
+        wnums.push(winputs[i].value === '' ? NaN : Number(winputs[i].value));
+      var rawW = function (id) {
+        var input = el(id);
+        return !input || input.value === '' ? null : Number(input.value);
+      };
+      draw = { numeros: wnums, mas: rawW('premio-ganador-mas'),
+        supermas: rawW('premio-ganador-supermas') };
+      if (modalidad === 'mas' && draw.mas === null) {
+        renderPrizeResult(errResult('Digita también el Más ganador (1–12).'),
+          { manual: true, draw: draw });
+        return;
+      }
+      if (modalidad === 'supermas' && (draw.mas === null || draw.supermas === null)) {
+        renderPrizeResult(
+          errResult('Digita también el Más ganador (1–12) y el Súper Más ganador (1–15).'),
+          { manual: true, draw: draw });
+        return;
+      }
+      var wm = validateExtra(draw.mas, 12, 'Más');
+      var ws = validateExtra(draw.supermas, 15, 'Súper Más');
+      if (wm.error || ws.error) {
+        renderPrizeResult(wm.error ? wm : ws, { manual: true, draw: draw });
+        return;
+      }
+      drawInfo = { manual: true, draw: draw };
+    } else {
+      var fecha = el('premio-fecha') ? el('premio-fecha').value : '';
+      draw = draws.find(function (d) { return d.fecha === fecha; }) ||
+        draws[draws.length - 1];
+      drawInfo = { manual: false, draw: draw };
+    }
+    lastPrizeCheck = { ticket: ticket, modalidad: modalidad, drawInfo: drawInfo };
+    renderPrizeResult(checkPrize(ticket, modalidad, draw), drawInfo);
+  }
+  (function initPremios() {
+    if (!el('panel-premios')) return;
+    renderPremioFechaOptions();
+    renderPremios();
+    // Precarga desde ?boleto=&mas=&supermas= (mismo enlace que el analizador)
+    try {
+      var fromUrl = parseBoletoParam(location.search);
+      if (fromUrl && !fromUrl.error) setPremioTicket(fromUrl.numeros, fromUrl);
+    } catch (e) {}
+    var toggleOrigen = function () {
+      var manual = el('premio-origen-manual') && el('premio-origen-manual').checked;
+      if (el('premio-manual')) el('premio-manual').hidden = !manual;
+      if (el('premio-dataset-row')) el('premio-dataset-row').hidden = !!manual;
+    };
+    ['premio-origen-dataset', 'premio-origen-manual'].forEach(function (id) {
+      if (el(id)) el(id).addEventListener('change', toggleOrigen);
+    });
+    toggleOrigen();
+    if (el('premio-comprobar'))
+      el('premio-comprobar').addEventListener('click', runPrizeCheck);
+    if (el('premio-usar-analizador')) {
+      el('premio-usar-analizador').addEventListener('click', function () {
+        var nums = readTicketInputs(), extras = readExtrasInputs();
+        var res = analyzeTicket(nums, extras);
+        if (res.error) {
+          renderPrizeResult(
+            errResult('Completa primero tu boleto en el analizador (6 números distintos del 1 al 40).'),
+            { manual: false, draw: draws[draws.length - 1] });
+          return;
+        }
+        setPremioTicket(res.numeros, res.extras);
+        var box = el('resultado-premio');
+        if (box) box.innerHTML = '<p>' +
+          t('Boleto del analizador copiado aquí. Elige la modalidad y comprueba.') + '</p>';
+      });
+    }
+  })();
+
   function rerenderAll() {
     applyStaticI18n();
     renderSuggested();
@@ -2078,6 +2526,11 @@
     renderRolling();
     renderPairs();
     renderSaved();
+    renderPremioFechaOptions();
+    renderPremios();
+    if (lastPrizeCheck) renderPrizeResult(
+      checkPrize(lastPrizeCheck.ticket, lastPrizeCheck.modalidad,
+        lastPrizeCheck.drawInfo.draw), lastPrizeCheck.drawInfo);
     if (lastRandom) renderRandom(lastRandom);
     if (lastAnalysisState && el('resultado-analisis') &&
         el('resultado-analisis').innerHTML)
@@ -2113,8 +2566,8 @@
   // Una sola pestaña visible a la vez; el aviso de honestidad (.warning),
   // el pie y el disclaimer del sidebar quedan siempre visibles.
   // Rutas por hash: #inicio #boleto #estadisticas #analisis
-  // #herramientas #sorteos #metodologia (mismos hashes en ES y EN).
-  var TABS = ['inicio', 'boleto', 'estadisticas', 'analisis',
+  // #premios #herramientas #sorteos #metodologia (mismos hashes en ES y EN).
+  var TABS = ['inicio', 'boleto', 'premios', 'estadisticas', 'analisis',
     'herramientas', 'sorteos', 'metodologia'];
   var TAB_KEY = 'lotoleidsa.tab';
   var SIDEBAR_KEY = 'lotoleidsa.sidebar';
@@ -2122,6 +2575,7 @@
   var SECTION_TAB = {
     resumen: 'inicio', sugerido: 'inicio',
     analizador: 'boleto',
+    'premios-categorias': 'premios', 'premios-comprobar': 'premios',
     frecuentes: 'estadisticas', frecuencia: 'estadisticas',
     graficas: 'estadisticas', 'mas-supermas': 'estadisticas',
     backtests: 'analisis', avanzado: 'analisis', formulas: 'analisis',
@@ -2216,6 +2670,7 @@
   function initialTab() {
     // Deep links con parámetros mandan sobre el hash y la pestaña guardada.
     try {
+      if (tabFromHash() === 'premios') return 'premios';
       var boleto = parseBoletoParam(location.search);
       if (boleto && !boleto.error) return 'boleto';
       var numero = getParam(location.search, 'numero');
@@ -2352,6 +2807,8 @@
       currentTheme: currentTheme, selectNumber: selectNumber,
       setLanguage: setLanguage, getLanguage: function () { return currentLang; },
       activateTab: activateTab, getTab: function () { return currentTab; },
+      prizeCategories: prizeCategories, checkPrize: checkPrize,
+      prizePatternProb: prizePatternProb, escapeHtml: escapeHtml,
       tabs: TABS.slice(),
       t: t, widgetSnippet: widgetSnippet };
   }

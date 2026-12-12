@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa</title>
 <meta name="description" content="Estadística histórica descriptiva del Loto de Leidsa. Boleto sugerido con probabilidad real y analizador de boleto. Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.">
 <link rel="canonical" href="https://hackingbyjt.github.io/loto-leidsa-lab/">
@@ -28,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LotoLeidsa Lab">
-<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('lotoleidsa.theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='es')?q:localStorage.getItem('lotoleidsa.lang');if(l==='en'||l==='es')document.documentElement.setAttribute('lang',l);}catch(e){}})();</script>
+<script src="boot.js"></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -44,6 +46,7 @@
       <div class="nav-tabs" role="tablist" aria-orientation="vertical" aria-label="Secciones">
         <button class="nav-tab" type="button" role="tab" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true" tabindex="0" data-tab="inicio"><span class="nav-icon" aria-hidden="true">🏠</span><span class="nav-label">Inicio</span></button>
         <button class="nav-tab" type="button" role="tab" id="tab-boleto" aria-controls="panel-boleto" aria-selected="false" tabindex="-1" data-tab="boleto"><span class="nav-icon" aria-hidden="true">🎟️</span><span class="nav-label">Mi boleto</span></button>
+        <button class="nav-tab" type="button" role="tab" id="tab-premios" aria-controls="panel-premios" aria-selected="false" tabindex="-1" data-tab="premios"><span class="nav-icon" aria-hidden="true">🏆</span><span class="nav-label">Premios</span></button>
         <button class="nav-tab" type="button" role="tab" id="tab-estadisticas" aria-controls="panel-estadisticas" aria-selected="false" tabindex="-1" data-tab="estadisticas"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Estadísticas</span></button>
         <button class="nav-tab" type="button" role="tab" id="tab-analisis" aria-controls="panel-analisis" aria-selected="false" tabindex="-1" data-tab="analisis"><span class="nav-icon" aria-hidden="true">📐</span><span class="nav-label">Análisis</span></button>
         <button class="nav-tab" type="button" role="tab" id="tab-herramientas" aria-controls="panel-herramientas" aria-selected="false" tabindex="-1" data-tab="herramientas"><span class="nav-icon" aria-hidden="true">🧰</span><span class="nav-label">Herramientas</span></button>
@@ -164,6 +167,79 @@
         <button id="comprobar-fecha" type="button">Comprobar</button>
       </div>
       <div id="resultado-comprobacion" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="tab-panel" id="panel-premios" role="tabpanel" aria-labelledby="tab-premios">
+    <h2 class="panel-title" tabindex="-1">Premios</h2>
+
+    <section class="card" id="premios-categorias">
+      <h2>🏆 Categorías de premio y probabilidad exacta</h2>
+      <p>Precios por jugada según la ficha oficial de Leidsa (consultada el 2026-12-12): Loto RD$50, Más RD$100 y Súper Más RD$200. Se gana con 6, 5, 4 o 3 aciertos de los 40 números; el Más y el Súper Más añaden las formas de ganar de la tabla.</p>
+      <p class="small">Los montos de premio no están publicados en la ficha oficial y los dividendos de 3 y 4 aciertos son variables según el sorteo, así que aquí no se promete ningún monto: verifica el monto vigente con Leidsa en el punto de venta o en los resultados oficiales. La probabilidad de cada categoría es exacta y es la misma para cualquier boleto.</p>
+      <p class="small"><a href="https://leidsa.com/play/draw/leidsa-loto" rel="noopener noreferrer">Ficha oficial del Loto de Leidsa (leidsa.com)</a></p>
+      <div id="tabla-premios"></div>
+      <p class="small">La probabilidad de cada fila es la del patrón exacto de aciertos (por ejemplo, 3+0+1 significa exactamente 3 números, sin acertar el Más y acertando el Súper Más). Historia, no pronóstico: ninguna categoría es más probable por lo que salió antes.</p>
+    </section>
+
+    <section class="card" id="premios-comprobar">
+      <h2>🎫 Comprobar si mi boleto ganó</h2>
+      <p>Digita tu boleto, elige la modalidad que jugaste y el sorteo, y te decimos qué categoría de premio alcanzaste. Todo se calcula en tu navegador; ningún dato sale de aquí.</p>
+      <div class="buttons-row">
+        <label for="premio-modalidad">Modalidad jugada:</label>
+        <select id="premio-modalidad" aria-label="Modalidad jugada">
+          <option value="loto">Solo Loto (RD$50)</option>
+          <option value="mas">Con Más (RD$100)</option>
+          <option value="supermas">Con Súper Más (RD$200)</option>
+        </select>
+        <button id="premio-usar-analizador" type="button">Usar mi boleto del analizador</button>
+      </div>
+      <div class="boleto-inputs">
+        <input type="number" class="premio-num" min="1" max="40" inputmode="numeric" aria-label="Número 1 de tu boleto" placeholder="1">
+        <input type="number" class="premio-num" min="1" max="40" inputmode="numeric" aria-label="Número 2 de tu boleto" placeholder="2">
+        <input type="number" class="premio-num" min="1" max="40" inputmode="numeric" aria-label="Número 3 de tu boleto" placeholder="3">
+        <input type="number" class="premio-num" min="1" max="40" inputmode="numeric" aria-label="Número 4 de tu boleto" placeholder="4">
+        <input type="number" class="premio-num" min="1" max="40" inputmode="numeric" aria-label="Número 5 de tu boleto" placeholder="5">
+        <input type="number" class="premio-num" min="1" max="40" inputmode="numeric" aria-label="Número 6 de tu boleto" placeholder="6">
+      </div>
+      <div class="boleto-inputs extra-inputs">
+        <label for="premio-mas">Tu Más (1–12):</label>
+        <input type="number" id="premio-mas" class="extra-num" min="1" max="12" step="1" inputmode="numeric" aria-label="Tu Más, de 1 a 12" placeholder="—">
+        <label for="premio-supermas">Tu Súper Más (1–15):</label>
+        <input type="number" id="premio-supermas" class="extra-num" min="1" max="15" step="1" inputmode="numeric" aria-label="Tu Súper Más, de 1 a 15" placeholder="—">
+      </div>
+      <div class="buttons-row" role="group" aria-label="Origen de los números ganadores">
+        <label><input type="radio" name="premio-origen" id="premio-origen-dataset" value="dataset" checked> Sorteo del historial</label>
+        <label><input type="radio" name="premio-origen" id="premio-origen-manual" value="manual"> Digitar números ganadores</label>
+      </div>
+      <div class="buttons-row" id="premio-dataset-row">
+        <label for="premio-fecha">Fecha del sorteo:</label>
+        <select id="premio-fecha" aria-label="Fecha del sorteo contra el que comprobar el premio"></select>
+      </div>
+      <div id="premio-manual" hidden>
+        <p class="small">Números ganadores del sorteo:</p>
+        <div class="boleto-inputs">
+        <input type="number" class="premio-ganador-num" min="1" max="40" inputmode="numeric" aria-label="Número ganador 1" placeholder="1">
+        <input type="number" class="premio-ganador-num" min="1" max="40" inputmode="numeric" aria-label="Número ganador 2" placeholder="2">
+        <input type="number" class="premio-ganador-num" min="1" max="40" inputmode="numeric" aria-label="Número ganador 3" placeholder="3">
+        <input type="number" class="premio-ganador-num" min="1" max="40" inputmode="numeric" aria-label="Número ganador 4" placeholder="4">
+        <input type="number" class="premio-ganador-num" min="1" max="40" inputmode="numeric" aria-label="Número ganador 5" placeholder="5">
+        <input type="number" class="premio-ganador-num" min="1" max="40" inputmode="numeric" aria-label="Número ganador 6" placeholder="6">
+        </div>
+        <div class="boleto-inputs extra-inputs">
+          <label for="premio-ganador-mas">Más ganador (1–12):</label>
+          <input type="number" id="premio-ganador-mas" class="extra-num" min="1" max="12" step="1" inputmode="numeric" aria-label="Más ganador, de 1 a 12" placeholder="—">
+          <label for="premio-ganador-supermas">Súper Más ganador (1–15):</label>
+          <input type="number" id="premio-ganador-supermas" class="extra-num" min="1" max="15" step="1" inputmode="numeric" aria-label="Súper Más ganador, de 1 a 15" placeholder="—">
+        </div>
+      </div>
+      <div class="buttons-row">
+        <button id="premio-comprobar" type="button">Comprobar premio</button>
+      </div>
+      <div id="resultado-premio" aria-live="polite"></div>
+      <h3>💾 Tus boletos guardados contra el último sorteo</h3>
+      <p class="small">La modalidad de cada boleto guardado se deduce de sus extras: con Súper Más se comprueba como Súper Más, solo con Más como Más y sin extras como solo Loto.</p>
+      <div id="premios-guardados"></div>
     </section>
   </div>
 
@@ -331,7 +407,8 @@
         <li><strong>Solapamiento esperado entre sorteos consecutivos:</strong> 6 × 6/40 = 0,90 números (observado: 0,843).</li>
         <li><strong>Probabilidad con n boletos distintos:</strong> P = n / 3.838.380.
           Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100
-          (asumiendo RD$50 por boleto; verifica el precio actual).</li>
+          (boleto base; con Más la jugada es RD$100 y con Súper Más RD$200,
+          según la ficha oficial de Leidsa consultada el 2026-12-12).</li>
         <li><strong>Corrección de Bonferroni:</strong> al probar 40 números, el umbral
           es p &lt; 0,05/40 = 0,00125. El 22 tiene p = 0,0065: no lo supera.</li>
         <li><strong>Más y Súper Más:</strong> P(Más) = 1/12 = 8,333% ·
@@ -357,7 +434,7 @@
 
     <section class="card" id="calculadora">
       <h2>🧮 Calculadora de probabilidad exacta</h2>
-      <p class="small">Costos asumiendo RD$50 por boleto; verifica el precio actual antes de comprar.</p>
+      <p class="small">Precios por jugada según la ficha oficial de Leidsa (consultada el 2026-12-12): Loto RD$50, Más RD$100, Súper Más RD$200. Los costos de esta calculadora usan el boleto base de RD$50.</p>
       <p>Con <em>n</em> boletos distintos, la probabilidad de pegar los 6 con al
       menos uno es exactamente <strong>n / 3.838.380</strong>. No hay fórmula
       que mejore eso: solo comprar más combinaciones.</p>
@@ -368,9 +445,10 @@
       <p class="small" id="calculadora-combinadas">Con Más y/o Súper Más, el denominador exacto
       crece: 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700 y
       6/6+ambos = 1 en 690.908.400 (ver <a href="#mas-supermas">Más y Súper Más</a>).
-      No asumimos aquí ningún precio para jugar con Más o Súper Más; el costo de arriba
-      sigue asumiendo RD$50 por boleto y debes verificar el precio actual.</p>
-      <h3>¿Cuántos boletos para una probabilidad dada? (asumiendo RD$50 por boleto; verifica el precio actual)</h3>
+      El costo de arriba es del boleto base (solo Loto, RD$50 por jugada);
+      con Más la jugada cuesta RD$100 y con Súper Más RD$200, según la ficha
+      oficial de Leidsa (consultada el 2026-12-12).</p>
+      <h3>¿Cuántos boletos para una probabilidad dada? (boleto base de RD$50, ficha oficial de Leidsa)</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Probabilidad de 6/6</th><th>Boletos distintos</th><th>Costo</th></tr></thead>
         <tbody>
@@ -448,7 +526,7 @@
       <p><strong>Juego responsable:</strong> la lotería es entretenimiento, nunca
       una fuente de ingresos. Juega solo dinero que puedas permitirte perder y
       solo si eres mayor de edad.</p>
-      <p><a href="https://github.com/HackingByJT/loto-leidsa-lab">Código y datos en GitHub — HackingByJT/loto-leidsa-lab</a> ·
+      <p><a href="https://github.com/HackingByJT/loto-leidsa-lab" rel="noopener noreferrer">Código y datos en GitHub — HackingByJT/loto-leidsa-lab</a> ·
       <a href="api/draws.json">Datos JSON (api/draws.json)</a> ·
       <a href="api/stats.json">Estadísticas JSON (api/stats.json)</a> ·
       <a href="feed.xml">Feed RSS (feed.xml)</a> ·
@@ -463,8 +541,8 @@
   <p><a href="api/draws.json">Datos JSON (api/draws.json)</a> ·
   <a href="api/stats.json">Estadísticas JSON (api/stats.json)</a> ·
   <a href="feed.xml">Feed RSS (feed.xml)</a> ·
-  <a href="https://github.com/HackingByJT/loto-leidsa-lab">GitHub</a> ·
-  Licencia <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
+  <a href="https://github.com/HackingByJT/loto-leidsa-lab" rel="noopener noreferrer">GitHub</a> ·
+  Licencia <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener noreferrer">Apache 2.0</a></p>
 </footer>
   </div>
 </div>

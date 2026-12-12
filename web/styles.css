@@ -170,3 +170,8 @@ html.js .drawer-backdrop:not([hidden]) { display:block; }
   main { padding:0 12px 28px; }
   .card { padding:16px; }
 }
+
+/* v1.8.0: pestaña Premios */
+.prize-win { font-size:1.15rem; font-weight:bold; }
+.prize-none { font-size:1.05rem; }
+#premio-fecha { max-width:min(420px, 100%); }

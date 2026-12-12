@@ -1,12 +1,16 @@
-/* LotoLeidsa Lab — service worker v1.7.0
+/* LotoLeidsa Lab — service worker v1.8.0
    Historia descriptiva, no predicción. Licencia Apache 2.0.
    Rutas relativas: funciona en el subpath de GitHub Pages. */
 'use strict';
-var CACHE = 'lotoleidsa-lab-v1.7.0';
+var CACHE = 'lotoleidsa-lab-v1.8.0';
 var SHELL = [
   './',
   './index.html',
   './widget.html',
+  './widget.css',
+  './widget.js',
+  './boot.js',
+  './.well-known/security.txt',
   './sitemap.xml',
   './robots.txt',
   './styles.css',
