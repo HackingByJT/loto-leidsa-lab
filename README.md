@@ -14,9 +14,10 @@
 > **1 en 3.838.380 (0,000026%)**, la misma para cualquier boleto. Un "90% de
 > exactitud" en el boleto ganador es imposible: costaría comprar el 90% de
 > todas las combinaciones, 3.454.542 boletos × RD$50 = **RD$172.727.100**
-> (asumiendo RD$50 por boleto; verifica el precio actual).
+> (boleto base; con Más la jugada es RD$100 y con Súper Más RD$200,
+> según la ficha oficial de Leidsa consultada el 2026-12-12).
 
-**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.7.0) ·
+**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.8.0) ·
 **Comunidad:** [Discussions](https://github.com/HackingByJT/loto-leidsa-lab/discussions)
 
 **Datos públicos y feed (v1.3.0):**
@@ -42,8 +43,9 @@ Incluye:
 - 🌐 **Plataforma web estática** (`web/`) — frecuencias, atrasos, buscador por
   fecha, todos los sorteos, backtests, **boleto sugerido con su probabilidad
   real de éxito**, **analizador de boleto**, **análisis estadístico avanzado**,
-  **calculadora de probabilidad exacta** (coste
-  asumiendo RD$50 por boleto; verifica el precio actual),
+  **calculadora de probabilidad exacta** (precios por jugada según la
+  ficha oficial de Leidsa, consultada el 2026-12-12: Loto RD$50,
+  Más RD$100, Súper Más RD$200),
   **simulador Monte Carlo**, **sección de fórmulas**, **cuenta atrás dinámica**
   hasta el próximo sorteo (miércoles y sábados, 8:55 p. m. hora RD),
   **boletos guardados** en tu navegador (`localStorage`) para compararlos y
@@ -57,12 +59,29 @@ Incluye:
 - 🌍 **Español e inglés (v1.6.0)** — la web tiene selector ES/EN; el
   disclaimer de honestidad se muestra en ambos idiomas.
 - 🗂️ **Navegación por pestañas (v1.7.0)** — la web se organiza en
-  **Inicio**, **Mi boleto**, **Estadísticas**, **Análisis**,
+  **Inicio**, **Mi boleto**, **Premios**, **Estadísticas**, **Análisis**,
   **Herramientas**, **Sorteos** y **Metodología**, con menú lateral
   desplegable (colapsable a iconos en escritorio, drawer con ☰ en
-  móvil) y rutas por hash (`#inicio`, `#boleto`, `#estadisticas`,
-  `#analisis`, `#herramientas`, `#sorteos`, `#metodologia`). El aviso
-  de honestidad queda siempre visible.
+  móvil) y rutas por hash (`#inicio`, `#boleto`, `#premios`,
+  `#estadisticas`, `#analisis`, `#herramientas`, `#sorteos`,
+  `#metodologia`). El aviso de honestidad queda siempre visible.
+- 🏆 **Premios (v1.8.0)** — pestaña con las **19 formas de ganar**
+  (solo Loto 6/5/4/3; con Más 6+1…3+1; con Súper Más 6+0+1…3+0+1 y
+  6+1+1…0+1+1), su **probabilidad exacta** por patrón y tipo de premio,
+  más un **comprobador**: digitas tu boleto y modalidad (Loto RD$50 /
+  Más RD$100 / Súper Más RD$200 por jugada, ficha oficial de Leidsa
+  consultada el 2026-12-12), eliges un sorteo del historial o digitas
+  los números ganadores, y te dice la categoría alcanzada; también
+  comprueba tus boletos guardados contra el último sorteo. Los
+  **montos no están publicados en la ficha oficial** (dividendos
+  variables): no se promete ningún monto, verifica el vigente con
+  Leidsa. Sin valor esperado calculado, por no tener montos oficiales.
+- 🔒 **Seguridad (v1.8.0)** — sitio estático sin cuentas ni servidor:
+  ningún dato sale de tu navegador (solo `localStorage` local).
+  Content-Security-Policy estricta por meta (`script-src 'self'`,
+  `style-src 'self'`, sin inline), `security.txt`, CodeQL y Dependabot
+  para las acciones. Detalle y limitaciones de GitHub Pages en
+  [`SECURITY.md`](SECURITY.md).
 - 🧠 **Skill para Claude Code y Codex** (`skills/loto-leidsa/SKILL.md`).
 - 🔌 **Plugin de Claude Code** (`.claude-plugin/`).
 - 🐍 **CLI reproducible** (`tools/analyze.py` + `tools/advanced.py`, solo
@@ -268,7 +287,8 @@ Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
 ```text
 loto-leidsa-lab/
 ├── README.md
-├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.7.0)
+├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.8.0)
+├── SECURITY.md                Seguridad y cómo reportar (v1.8.0)
 ├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
 ├── .github/
@@ -276,6 +296,7 @@ loto-leidsa-lab/
 │   ├── PULL_REQUEST_TEMPLATE.md  Checklist de PR (v1.6.0)
 │   └── workflows/
 │       ├── pages.yml          Despliegue a GitHub Pages
+│       ├── codeql.yml         Análisis de seguridad CodeQL (v1.8.0)
 │       ├── ci.yml             Integración continua (v1.3.0)
 │       └── update-draws.yml   Actualización semiautomática vía PR (v1.3.0)
 ├── assets/
@@ -294,6 +315,9 @@ loto-leidsa-lab/
 │   │   ├── draws.json         API pública: todos los sorteos (v1.3.0)
 │   │   └── stats.json         API pública: estadísticas descriptivas (v1.3.0)
 │   ├── widget.html            Widget embebible ES/EN (v1.6.0)
+│   ├── widget.css / widget.js Estilos/lógica del widget (v1.8.0, CSP)
+│   ├── boot.js                Arranque tema/idioma (v1.8.0, CSP)
+│   ├── .well-known/security.txt  Contacto de seguridad (v1.8.0)
 │   ├── sitemap.xml            Sitemap SEO, lastmod = último sorteo (v1.6.0)
 │   ├── robots.txt             Robots + enlace al sitemap (v1.6.0)
 │   ├── feed.xml               Feed Atom de últimos resultados (v1.3.0)

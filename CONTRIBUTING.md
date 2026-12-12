@@ -55,8 +55,8 @@ desactualizadas. Re-ejecuta `python3 tools/analyze.py` y
 atrasos, boleto sugerido y periodo/cobertura en esos documentos en la
 misma PR o en una PR inmediata de documentación. Nunca publiques cifras
 narrativas que no salgan de la salida actual del CLI. Recuerda etiquetar
-el coste de la calculadora como asumiendo RD$50 por boleto; verifica el
-precio actual.
+el coste de la calculadora con los precios oficiales por jugada
+(Loto RD$50, Más RD$100, Súper Más RD$200; ficha de Leidsa).
 
 ## Cómo probar localmente
 

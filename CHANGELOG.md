@@ -10,6 +10,63 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 > **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
 > boleto. Ninguna versión de este proyecto predice números ganadores.
 
+## [1.8.0] - 2026-12-12
+
+<!-- Esta sección sirve también como notas de la release v1.8.0 en GitHub. -->
+
+### Resumen de la release
+
+LotoLeidsa Lab v1.8.0 añade la pestaña **Premios** (19 formas de ganar
+con probabilidad exacta y comprobador de boleto) y **endurecimiento de
+seguridad** del sitio estático (CSP estricta, `security.txt`, CodeQL y
+Dependabot). Precios por jugada verificados en la ficha oficial de
+Leidsa (consultada el 2026-12-12): Loto RD$50, Más RD$100, Súper Más
+RD$200. Los montos de premio **no** están publicados en la ficha
+oficial (dividendos variables), así que no se promete ningún monto.
+Historia, no predicción: cada sorteo es independiente; 6/6 = 1 en
+3.838.380 para cualquier boleto. *History, not prediction: every draw
+is independent; 6/6 = 1 in 3,838,380 for every ticket.*
+
+- **Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+- **Licencia:** Apache 2.0 (sin cambios).
+
+### Añadido
+
+- **Pestaña Premios (`#premios`)**: tabla de las 19 categorías
+  agrupadas por modalidad (solo Loto 6/5/4/3; con Más 6+1/5+1/4+1/3+1;
+  con Súper Más 6+0+1…3+0+1 y 6+1+1…0+1+1) con probabilidad exacta
+  del patrón (hipergeométrica × 1/12 o 11/12 × 1/15 o 14/15) y tipo de
+  premio (acumulado/premio mayor que se reparte, o dividendo variable
+  con monto no publicado en la ficha oficial).
+- **Comprobador de premios**: boleto + modalidad jugada, contra un
+  sorteo del historial (por defecto el último) o números ganadores
+  digitados; dice aciertos, categoría alcanzada o «sin premio»,
+  probabilidad exacta del patrón y la categoría siguiente. Precarga
+  desde `?boleto=&mas=&supermas=`, botón para usar el boleto del
+  analizador y comprobación de los boletos guardados contra el último
+  sorteo. Todo en el navegador, ES/EN.
+- **Seguridad**: CSP por meta en `index.html` y `widget.html`
+  (`script-src 'self'`, `style-src 'self'`, sin scripts/estilos
+  inline: `web/boot.js`, `web/widget.css`, `web/widget.js`),
+  `referrer` estricto, enlaces externos `noopener noreferrer`,
+  auditoría XSS de entradas del usuario, `web/.well-known/security.txt`,
+  `SECURITY.md`, workflow CodeQL (JavaScript + Python, push/PR y
+  semanal) y Dependabot semanal para GitHub Actions.
+- **PWA:** caché del service worker subida a `lotoleidsa-lab-v1.8.0`.
+
+### Cambiado
+
+- La calculadora y las fórmulas ya no «asumen» RD$50: citan los
+  precios oficiales por jugada (Loto RD$50, Más RD$100, Súper Más
+  RD$200, ficha oficial de Leidsa consultada el 2026-12-12); el coste
+  de varios boletos sigue siendo el del boleto base.
+
+### Sin cambios
+
+- Los datos (301 sorteos), el análisis, el pipeline de actualización
+  semiautomática y la licencia Apache 2.0. No se calcula valor
+  esperado: los montos oficiales no están publicados.
+
 ## [1.7.0] - 2026-12-12
 
 <!-- Esta sección sirve también como notas de la release v1.7.0 en GitHub. -->
