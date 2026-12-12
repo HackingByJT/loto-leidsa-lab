@@ -1,6 +1,6 @@
 ---
 name: loto-leidsa
-description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026 (v1.7.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce la web bilingüe ES/EN (cuenta atrás dinámica, boletos guardados, compartir por URL), el widget embebible con disclaimer fijo, la API pública JSON, el feed Atom, Discussions/plantillas de comunidad y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed, por embeber el widget, por Discussions o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
+description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 301 sorteos del 3 ene 2024 al 9 dic 2026 (v1.8.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce la web bilingüe ES/EN (cuenta atrás dinámica, boletos guardados, compartir por URL), el widget embebible con disclaimer fijo, la API pública JSON, el feed Atom, Discussions/plantillas de comunidad y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed, por embeber el widget, por Discussions o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
 ---
 
 # Loto Leidsa — Skill de análisis histórico
@@ -20,7 +20,8 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   5/6 = 0,005315%, 4/6 = 0,219%, 3/6 = 3,118%, al menos 3 = 3,343%,
   aciertos esperados por sorteo = 0,90.
 - Un "90% de exactitud" es imposible: costaría 3.454.542 × RD$50 =
-  RD$172.727.100 (asumiendo RD$50 por boleto; verifica el precio actual).
+  RD$172.727.100 (boleto base; precios oficiales por jugada: Loto RD$50,
+  Más RD$100, Súper Más RD$200, ficha de Leidsa consultada el 2026-12-12).
 - **Toda respuesta incluye el disclaimer** historia/no pronóstico. Si piden
   un "boleto sugerido", puedes dar los 6 más frecuentes históricos
   [2, 3, 10, 20, 22, 35] o uno al azar, **siempre** con su probabilidad real
@@ -68,13 +69,24 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   not prediction: every draw is independent; 6/6 = 1 in 3,838,380 for
   every ticket"): ningún parámetro lo oculta; nunca sugieras quitarlo.
   SEO: `sitemap.xml` (lastmod = último sorteo) y `robots.txt`.
-- **Navegación por pestañas (v1.7.0):** la web se organiza en Inicio,
-  Mi boleto, Estadísticas, Análisis, Herramientas, Sorteos y
+- **Navegación por pestañas (v1.8.0):** la web se organiza en Inicio,
+  Mi boleto, Premios, Estadísticas, Análisis, Herramientas, Sorteos y
   Metodología, con menú lateral desplegable y rutas por hash
-  (`#inicio`, `#boleto`, `#estadisticas`, `#analisis`, `#herramientas`,
-  `#sorteos`, `#metodologia`; mismos hashes en ES y EN). Al enlazar la
+  (`#inicio`, `#boleto`, `#premios`, `#estadisticas`, `#analisis`,
+  `#herramientas`, `#sorteos`, `#metodologia`; mismos hashes en ES y EN). Al enlazar la
   web, usa el hash de la pestaña relevante (p. ej. el analizador vive
   en `#boleto` y el detalle por número en `#estadisticas`).
+- **Premios y seguridad (v1.8.0):** la pestaña `#premios` lista las
+  19 formas de ganar con probabilidad exacta por patrón y permite
+  comprobar un boleto (modalidad Loto/Más/Súper Más) contra un sorteo
+  o números digitados, y los guardados contra el último sorteo.
+  Precios por jugada según la ficha oficial de Leidsa (consultada el
+  2026-12-12): Loto RD$50, Más RD$100, Súper Más RD$200. Los **montos
+  no están publicados en la ficha oficial** (dividendos variables):
+  nunca afirmes un monto como oficial o garantizado ni calcules valor
+  esperado; remite a verificar el vigente con Leidsa. Seguridad:
+  sitio estático sin cuentas, CSP estricta, `security.txt`, CodeQL y
+  Dependabot; detalle en `SECURITY.md`.
 - **Comunidad (v1.6.0):** dudas e ideas en Discussions
   (https://github.com/HackingByJT/loto-leidsa-lab/discussions); errores,
   mejoras y correcciones de datos van por las plantillas de issues del
@@ -103,8 +115,8 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   significativo tras Bonferroni (p = 0,261); Monte Carlo 10.000 periodos:
   χ² percentil 68,1, backtest caliente percentil 85,0. Sin patrón.
 - Probabilidad con n boletos distintos: P = n/3.838.380 (90% exige
-  3.454.542 boletos, RD$172.727.100 asumiendo RD$50 por boleto;
-  verifica el precio actual).
+  3.454.542 boletos base, RD$172.727.100; precios oficiales por jugada
+  Loto RD$50 / Más RD$100 / Súper Más RD$200).
 - **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** Más 1–12, 300
   valores (2024-01-10 en blanco, nunca inventarlo), esperado 25,00;
   calientes 5 y 10 = 31 (10,33%), frío 9 = 18 (6,00%); χ² = 8,00, gl 11,
