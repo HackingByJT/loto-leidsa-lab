@@ -82,7 +82,7 @@ jobs:
 
       - name: Abrir PR de revisión
         if: steps.diff.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: auto/update-draws
           base: project
