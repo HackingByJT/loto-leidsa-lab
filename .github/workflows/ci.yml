@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
 
       - name: Compilar herramientas Python
-        run: python -m py_compile tools/analyze.py tools/advanced.py tools/mas_supermas.py tools/build_data.py tools/fetch_latest.py
+        run: python -m py_compile tools/analyze.py tools/advanced.py tools/mas_supermas.py tools/build_data.py tools/fetch_latest.py tools/sync_texts.py
 
       - name: Validar CSV de sorteos
         run: python tools/build_data.py --check
