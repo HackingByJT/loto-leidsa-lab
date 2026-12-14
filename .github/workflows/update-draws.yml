@@ -73,9 +73,9 @@ jobs:
       - name: ¿Hubo cambios?
         id: diff
         run: |
-          if [ -n "$(git status --porcelain -- data web/data.js web/api web/feed.xml)" ]; then
+          if [ -n "$(git status --porcelain -- data web/data.js web/api web/feed.xml web/sitemap.xml)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            git status --short -- data web/data.js web/api web/feed.xml
+            git status --short -- data web/data.js web/api web/feed.xml web/sitemap.xml
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
@@ -95,3 +95,4 @@ jobs:
             web/data.js
             web/api
             web/feed.xml
+            web/sitemap.xml
