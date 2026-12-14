@@ -73,9 +73,9 @@ jobs:
       - name: ¿Hubo cambios?
         id: diff
         run: |
-          if [ -n "$(git status --porcelain -- data web/data.js web/api web/feed.xml web/sitemap.xml)" ]; then
+          if [ -n "$(git status --porcelain -- data web/data.js web/api web/feed.xml web/sitemap.xml README.md docs/INFORME_LOTO_2024_2026.md tools/README.md skills/loto-leidsa/SKILL.md .claude/skills/loto-leidsa/SKILL.md web/index.html web/app.js .claude-plugin/plugin.json .claude-plugin/marketplace.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            git status --short -- data web/data.js web/api web/feed.xml web/sitemap.xml
+            git status --short -- data web/data.js web/api web/feed.xml web/sitemap.xml README.md docs/INFORME_LOTO_2024_2026.md tools/README.md skills/loto-leidsa/SKILL.md .claude/skills/loto-leidsa/SKILL.md web/index.html web/app.js .claude-plugin/plugin.json .claude-plugin/marketplace.json
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
@@ -96,3 +96,12 @@ jobs:
             web/api
             web/feed.xml
             web/sitemap.xml
+                      README.md
+            docs/INFORME_LOTO_2024_2026.md
+            tools/README.md
+            skills/loto-leidsa/SKILL.md
+            .claude/skills/loto-leidsa/SKILL.md
+            web/index.html
+            web/app.js
+            .claude-plugin/plugin.json
+            .claude-plugin/marketplace.json
