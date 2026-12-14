@@ -368,6 +368,559 @@
     },
     "nota": "Hipergeométrica exacta: C(6,k)*C(34,6-k)/C(40,6)."
   },
+  "historial_sugerido": {
+    "descripcion": "Historial walk-forward del boleto sugerido: para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. Transparencia/backtest descriptivo, NO predicción: el azar esperado es 0,90 aciertos/sorteo, Más 1/12 y Súper Más 1/15, igual para cualquier boleto; 6/6 = 1 en 3.838.380.",
+    "minimo_sorteos_previos": 52,
+    "evaluados": 250,
+    "desde": "2024-07-03",
+    "hasta": "2026-12-12",
+    "aciertos_totales": 237,
+    "media_aciertos": 0.948,
+    "media_esperada_azar": 0.9,
+    "distribucion_aciertos": {
+      "0": 77,
+      "1": 117,
+      "2": 48,
+      "3": 8,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "mas": {
+      "aciertos": 17,
+      "evaluados": 250,
+      "esperados_azar": 20.833333333333332,
+      "probabilidad": "1/12"
+    },
+    "supermas": {
+      "aciertos": 20,
+      "evaluados": 250,
+      "esperados_azar": 16.666666666666668,
+      "probabilidad": "1/15"
+    },
+    "ultimos_20": [
+      {
+        "fecha": "2026-10-07",
+        "sugerido": [
+          2,
+          3,
+          10,
+          14,
+          22,
+          35
+        ],
+        "ganador": [
+          9,
+          22,
+          25,
+          34,
+          36,
+          39
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 4,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 12,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-10-10",
+        "sugerido": [
+          2,
+          3,
+          10,
+          14,
+          22,
+          35
+        ],
+        "ganador": [
+          12,
+          20,
+          22,
+          26,
+          30,
+          40
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 1,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 7,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-10-14",
+        "sugerido": [
+          2,
+          3,
+          10,
+          14,
+          22,
+          35
+        ],
+        "ganador": [
+          11,
+          25,
+          29,
+          35,
+          36,
+          40
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 9,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 10,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-10-17",
+        "sugerido": [
+          2,
+          3,
+          10,
+          14,
+          22,
+          35
+        ],
+        "ganador": [
+          5,
+          7,
+          9,
+          26,
+          32,
+          38
+        ],
+        "aciertos": 0,
+        "sugerido_mas": 5,
+        "mas": 12,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 7,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-10-21",
+        "sugerido": [
+          2,
+          3,
+          7,
+          10,
+          22,
+          35
+        ],
+        "ganador": [
+          9,
+          10,
+          17,
+          24,
+          29,
+          30
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 11,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 7,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-10-24",
+        "sugerido": [
+          2,
+          3,
+          7,
+          10,
+          22,
+          35
+        ],
+        "ganador": [
+          10,
+          18,
+          27,
+          29,
+          35,
+          39
+        ],
+        "aciertos": 2,
+        "sugerido_mas": 5,
+        "mas": 10,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 15,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-10-28",
+        "sugerido": [
+          2,
+          3,
+          7,
+          10,
+          22,
+          35
+        ],
+        "ganador": [
+          13,
+          17,
+          18,
+          20,
+          28,
+          37
+        ],
+        "aciertos": 0,
+        "sugerido_mas": 5,
+        "mas": 11,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 13,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-10-31",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          8,
+          11,
+          13,
+          14,
+          23,
+          38
+        ],
+        "aciertos": 0,
+        "sugerido_mas": 5,
+        "mas": 2,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 9,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-04",
+        "sugerido": [
+          2,
+          3,
+          10,
+          14,
+          22,
+          35
+        ],
+        "ganador": [
+          10,
+          15,
+          26,
+          28,
+          34,
+          36
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 4,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 7,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-07",
+        "sugerido": [
+          2,
+          3,
+          10,
+          14,
+          22,
+          35
+        ],
+        "ganador": [
+          1,
+          8,
+          15,
+          20,
+          27,
+          35
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 3,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 4,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-11",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          3,
+          6,
+          7,
+          19,
+          24,
+          34
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 9,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 9,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-14",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          10,
+          20,
+          24,
+          27,
+          37,
+          39
+        ],
+        "aciertos": 2,
+        "sugerido_mas": 5,
+        "mas": 11,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 4,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-18",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          1,
+          8,
+          9,
+          10,
+          26,
+          32
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 9,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 14,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-21",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          4,
+          12,
+          24,
+          26,
+          34,
+          35
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 8,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 5,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-25",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          3,
+          4,
+          11,
+          23,
+          35,
+          40
+        ],
+        "aciertos": 2,
+        "sugerido_mas": 5,
+        "mas": 11,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 15,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-11-28",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          13,
+          15,
+          21,
+          22,
+          27,
+          28
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 3,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 15,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-12-02",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          2,
+          11,
+          19,
+          22,
+          29,
+          40
+        ],
+        "aciertos": 2,
+        "sugerido_mas": 5,
+        "mas": 4,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 3,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-12-05",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          5,
+          9,
+          18,
+          21,
+          24,
+          31
+        ],
+        "aciertos": 0,
+        "sugerido_mas": 5,
+        "mas": 6,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 13,
+        "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-12-09",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          11,
+          21,
+          29,
+          35,
+          36,
+          39
+        ],
+        "aciertos": 1,
+        "sugerido_mas": 5,
+        "mas": 9,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 1,
+        "acierto_supermas": true
+      },
+      {
+        "fecha": "2026-12-12",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          8,
+          25,
+          27,
+          28,
+          30,
+          36
+        ],
+        "aciertos": 0,
+        "sugerido_mas": 5,
+        "mas": 6,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 12,
+        "acierto_supermas": false
+      }
+    ]
+  },
   "mas": {
     "etiqueta": "Más",
     "rango": [
