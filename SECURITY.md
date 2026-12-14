@@ -19,7 +19,7 @@ LotoLeidsa Lab es un **sitio estático** publicado en GitHub Pages:
   doble fuente y revisión humana por pull request; nunca se hace
   scraping de leidsa.com.
 
-## Medidas aplicadas (v1.8.0)
+## Medidas aplicadas (v1.8.0; acciones actualizadas en v1.9.0)
 
 - **Content-Security-Policy** por `<meta>` en `index.html` y
   `widget.html`: `default-src 'self'`, `script-src 'self'`,
@@ -37,7 +37,8 @@ LotoLeidsa Lab es un **sitio estático** publicado en GitHub Pages:
 - **CodeQL** (JavaScript y Python) en push/PR y semanal
   (`.github/workflows/codeql.yml`) y **Dependabot** semanal para las
   acciones de GitHub (`.github/dependabot.yml`); el proyecto no tiene
-  dependencias de runtime.
+  dependencias de runtime. En v1.9.0 se fusionaron las actualizaciones
+  de acciones propuestas por Dependabot.
 - **`security.txt`** en `web/.well-known/security.txt` (RFC 9116).
 
 ## Limitaciones conocidas de GitHub Pages

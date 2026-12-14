@@ -3,7 +3,9 @@
 [![Despliegue GitHub Pages](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/pages.yml/badge.svg?branch=project)](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/pages.yml)
 [![CI](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/ci.yml/badge.svg?branch=project)](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/ci.yml)
 [![Licencia Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Sorteos analizados: 301](https://img.shields.io/badge/sorteos-301-blue.svg)
+<!-- sync:badge -->
+![Sorteos analizados: 302](https://img.shields.io/badge/sorteos-302-blue.svg)
+<!-- /sync:badge -->
 
 # LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa
 
@@ -17,7 +19,7 @@
 > (boleto base; con Más la jugada es RD$100 y con Súper Más RD$200,
 > según la ficha oficial de Leidsa consultada el 2026-12-12).
 
-**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.8.0) ·
+**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.9.0) ·
 **Comunidad:** [Discussions](https://github.com/HackingByJT/loto-leidsa-lab/discussions)
 
 **Datos públicos y feed (v1.3.0):**
@@ -26,9 +28,11 @@
 [feed Atom de últimos resultados](https://hackingbyjt.github.io/loto-leidsa-lab/feed.xml) ·
 [historial de cambios](CHANGELOG.md)
 
-**Periodo analizado:** 3 de enero de 2024 a 9 de diciembre de 2026 ·
-**301 sorteos** de 307 fechas miércoles/sábado esperadas (**98,0% de cobertura**).
-Sin sorteo: 25 dic 2024, 1 ene 2025, 22 y 25 oct 2025 (suspensión por lluvias), 24 y 31 dic 2025. No se inventó ningún sorteo.
+<!-- sync:periodo -->
+**Periodo analizado:** 3 de enero de 2024 a 12 de diciembre de 2026 ·
+**302 sorteos** de 308 fechas miércoles/sábado esperadas (**98,1% de cobertura**).
+Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 99/99. Sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025. No se inventó ningún sorteo.
+<!-- /sync:periodo -->
 
 ## Qué es
 
@@ -82,11 +86,22 @@ Incluye:
   `style-src 'self'`, sin inline), `security.txt`, CodeQL y Dependabot
   para las acciones. Detalle y limitaciones de GitHub Pages en
   [`SECURITY.md`](SECURITY.md).
+- 📜 **Historial del boleto sugerido y textos sincronizados (v1.9.0)** —
+  historial público *walk-forward*: en cada sorteo evaluado el sugerido
+  se calcula solo con los sorteos anteriores (desde 52 previos), con su
+  media de aciertos frente a 0,90 por azar, distribución 0–6, aciertos
+  Más/Súper Más y últimos 20 registros (web, pestaña Análisis, y
+  `api/stats.json`). Es transparencia/backtest, no predicción. Además,
+  las cifras narrativas (conteos, cobertura, χ², calientes/fríos,
+  sugerido, backtests, tabla avanzada, Más/Súper Más e historial) se
+  **regeneran automáticamente** al añadir un sorteo
+  (`tools/sync_texts.py`, bloques `sync` verificados por
+  `build_data.py --check`).
 - 🧠 **Skill para Claude Code y Codex** (`skills/loto-leidsa/SKILL.md`).
 - 🔌 **Plugin de Claude Code** (`.claude-plugin/`).
 - 🐍 **CLI reproducible** (`tools/analyze.py` + `tools/advanced.py`, solo
   biblioteca estándar).
-- 📊 **Datos** (`data/`) — los 301 sorteos en CSV, con fuentes, más la
+- 📊 **Datos** (`data/`) — los sorteos en CSV, con fuentes, más la
   **API pública estática** `api/draws.json` + `api/stats.json` y el
   **feed Atom** `feed.xml` (enlaces arriba).
 - 🔄 **Actualización semiautomática de sorteos (v1.3.0)** — un workflow
@@ -106,82 +121,55 @@ Incluye:
 - ❌ Ningún número "caliente", "frío" o "atrasado" tiene más probabilidad en
   el próximo sorteo.
 
-## Hallazgos clave (301 sorteos, 2024–2026)
+<!-- sync:hallazgos -->
+## Hallazgos clave (302 sorteos, 2024–2026)
 
-Frecuencia esperada por número, por puro azar: **45,15 veces** (301 × 6 / 40),
+Frecuencia esperada por número, por puro azar: **45,30 veces** (302 × 6 / 40),
 es decir, salir en el 15% de los sorteos.
 
 | | Números |
 |---|---|
-| **Más frecuentes** | **22 = 62 veces (20,6%)**, 35 = 57, 10 = 56, 3 = 54, 2 = 53, 20 = 53 |
-| **Menos frecuentes** | **34 = 33 veces (11,0%)**, 16 = 34, 37 = 36, 5 = 37, 4 = 38, 18 = 38 |
-| **Más atrasados al 9 dic 2026** | 16 (30 sorteos, 105 días), 33 (20 sorteos, 70 días), 25 (16 sorteos, 56 días) |
+| **Más frecuentes** | **22 = 62 (20,5%), 35 = 57, 10 = 56, 3 = 54, 2 = 53, 20 = 53** |
+| **Menos frecuentes** | **34 = 33 (10,9%), 16 = 34, 37 = 36, 5 = 37, 4 = 38, 18 = 38, 33 = 38** |
+| **Más atrasados al 12 dic 2026** | 16 (31 sorteos, 108 días), 33 (21 sorteos, 73 días), 17 (13 sorteos, 45 días) |
 
-- **Chi-cuadrado de uniformidad:** χ² = 37,06 con 39 grados de libertad,
-  **p = 0,559**. Con casi el triple de datos que el informe de 12 meses
-  (p = 0,178), la distribución es **todavía más compatible con el azar**:
-  no apareció ningún patrón al ampliar desde 2024.
+- **Chi-cuadrado de uniformidad:** χ² = 36,48 con 39 grados de libertad, **p = 0,586**. La distribución es compatible con el azar: no apareció ningún patrón al ampliar desde 2024.
 - **Backtests (la prueba clave), entrenar con el pasado y probar en el futuro:**
-  - Entrenar 2024 (103 sorteos), probar 2025 (100): caliente **0,76**
-    aciertos/sorteo, fría 0,94, control 1-2-3-4-5-6 1,07, control
-    5,10,15,20,25,30 0,89. **Azar esperado: 0,90.** La caliente quedó
-    *por debajo* del azar. Correlación de frecuencias 2024→2025: r = −0,28.
-  - Entrenar 2024–2025 (203 sorteos), probar 2026 (98): caliente **0,98**,
-    fría 0,92, controles 0,87 y 1,01. Azar esperado: 0,90.
-    Correlación de frecuencias: r = 0,10 (débil).
-  - Ninguna estrategia llegó nunca a 5 ni 6 aciertos; el máximo fue 4,
-    y eso también lo lograron los controles fijos.
-- El 10, que en 12 meses parecía anómalo (29 en 103), con 301 sorteos queda
-  en 56 (esperado 45,15): la "anomalía" se diluyó al ampliar el periodo,
-  justo lo que se espera del azar.
-- Suma media por sorteo: 120,8 (esperada: 123,0). Pares/impares y
-  pares de números: compatibles con el azar.
-- **Análisis avanzado (v1.2.0, `tools/advanced.py`):** solapamiento entre
-  sorteos consecutivos media 0,843 (esperada 0,900; p = 0,276); huecos entre
-  apariciones media 6,54 (esperada 6,67; KS p ≈ 0,388); miércoles vs. sábado
-  p permutación = 0,082; correlaciones anuales r = −0,28 / 0,05 / 0,07;
-  par más repetido 20-22 = 15 (percentil Monte Carlo 79,7); Más p = 0,713,
-  Súper Más p = 0,110; el 22 (z = +2,72, p = 0,0065) deja de ser
-  significativo tras Bonferroni (p = 0,261); Monte Carlo de 10.000 periodos:
-  χ² observado en percentil 68,1 y backtest caliente en percentil 85,0.
-  **Ninguna fórmula encuentra un patrón aprovechable.**
+  - Entrenar 2024 (103 sorteos), probar 2025 (100): caliente [7, 15, 20, 22, 25, 33] = **0,76**, fría [4, 16, 21, 26, 30, 34] = 0,94, control 1-2-3-4-5-6 = 1,07, control 5,10,15,20,25,30 = 0,89. **Azar esperado: 0,90.**
+  - Entrenar 2024–2025 (203 sorteos), probar 2026 (99): caliente [2, 3, 6, 7, 20, 22] = **0,97**, fría [4, 21, 26, 34, 37, 39] = 0,91, control 1-2-3-4-5-6 = 0,86, control 5,10,15,20,25,30 = 1,02. **Azar esperado: 0,90.**
+  - Máximo en cualquier estrategia/control: 4 aciertos; ningún backtest convierte la historia en ventaja.
+- El 10, que en 12 meses parecía anómalo (29 en 103), con 302 sorteos queda en 56 (esperado 45,30): la "anomalía" se diluyó al ampliar el periodo, justo lo que se espera del azar.
+- Suma media por sorteo: 120,9 (esperada: 123,0). Pares/impares y pares de números: compatibles con el azar.
+<!-- /sync:hallazgos -->
+<!-- sync:avanzado-resumen -->
+- **Análisis avanzado (v1.2.0, `tools/advanced.py`):** solapamiento entre sorteos consecutivos media 0,844 (esperada 0,900; p = 0,257); huecos entre apariciones media 6,54 (esperada 6,67; KS p ≈ 0,386); miércoles vs. sábado p permutación = 0,081; correlaciones anuales r = −0,28 / 0,05 / 0,06; par más repetido 20-22 = 15 (percentil Monte Carlo 77,9); Más p = 0,720, Súper Más p = 0,108; el 22 (z = +2,69, p = 0,0071) deja de ser significativo tras Bonferroni (p = 0,285); Monte Carlo de 10.000 periodos: χ² observado en percentil 65,2 y backtest caliente en percentil 82,0. **Ninguna fórmula encuentra un patrón aprovechable.**
+<!-- /sync:avanzado-resumen -->
 
-- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** análisis completo
-  de los números extra, con el mismo veredicto de azar. **Más** (1–12,
-  300 valores; falta el de 2024-01-10, nunca inventado): esperado 25,00
-  por número; calientes 5 y 10 = 31 veces (10,33%), frío 9 = 18 (6,00%);
-  χ² = 8,00, gl 11, **p = 0,713**. **Súper Más** (1–15, 301 valores):
-  esperado 20,07; caliente 1 = 31 (10,30%), frío 9 = 13 (4,32%);
-  χ² = 20,68, gl 14, **p = 0,110**. Ningún número es significativo tras
-  Bonferroni (el más extremo, Súper Más 1, z = +2,53, p corregido 0,173);
-  huecos, miércoles vs. sábado (p permutación 0,112 / 0,961), estabilidad
-  anual y backtests de calientes (Más 10,00% y 9,18% vs. 8,33% por azar;
-  Súper Más 8,00% y 7,14% vs. 6,67%) son compatibles con el azar; la
-  pareja Más×Súper Más más repetida salió 6 veces (percentil Monte Carlo
-  74,0) y no hay correlación con la suma principal (r = 0,078 / 0,028).
-  Probabilidades exactas: Más **1/12 = 8,333%**, Súper Más **1/15 =
-  6,667%**, ambos **1/180 = 0,556%**; 6/6+Más = 1 en 46.060.560,
-  6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en 690.908.400.
-  Cada número tiene la misma probabilidad en el próximo sorteo.
+<!-- sync:mas-resumen -->
+- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** análisis completo de los números extra, con el mismo veredicto de azar. **Más** (1–12, 301 valores; falta el de 2024-01-10, nunca inventado): esperado 25,08 por número; calientes 5, 10 = 31 veces (10,30%), frío 9 = 18 (5,98%); χ² = 7,93, gl 11, **p = 0,720**. **Súper Más** (1–15, 302 valores): esperado 20,13; caliente 1 = 31 (10,26%), frío 9 = 13 (4,30%); χ² = 20,75, gl 14, **p = 0,108**. Ningún número es significativo tras Bonferroni (el más extremo, Súper Más 1, z = 2,51 con signo, p corregido 0,183); huecos, miércoles vs. sábado (p permutación 0,094 / 0,974), estabilidad anual y backtests de calientes (Más 10,00% y 9,09% vs. 8,33% por azar; Súper Más 8,00% y 7,07% vs. 6,67%) son compatibles con el azar; la pareja Más×Súper Más más repetida salió 6 veces (percentil Monte Carlo 73,7) y no hay correlación con la suma principal (r = 0,077 / 0,032). Probabilidades exactas: Más **1/12 = 8,333%**, Súper Más **1/15 = 6,667%**, ambos **1/180 = 0,556%**; 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en 690.908.400. Cada número tiene la misma probabilidad en el próximo sorteo.
+<!-- /sync:mas-resumen -->
 
 El informe completo, sorteo por sorteo, está en
 [`docs/INFORME_LOTO_2024_2026.md`](docs/INFORME_LOTO_2024_2026.md).
 
 ## Boleto sugerido y analizador (en la web)
 
+<!-- sync:sugerido -->
 - **Boleto sugerido:** los 6 más frecuentes de 2024–2026 son
   **[2, 3, 10, 20, 22, 35]**. Su probabilidad de éxito es la de cualquier
   boleto: 6/6 = **0,000026%** (1 en 3.838.380), 5/6 = 0,005315%,
   4/6 = 0,219%, 3/6 = 3,118%, al menos 3 aciertos = 3,343%.
   La web también genera un boleto al azar, con idéntica probabilidad.
+  Más más frecuente(s): 5, 10 (31 veces en 301 valores; 1/12); Súper Más más frecuente(s): 1 (31 veces en 302 valores; 1/15). Descriptivos y sin ventaja.
+<!-- /sync:sugerido -->
 - **Analizador de boleto:** introduces tus 6 números y la web te muestra su
   frecuencia histórica, atraso, suma, pares/impares, co-ocurrencias,
-  si esa combinación exacta salió alguna vez en 301 sorteos, su mejor
+  si esa combinación exacta salió alguna vez en el historial, su mejor
   coincidencia histórica y la tabla exacta de probabilidades. Es historia,
   no un veredicto de "buen" o "mal" boleto: todos tienen la misma probabilidad.
-  Desde v1.4.0 el boleto sugerido añade el Más (5, empatado con 10 a 31
-  veces; 1/12) y el Súper Más (1, 31 veces; 1/15) más frecuentes, y el
-  analizador acepta Más (1–12) y Súper Más (1–15) opcionales, también en
+  Desde v1.4.0 el boleto sugerido añade el Más y el Súper Más más
+  frecuentes (ver arriba), y el analizador acepta Más (1–12) y Súper Más
+  (1–15) opcionales, también en
   la URL compartida (`?boleto=…&mas=&supermas=`) y en los boletos guardados.
 - **Compartir y guardar (v1.3.0):** el análisis de un boleto se puede
   compartir por URL (con vista previa Open Graph) o copiar como texto, y
@@ -189,6 +177,12 @@ El informe completo, sorteo por sorteo, está en
   servidor), compararlos entre sí y comprobar cuántos aciertos habrían
   tenido en una fecha concreta del historial. Guardar o compartir un boleto
   no cambia su probabilidad: 6/6 = 1 en 3.838.380.
+
+<!-- sync:historial -->
+## Historial del boleto sugerido (v1.9.0)
+
+Historial *walk-forward* del boleto sugerido (transparencia, no predicción): para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. En 250 sorteos evaluados (2024-07-03 a 2026-12-12) acumuló 237 aciertos, media **0,948** por sorteo frente a 0,90 esperado por azar; distribución de aciertos 0/1/2/3/4/5/6 = 77/117/48/8/0/0/0. Más acertado 17 veces (esperado por azar 20,8; 1/12) y Súper Más 20 (esperado 16,7; 1/15). Último evaluado, 2026-12-12: sugerido [2, 3, 10, 20, 22, 35] + Más 5 + Súper Más 1 contra ganador [8, 25, 27, 28, 30, 36] + Más 6 + Súper Más 12 = **0 aciertos**. Es un backtest descriptivo: no da ventaja y 6/6 sigue siendo 1 en 3.838.380 para cualquier boleto. Detalle en la web (pestaña Análisis) y en `api/stats.json` (`historial_sugerido`).
+<!-- /sync:historial -->
 
 ## Cómo usar la web
 
@@ -277,7 +271,8 @@ python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 python3 tools/advanced.py   # 10 pruebas avanzadas, ~25 s
 python3 tools/mas_supermas.py   # análisis completo Más y Súper Más (v1.4.0)
 python3 tools/fetch_latest.py --dry-run   # busca/valida el último sorteo, sin escribir
-python3 tools/build_data.py              # regenera web/data.js, web/api/*.json, web/feed.xml y web/sitemap.xml
+python3 tools/build_data.py              # regenera datos, API, feed, sitemap y textos sync (v1.9.0)
+python3 tools/sync_texts.py --check      # verifica los bloques sync de textos (v1.9.0)
 ```
 
 Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
@@ -287,7 +282,7 @@ Ver [`tools/README.md`](tools/README.md) para flags y códigos de salida.
 ```text
 loto-leidsa-lab/
 ├── README.md
-├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.8.0)
+├── CHANGELOG.md               Historial de versiones (v1.0.0–v1.9.0)
 ├── SECURITY.md                Seguridad y cómo reportar (v1.8.0)
 ├── LICENSE                    Apache 2.0
 ├── CONTRIBUTING.md
@@ -326,7 +321,8 @@ loto-leidsa-lab/
 ├── .claude/skills/loto-leidsa/SKILL.md
 ├── .claude-plugin/            plugin.json + marketplace.json (v1.3.0)
 ├── tools/                     analyze.py + advanced.py + build_data.py
-│                              + fetch_latest.py + ejemplos
+│                              + fetch_latest.py + sync_texts.py (v1.9.0)
+│                              + ejemplos
 ├── data/
 │   ├── loto_leidsa_2024-01-01_a_2026-12-09.csv
 │   └── README.md
@@ -347,7 +343,7 @@ JSON público de La Banca (labanca.do, licencia CC BY 4.0, con atribución en
 tras revisión humana de la pull request; nunca se hace scraping de
 leidsa.com.
 Las fuentes son agregadores, no la web oficial de Leidsa; el resultado que
-vale es siempre el oficial. 6 fechas sin sorteo (ver arriba); el Más de
+vale es siempre el oficial. Las fechas sin sorteo están listadas arriba; el Más de
 2024-01-10 no pudo verificarse y queda en blanco en el CSV.
 
 ## Juego responsable

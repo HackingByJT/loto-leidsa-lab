@@ -10,6 +10,92 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 > **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
 > boleto. Ninguna versión de este proyecto predice números ganadores.
 
+## [1.9.0] - 2026-12-14
+
+<!-- Esta sección sirve también como notas de la release v1.9.0 en GitHub. -->
+
+### Resumen de la release
+
+LotoLeidsa Lab v1.9.0 cierra el primer ciclo completo de actualización
+semiautomática: el sorteo del **2026-12-12 (08, 25, 27, 28, 30, 36;
+Más 6; Súper Más 12)** entró por el pipeline, se revisó en pull request
+y se publicó, llevando el dataset a **302 sorteos** (2024-01-03 a
+2026-12-12, 302/308 = 98,1% de cobertura). Todas las cifras se
+recalcularon con 302 sorteos (χ² = 36,48, 39 gl, p = 0,586: compatible
+con el azar; boleto sugerido sin cambios, [2, 3, 10, 20, 22, 35] + Más
+5 + Súper Más 1, que contra el sorteo del 2026-12-12 hizo 0 aciertos).
+Se añade el **historial público walk-forward del boleto sugerido**
+(transparencia/backtest) y la **sincronización automática de textos**
+al añadir un sorteo, y se fusionan las **actualizaciones de acciones
+de Dependabot**. Historia, no predicción: cada sorteo es
+independiente; 6/6 = 1 en 3.838.380 para cualquier boleto. *History,
+not prediction: every draw is independent; 6/6 = 1 in 3,838,380 for
+every ticket.*
+
+- **Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/
+- **Licencia:** Apache 2.0 (sin cambios).
+
+### Añadido
+
+- **Historial público del boleto sugerido (walk-forward)**: para cada
+  sorteo evaluado, el sugerido se calcula solo con los sorteos
+  anteriores (6 más frecuentes previos, desempate por el número menor;
+  Más/Súper Más más frecuentes previos), empezando tras 52 sorteos
+  previos, sin sesgo de selección. Con 302 sorteos: 250 evaluados,
+  237 aciertos, media 0,948 por sorteo frente a 0,90 esperado por
+  azar; distribución 0/1/2/3/4/5/6 = 77/117/48/8/0/0/0; Más acertado
+  17 veces (esperado 20,8) y Súper Más 20 (esperado 16,7); el último
+  evaluado (2026-12-12) hizo 0 aciertos. Visible en la web (pestaña
+  Análisis, ES/EN, calculado en el navegador desde los datos) y en
+  `api/stats.json` (`historial_sugerido`, con los últimos 20
+  registros). Es transparencia/backtest, no predicción ni ventaja.
+- **`tools/sync_texts.py`**: regenera automáticamente las cifras
+  narrativas al añadir un sorteo. Bloques marcados `<!-- sync:… -->`
+  (en `web/app.js`, `// sync:i18n-generado`) en README, skill (x2,
+  idénticas), `data/README.md`, `tools/README.md`, informe
+  (cabecera, conclusión, frecuencias/atrasos, tabla avanzada, tabla
+  Más/Súper Más y apéndice con todos los sorteos) y `web/index.html`
+  (nota Más, backtests, tabla avanzada, fórmulas observadas, con sus
+  traducciones EN generadas en el diccionario i18n). Donde no caben
+  marcadores (frontmatter de la skill, `plugin.json`/
+  `marketplace.json`) se sustituye conteo/periodo con regex.
+  `build_data.py` lo invoca al regenerar (y `fetch_latest.py` a través
+  de él), de modo que el PR de actualización ya trae los textos con
+  las cifras nuevas; `build_data.py --check` y `sync_texts.py --check`
+  fallan si algún bloque queda desincronizado. Idempotente.
+  `stats.json` gana la sección `historial_sugerido`.
+
+### Cambiado
+
+- **Dataset a 302 sorteos** (hasta 2026-12-12) y **todas las cifras
+  recalculadas**: χ² = 36,48, p = 0,586; esperado 45,30 por número;
+  calientes 22 = 62, 35 = 57, 10 = 56, 3 = 54, 2/20 = 53; fríos
+  34 = 33, 16 = 34, 37 = 36, 5 = 37; backtest entrenar 2024–2025 →
+  probar 2026 (99 sorteos): caliente 0,97, fría 0,91, controles 0,86
+  y 1,02 (azar 0,90); tabla avanzada completa, Más (301 valores,
+  p = 0,720) y Súper Más (302 valores, p = 0,108) actualizados en
+  web, README, informe, skill y salidas de ejemplo
+  (`tools/ejemplo-salida*.txt` regeneradas).
+- **Acciones de GitHub actualizadas** fusionando las pull requests de
+  Dependabot (#1–#5).
+- Backtests de `analyze.py`/`advanced.py`/`mas_supermas.py`
+  generalizados por año (últimas dos divisiones), para que sigan
+  funcionando al crecer el dataset; `advanced.py` expone `compute()`
+  reutilizable por `sync_texts.py` (salida CLI sin cambios).
+- Versión 1.9.0 en plugin/marketplace y caché del service worker
+  (`lotoleidsa-lab-v1.9.0`).
+
+### Notas
+
+- Sin cambios de honestidad: historia descriptiva, sorteos
+  independientes, 6/6 = 1 en 3.838.380 para cualquier boleto; ningún
+  número «caliente», «frío» o atrasado tiene ventaja. Los montos de
+  premio siguen sin estar publicados en la ficha oficial de Leidsa:
+  no se promete ningún monto ni se calcula valor esperado.
+- Coste conocido: `build_data.py` y su `--check` ejecutan ahora el
+  análisis avanzado completo (Monte Carlo) al sincronizar textos
+  (~25 s).
+
 ## [1.8.0] - 2026-12-12
 
 <!-- Esta sección sirve también como notas de la release v1.8.0 en GitHub. -->
