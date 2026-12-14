@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LotoLeidsa Lab — análisis estadístico avanzado (solo biblioteca estándar).
 
-Pruebas sobre el dataset completo (301 sorteos, 2024-2026):
+Pruebas sobre el dataset completo (2024-2026):
 solapamiento entre sorteos consecutivos, huecos entre apariciones,
 miércoles vs. sábado, estabilidad por año, co-ocurrencia de pares,
 suma y pares/impares, Más y Súper Más, corrección de Bonferroni,
@@ -26,7 +26,7 @@ from itertools import combinations
 
 DEFAULT_CSV = "data/loto_leidsa_2024-01-01_a_2026-12-09.csv"
 SEED = 20261211
-MC_PERIODS = 10000       # periodos simulados de 301 sorteos
+MC_PERIODS = 10000       # periodos simulados del tamaño del dataset
 MC_PAIR_PERIODS = 2000   # periodos para el máximo de pares (más costoso)
 PERMUTATIONS = 5000      # permutaciones miércoles/sábado
 
@@ -127,22 +127,21 @@ def chi2_uniform(counts, expected):
     return sum((c - expected) ** 2 / expected for c in counts)
 
 
-def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_CSV
-    rows = load(path)
+def compute(rows, emit=lambda *a, **k: None, path=None):
+    """Calcula las 10 pruebas; emit=print reproduce la salida CLI."""
     n = len(rows)
     for r in rows:
         if len(set(r["numeros"])) != 6 or any(x < 1 or x > 40 for x in r["numeros"]):
-            print("Sorteo inválido:", r)
-            return 1
+            raise ValueError(f"Sorteo inválido: {r}")
     freq = Counter()
     for r in rows:
         freq.update(r["numeros"])
     exp = n * 6 / 40
-    print("LotoLeidsa Lab — análisis avanzado (historia, no pronóstico)")
-    print(f"CSV: {path}")
-    print(f"Sorteos: {n}  ({rows[0]['fecha']} a {rows[-1]['fecha']})")
-    print("Aviso: ninguna prueba de este script predice el próximo sorteo; "
+    emit("LotoLeidsa Lab — análisis avanzado (historia, no pronóstico)")
+    if path:
+        emit(f"CSV: {path}")
+    emit(f"Sorteos: {n}  ({rows[0]['fecha']} a {rows[-1]['fecha']})")
+    emit("Aviso: ninguna prueba de este script predice el próximo sorteo; "
           "6/6 = 1 en 3.838.380 (0,000026%) para cualquier boleto.")
 
     # 1. Solapamiento entre sorteos consecutivos
@@ -159,11 +158,11 @@ def main():
         o = sum(obs_ov[k] for k in ks)
         e = len(overlaps) * sum(p_ov[k] for k in ks)
         chi2_ov += (o - e) ** 2 / e
-    print(f"\n1) Solapamiento consecutivo ({len(overlaps)} pares de sorteos): "
+    emit(f"\n1) Solapamiento consecutivo ({len(overlaps)} pares de sorteos): "
           f"media {mean_ov:.3f} (esperada 0,900)")
-    print("   Distribución observada:", dict(sorted(obs_ov.items())),
+    emit("   Distribución observada:", dict(sorted(obs_ov.items())),
           "| esperada:", {k: round(len(overlaps) * p_ov[k], 1) for k in range(7)})
-    print(f"   Chi-cuadrado (agrupado >=4): chi2 = {chi2_ov:.2f}, gl = 4, p = {chi2_p(chi2_ov, 4):.3f}")
+    emit(f"   Chi-cuadrado (agrupado >=4): chi2 = {chi2_ov:.2f}, gl = 4, p = {chi2_p(chi2_ov, 4):.3f}")
 
     # 2. Huecos entre apariciones vs geométrica(p=0,15)
     positions = {k: [] for k in range(1, 41)}
@@ -188,9 +187,9 @@ def main():
         cum += gap_counts[g]
         d_ks = max(d_ks, abs(cum / len(gaps) - (1 - (1 - p) ** g)))
     lam = (math.sqrt(len(gaps)) + 0.12 + 0.11 / math.sqrt(len(gaps))) * d_ks
-    print(f"\n2) Huecos entre apariciones: {len(gaps)} huecos, media {mean_gap:.2f} sorteos "
+    emit(f"\n2) Huecos entre apariciones: {len(gaps)} huecos, media {mean_gap:.2f} sorteos "
           f"(esperada geométrica 1/0,15 = {1/p:.2f}), máximo {max_gap}")
-    print(f"   KS vs geométrica(p=0,15): D = {d_ks:.4f}, p aprox. = {kolmogorov_sf(lam):.3f} "
+    emit(f"   KS vs geométrica(p=0,15): D = {d_ks:.4f}, p aprox. = {kolmogorov_sf(lam):.3f} "
           "(aprox.: la geométrica es discreta)")
     gap_bins = [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 8), (9, 12), (13, None)]
     chi2_gap = 0.0
@@ -199,7 +198,7 @@ def main():
         prob = (1 - p) ** (a - 1) - ((1 - p) ** b if b is not None else 0.0)
         e = len(gaps) * prob
         chi2_gap += (o - e) ** 2 / e
-    print(f"   Chi-cuadrado huecos (8 grupos): chi2 = {chi2_gap:.2f}, gl = 7, "
+    emit(f"   Chi-cuadrado huecos (8 grupos): chi2 = {chi2_gap:.2f}, gl = 7, "
           f"p = {chi2_p(chi2_gap, 7):.3f}")
 
     # 3. Miércoles vs sábado (permutación de etiquetas)
@@ -232,7 +231,7 @@ def main():
         if weekday_chi2(pool[:len(wed)], pool[len(wed):]) >= chi2_ws:
             perm_ge += 1
     p_perm = (perm_ge + 1) / (PERMUTATIONS + 1)
-    print(f"\n3) Miércoles ({len(wed)}) vs sábado ({len(sat)})"
+    emit(f"\n3) Miércoles ({len(wed)}) vs sábado ({len(sat)})"
           + (f" [otros días: {other}]" if other else "") +
           f": chi2 homogeneidad = {chi2_ws:.2f}, gl = 39, p chi2 = {chi2_p(chi2_ws, 39):.3f}, "
           f"p permutación ({PERMUTATIONS}) = {p_perm:.3f}")
@@ -242,7 +241,7 @@ def main():
     for r in rows:
         years.setdefault(r["date"].year, []).append(r)
     freq_year = {}
-    print("\n4) Estabilidad por año:")
+    emit("\n4) Estabilidad por año:")
     for y in sorted(years):
         fy = Counter()
         for r in years[y]:
@@ -250,10 +249,10 @@ def main():
         freq_year[y] = [fy[k] for k in range(1, 41)]
         ey = len(years[y]) * 6 / 40
         cy = chi2_uniform(freq_year[y], ey)
-        print(f"   {y}: {len(years[y])} sorteos, chi2 = {cy:.2f}, gl = 39, p = {chi2_p(cy, 39):.3f}")
+        emit(f"   {y}: {len(years[y])} sorteos, chi2 = {cy:.2f}, gl = 39, p = {chi2_p(cy, 39):.3f}")
     ys = sorted(years)
     for a, b in [(ys[0], ys[1]), (ys[1], ys[2]), (ys[0], ys[2])]:
-        print(f"   Correlación de frecuencias {a}-{b}: r = {corr(freq_year[a], freq_year[b]):.2f}")
+        emit(f"   Correlación de frecuencias {a}-{b}: r = {corr(freq_year[a], freq_year[b]):.2f}")
 
     # 5. Co-ocurrencia de pares
     pair_counts = Counter()
@@ -263,7 +262,7 @@ def main():
     exp_pair = n * math.comb(6, 2) / math.comb(40, 2)
     top_pairs = pair_counts.most_common(5)
     max_pair = top_pairs[0][1]
-    print(f"\n5) Pares: esperado por par {exp_pair:.2f} veces; máximo observado {max_pair} "
+    emit(f"\n5) Pares: esperado por par {exp_pair:.2f} veces; máximo observado {max_pair} "
           f"({top_pairs[0][0][0]}-{top_pairs[0][0][1]}); top 5: "
           + ", ".join(f"{a}-{b}={c}" for (a, b), c in top_pairs))
 
@@ -283,12 +282,12 @@ def main():
         o = sum(evens[k] for k in ks)
         e = sum(exp_ev[k] for k in ks)
         chi2_ev += (o - e) ** 2 / e
-    print(f"\n6) Suma por sorteo: media {mean_sum:.1f} (esperada 123,0), "
+    emit(f"\n6) Suma por sorteo: media {mean_sum:.1f} (esperada 123,0), "
           f"desv. típica {math.sqrt(var_sum):.1f} (teórica {math.sqrt(var_theo):.1f}), "
           f"z de la media = {z_sum:.2f}, p = {2 * norm_sf(abs(z_sum)):.3f}")
-    print(f"   Pares por sorteo: observado {dict(sorted(evens.items()))}, "
+    emit(f"   Pares por sorteo: observado {dict(sorted(evens.items()))}, "
           f"esperado {{ {', '.join(f'{k}: {exp_ev[k]:.1f}' for k in range(7))} }}")
-    print(f"   Chi-cuadrado pares (agrupado): chi2 = {chi2_ev:.2f}, gl = 4, p = {chi2_p(chi2_ev, 4):.3f}")
+    emit(f"   Chi-cuadrado pares (agrupado): chi2 = {chi2_ev:.2f}, gl = 4, p = {chi2_p(chi2_ev, 4):.3f}")
 
     # 7. Más y Súper Más
     for label, key, kmax in (("Más", "mas", 12), ("Súper Más", "supermas", 15)):
@@ -297,7 +296,7 @@ def main():
         counts = [c[k] for k in range(1, kmax + 1)]
         e = len(vals) / kmax
         chi2 = chi2_uniform(counts, e)
-        print(f"\n7) {label} (1-{kmax}): {len(vals)} valores"
+        emit(f"\n7) {label} (1-{kmax}): {len(vals)} valores"
               + (f", {n - len(vals)} sin dato" if len(vals) < n else "") +
               f", esperado {e:.1f} por número, chi2 = {chi2:.2f}, gl = {kmax - 1}, "
               f"p = {chi2_p(chi2, kmax - 1):.3f}; conteos {counts}")
@@ -309,10 +308,10 @@ def main():
     cold = min(zs, key=lambda k: zs[k])
     for label, k in (("más caliente", hot), ("más frío", cold)):
         p_raw = 2 * norm_sf(abs(zs[k]))
-        print(f"\n8) Número {label}: {k} = {freq[k]} veces (esperado {exp:.2f}), "
+        emit(f"\n8) Número {label}: {k} = {freq[k]} veces (esperado {exp:.2f}), "
               f"z = {zs[k]:+.2f}, p sin corregir = {p_raw:.4f}, "
               f"p Bonferroni (x40) = {min(1.0, p_raw * 40):.3f}")
-    print(f"   Umbral Bonferroni para 40 números: p < {0.05/40:.4f}")
+    emit(f"   Umbral Bonferroni para 40 números: p < {0.05/40:.4f}")
     # z crítico exacto por bisección
     lo, hi = 0.0, 10.0
     for _ in range(80):
@@ -321,22 +320,22 @@ def main():
             lo = mid
         else:
             hi = mid
-    print(f"   |z| crítico Bonferroni exacto: {(lo + hi) / 2:.2f}")
+    emit(f"   |z| crítico Bonferroni exacto: {(lo + hi) / 2:.2f}")
 
     # 9. Bayes: Beta posterior
-    print("\n9) Bayes (posterior Beta por número):")
+    emit("\n9) Bayes (posterior Beta por número):")
     for label, k in (("más caliente", hot), ("más frío", cold)):
         post_uniform = (freq[k] + 1) / (n + 2)
         # Prior informativa centrada en 15%: Beta(15,85) = 100 pseudo-sorteos
         post_shrink = (freq[k] + 15) / (n + 100)
-        print(f"   {k} ({label}, {freq[k]}/{n} = {100*freq[k]/n:.1f}%): "
+        emit(f"   {k} ({label}, {freq[k]}/{n} = {100*freq[k]/n:.1f}%): "
               f"media posterior prior uniforme Beta(1,1) = {100*post_uniform:.1f}%; "
               f"con contracción Beta(15,85) hacia 15% = {100*post_shrink:.1f}%")
-    print("   Nota: elegir el máximo de 40 números sesga la estimación al alza; "
+    emit("   Nota: elegir el máximo de 40 números sesga la estimación al alza; "
           "tras Bonferroni no es significativo (ver punto 8).")
 
     # 10. Monte Carlo: periodos completos de n sorteos
-    print(f"\n10) Monte Carlo (semilla {SEED}, {MC_PERIODS} periodos de {n} sorteos):")
+    emit(f"\n10) Monte Carlo (semilla {SEED}, {MC_PERIODS} periodos de {n} sorteos):")
     rng = random.Random(SEED + 1)
     chi2_obs = chi2_uniform([freq[k] for k in range(1, 41)], exp)
     max_obs, min_obs = max(freq.values()), min(freq.values())
@@ -350,31 +349,34 @@ def main():
     hot_obs = sum(len(hot_pick & set(r["numeros"])) for r in test) / len(test)
     sim_chi2, sim_max, sim_min, sim_hot = [], [], [], []
     n_train, n_test = len(train), len(test)
+    sample = rng.sample
+    population = range(1, 41)
     for _ in range(MC_PERIODS):
         sim_freq = [0] * 41
         sim_train_freq = [0] * 41
         test_draws = []
-        for i in range(n):
-            draw = rng.sample(range(1, 41), 6)
+        for i in range(n_train):
+            for x in sample(population, 6):
+                sim_freq[x] += 1
+                sim_train_freq[x] += 1
+        for i in range(n_test):
+            draw = sample(population, 6)
             for x in draw:
                 sim_freq[x] += 1
-                if i < n_train:
-                    sim_train_freq[x] += 1
-            if i >= n_train:
-                test_draws.append(draw)
+            test_draws.append(draw)
         counts = sim_freq[1:]
         sim_chi2.append(chi2_uniform(counts, exp))
         sim_max.append(max(counts))
         sim_min.append(min(counts))
-        pick = set(sorted(range(1, 41), key=lambda k: (-sim_train_freq[k], k))[:6])
-        sim_hot.append(sum(len(pick & set(d)) for d in test_draws) / n_test)
+        pick = set(sorted(population, key=lambda k: (-sim_train_freq[k], k))[:6])
+        sim_hot.append(sum(len(pick.intersection(d)) for d in test_draws) / n_test)
     for label, sims, obs, fmt in (
             ("chi-cuadrado de uniformidad", sim_chi2, chi2_obs, "{:.2f}"),
             ("frecuencia máxima", sim_max, max_obs, "{:.0f}"),
             ("frecuencia mínima", sim_min, min_obs, "{:.0f}"),
             ("media backtest caliente 2024-2025->2026", sim_hot, hot_obs, "{:.3f}")):
         s = sorted(sims)
-        print(f"   {label}: observado {fmt.format(obs)}, "
+        emit(f"   {label}: observado {fmt.format(obs)}, "
               f"simulado mediana {fmt.format(percentile(s, 0.5))}, "
               f"rango 5-95% [{fmt.format(percentile(s, 0.05))}, {fmt.format(percentile(s, 0.95))}], "
               f"percentil del observado = {pct_rank(s, obs):.1f}")
@@ -389,14 +391,59 @@ def main():
                 pc[(a, b)] += 1
         sim_max_pair.append(max(pc.values()))
     s = sorted(sim_max_pair)
-    print(f"   máximo de pares ({MC_PAIR_PERIODS} periodos): observado {max_pair}, "
+    emit(f"   máximo de pares ({MC_PAIR_PERIODS} periodos): observado {max_pair}, "
           f"simulado mediana {percentile(s, 0.5)}, rango 5-95% "
           f"[{percentile(s, 0.05)}, {percentile(s, 0.95)}], "
           f"percentil del observado = {pct_rank(s, max_pair):.1f}")
 
-    print("\nVeredicto: si los p-valores no son pequeños y los percentiles Monte Carlo "
+    result = {
+        "n": n, "mean_overlap": mean_ov, "chi2_overlap": chi2_ov,
+        "p_overlap": chi2_p(chi2_ov, 4), "gaps": len(gaps),
+        "mean_gap": mean_gap, "max_gap": max_gap, "ks_d": d_ks,
+        "ks_p": kolmogorov_sf(lam), "chi2_gap": chi2_gap,
+        "p_gap": chi2_p(chi2_gap, 7), "wed": len(wed), "sat": len(sat),
+        "chi2_ws": chi2_ws, "p_ws": chi2_p(chi2_ws, 39), "p_perm": p_perm,
+        "years": {y: {"n": len(years[y]),
+                      "chi2": chi2_uniform(freq_year[y], len(years[y]) * 6 / 40),
+                      "p": chi2_p(chi2_uniform(freq_year[y], len(years[y]) * 6 / 40), 39)}
+                  for y in ys},
+        "corr_years": {(a, b): corr(freq_year[a], freq_year[b])
+                       for a, b in [(ys[0], ys[1]), (ys[1], ys[2]), (ys[0], ys[2])]},
+        "exp_pair": exp_pair, "top_pairs": top_pairs, "max_pair": max_pair,
+        "mean_sum": mean_sum, "sd_sum": math.sqrt(var_sum),
+        "sd_theo": math.sqrt(var_theo), "z_sum": z_sum,
+        "p_sum": 2 * norm_sf(abs(z_sum)), "evens": dict(sorted(evens.items())),
+        "exp_evens": exp_ev, "chi2_evens": chi2_ev,
+        "p_evens": chi2_p(chi2_ev, 4),
+        "hot": hot, "cold": cold, "freq": dict(freq), "expected": exp,
+        "z_hot": zs[hot], "z_cold": zs[cold],
+        "p_hot_raw": 2 * norm_sf(abs(zs[hot])),
+        "p_cold_raw": 2 * norm_sf(abs(zs[cold])),
+        "chi2": chi2_obs, "hot_backtest": hot_obs,
+        "mc": {label: {"obs": obs, "median": percentile(sorted(sims), 0.5),
+                       "p05": percentile(sorted(sims), 0.05),
+                       "p95": percentile(sorted(sims), 0.95),
+                       "pct": pct_rank(sorted(sims), obs)}
+               for label, sims, obs in (
+                   ("chi2", sim_chi2, chi2_obs), ("max_freq", sim_max, max_obs),
+                   ("min_freq", sim_min, min_obs), ("hot_backtest", sim_hot, hot_obs))},
+        "mc_max_pair_pct": pct_rank(s, max_pair),
+        "mc_max_pair_median": percentile(s, 0.5),
+    }
+    emit("\nVeredicto: si los p-valores no son pequeños y los percentiles Monte Carlo "
           "no son extremos, todo es compatible con el azar. Ninguna de estas "
           "pruebas convierte la historia en predicción: 6/6 = 0,000026% por boleto.")
+    return result
+
+
+def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_CSV
+    rows = load(path)
+    try:
+        compute(rows, emit=print, path=path)
+    except ValueError as e:
+        print(e)
+        return 1
     return 0
 
 

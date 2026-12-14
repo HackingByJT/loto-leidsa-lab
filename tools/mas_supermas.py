@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LotoLeidsa Lab v1.4.0 — análisis de Más (1-12) y Súper Más (1-15).
+"""LotoLeidsa Lab — análisis de Más (1-12) y Súper Más (1-15).
 
 Solo biblioteca estándar de Python. Monte Carlo y permutaciones con
 semilla fija (20261211), para que la salida sea reproducible.
@@ -14,8 +14,8 @@ y cada número de Súper Más 1/15 en el próximo sorteo, salga lo que
 salga en estas tablas. El retraso tampoco hace a un número "debido".
 
 Dato faltante: el Más del 2024-01-10 está en blanco en el CSV. Se
-excluye de todo cálculo de Más (300 valores) y de la co-ocurrencia
-(300 parejas); nunca se inventa ni se imputa. Súper Más tiene 301.
+excluye de todo cálculo de Más y de la co-ocurrencia; nunca se
+inventa ni se imputa.
 
 Licencia Apache 2.0 (ver LICENSE).
 """
@@ -244,7 +244,7 @@ def main():
                 return 1
 
     rng = random.Random(SEED)
-    print("LotoLeidsa Lab v1.4.0 — Más (1-12) y Súper Más (1-15): "
+    print("LotoLeidsa Lab — Más (1-12) y Súper Más (1-15): "
           "historia, no pronóstico")
     print(f"CSV: {path}")
     print(f"Sorteos: {n}  ({rows[0]['fecha']} a {rows[-1]['fecha']})")
@@ -502,7 +502,11 @@ def main():
     for label, key, kmax in GAMES:
         chance = 1.0 / kmax
         print(f"\n   {label} (azar = {pct(chance, 4)} por sorteo):")
-        for train_years, test_year in (((2024,), 2025), ((2024, 2025), 2026)):
+        years_all = sorted({r["date"].year for r in rows})
+        splits = [(tuple(years_all[:i]), years_all[i])
+                  for i in (len(years_all) - 2, len(years_all) - 1)
+                  if i >= 1]
+        for train_years, test_year in splits:
             train = [r[key] for r in rows
                      if r["date"].year in train_years and r[key] is not None]
             test = [r[key] for r in rows

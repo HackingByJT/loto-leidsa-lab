@@ -9,6 +9,7 @@ python3 tools/analyze.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 python3 tools/advanced.py            # 10 pruebas avanzadas, ~25 s
 python3 tools/fetch_latest.py --dry-run
 python3 tools/build_data.py
+python3 tools/sync_texts.py --check   # verifica textos sync (v1.9.0)
 ```
 
 > Estadística histórica descriptiva, no predicción. 6/6 = 1 en 3.838.380
@@ -20,22 +21,21 @@ python3 tools/build_data.py
 2. Frecuencia 1–40, % de sorteos, desviación vs esperado (n × 6 / 40),
    última aparición y atraso.
 3. Chi-cuadrado de uniformidad (39 gl) y p aproximado sin SciPy.
-4. Backtests: entrenar 2024 → probar 2025, y entrenar 2024–2025 → probar
-   2026. Calientes/fríos elegidos solo con el entrenamiento, dos controles
-   fijos, azar esperado 0,90 aciertos/sorteo.
+4. Backtests por año (últimas dos divisiones: entrenar con los años
+   anteriores, probar en el año siguiente). Calientes/fríos elegidos
+   solo con el entrenamiento, dos controles fijos, azar esperado 0,90
+   aciertos/sorteo.
 5. Suma media por sorteo y distribución par/impar.
 
-Salida de ejemplo en `ejemplo-salida.txt` (301 sorteos). Debe coincidir
-con el informe: 22 = 62 veces, 34 = 33 veces, χ² ≈ 37,06, p ≈ 0,559.
+<!-- sync:tools-analyze -->
+Salida de ejemplo en `ejemplo-salida.txt` (302 sorteos). Debe coincidir con el informe: 22 = 62 veces, 34 = 33 veces, χ² ≈ 36,48, p ≈ 0,586.
+<!-- /sync:tools-analyze -->
 
 ## advanced.py — análisis estadístico avanzado
 
-Diez pruebas reproducibles (semilla fija) sobre los 301 sorteos:
-solapamiento entre sorteos consecutivos, huecos entre apariciones vs.
-geométrica, miércoles vs. sábado (permutación), estabilidad por año,
-co-ocurrencia de pares, suma y pares/impares, Más y Súper Más,
-z por número con corrección de Bonferroni, contracción bayesiana y
-Monte Carlo (10.000 periodos de 301 sorteos). Tarda ~25 s.
+<!-- sync:tools-advanced -->
+Diez pruebas reproducibles (semilla fija) sobre los 302 sorteos: solapamiento entre sorteos consecutivos, huecos entre apariciones vs. geométrica, miércoles vs. sábado (permutación), estabilidad por año, co-ocurrencia de pares, suma y pares/impares, Más y Súper Más, z por número con corrección de Bonferroni, contracción bayesiana y Monte Carlo (10.000 periodos de 302 sorteos). Tarda ~25 s.
+<!-- /sync:tools-advanced -->
 Salida de ejemplo en `ejemplo-salida-avanzada.txt`. Veredicto: todo
 compatible con el azar; ninguna prueba predice el próximo sorteo.
 
@@ -46,15 +46,9 @@ python3 tools/mas_supermas.py
 python3 tools/mas_supermas.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 ```
 
-Solo biblioteca estándar, semilla fija 20261211. Analiza Más (1–12, 300
-valores; el de 2024-01-10 está en blanco y se excluye, nunca se inventa)
-y Súper Más (1–15, 301 valores): frecuencias y atrasos, chi-cuadrado de
-uniformidad (Más p = 0,713; Súper Más p = 0,110), Bonferroni, huecos vs.
-geométrica, miércoles vs. sábado, estabilidad anual, backtests de
-calientes/fríos, parejas Más×Súper Más con Monte Carlo, independencia
-frente a la suma principal y probabilidades exactas combinadas
-(6/6+Más = 1 en 46.060.560; 6/6+ambos = 1 en 690.908.400). Historia
-descriptiva, no predicción: cada Más 1/12 y cada Súper Más 1/15.
+<!-- sync:tools-mas -->
+Solo biblioteca estándar, semilla fija 20261211. Analiza Más (1–12, 301 valores; el de 2024-01-10 está en blanco y se excluye, nunca se inventa) y Súper Más (1–15, 302 valores): frecuencias y atrasos, chi-cuadrado de uniformidad (Más p = 0,720; Súper Más p = 0,108), Bonferroni, huecos vs. geométrica, miércoles vs. sábado, estabilidad anual, backtests de calientes/fríos, parejas Más×Súper Más con Monte Carlo, independencia frente a la suma principal y probabilidades exactas combinadas (6/6+Más = 1 en 46.060.560; 6/6+ambos = 1 en 690.908.400). Historia descriptiva, no predicción: cada Más 1/12 y cada Súper Más 1/15.
+<!-- /sync:tools-mas -->
 Salida de ejemplo: `ejemplo-salida-mas-supermas.txt`.
 
 ## fetch_latest.py — buscar y validar el sorteo más reciente (v1.3.0)
@@ -107,7 +101,7 @@ Códigos de salida:
 
 ```bash
 python3 tools/build_data.py              # regenera todo desde el CSV más reciente
-python3 tools/build_data.py --check      # solo valida el CSV, sin escribir
+python3 tools/build_data.py --check      # valida CSV, sitemap y textos sync, sin escribir
 python3 tools/build_data.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 ```
 
@@ -121,12 +115,61 @@ determinista:
   (https://hackingbyjt.github.io/loto-leidsa-lab/api/stats.json).
 - `web/feed.xml` — feed Atom con los últimos resultados
   (https://hackingbyjt.github.io/loto-leidsa-lab/feed.xml).
+- `web/sitemap.xml` — sitemap SEO (`lastmod` = fecha del último sorteo).
+- Los bloques `sync` de textos narrativos (ver `sync_texts.py`, abajo)
+  y, dentro de `stats.json`, la sección `historial_sugerido`.
 
 Ejecútalo tras cualquier cambio en el CSV y commitea los archivos
-generados junto con el CSV, para que web, API y feed nunca diverjan de
-los datos. Las cifras narrativas (README, informe) no se regeneran solas:
-hay que refrescarlas con `analyze.py`/`advanced.py` (ver
-`../CONTRIBUTING.md`).
+generados junto con el CSV, para que web, API, feed y textos nunca
+diverjan de los datos. `--check` falla si el CSV es inválido, si
+`web/sitemap.xml` no coincide con el generado o si algún bloque `sync`
+está desincronizado (lo usa CI).
+
+## sync_texts.py — textos narrativos sincronizados (v1.9.0)
+
+```bash
+python3 tools/sync_texts.py           # regenera los bloques sync
+python3 tools/sync_texts.py --check   # verifica sin escribir
+```
+
+Al añadir un sorteo, las cifras de los textos se regeneran solas.
+`build_data.py` lo invoca automáticamente (y `fetch_latest.py` a través
+de `build_data.py`), así que el PR de actualización ya trae README,
+skill, informe y web con las cifras nuevas. Solo se reescribe el
+interior de bloques marcados, de forma idempotente:
+
+```markdown
+<!-- sync:nombre -->
+…contenido generado, no editar a mano…
+<!-- /sync:nombre -->
+```
+
+(en `web/app.js`: `// sync:i18n-generado` … `// /sync:i18n-generado`,
+con las traducciones EN de los textos generados de `web/index.html`).
+
+Archivos con bloques `sync`: `README.md` (badge, periodo, hallazgos,
+resúmenes avanzado y Más/Súper Más, boleto sugerido, historial),
+`data/README.md`, `tools/README.md` (este archivo),
+`skills/loto-leidsa/SKILL.md` y `.claude/skills/loto-leidsa/SKILL.md`
+(idénticas), `docs/INFORME_LOTO_2024_2026.md` (cabecera, conclusión,
+frecuencias/atrasos, tabla avanzada, tabla Más/Súper Más, apéndice con
+todos los sorteos), `web/index.html` (nota Más, backtests, tabla
+avanzada, fórmulas observadas) y `web/app.js` (diccionario i18n
+generado). Donde no caben marcadores (frontmatter de la skill,
+`plugin.json`/`marketplace.json`) se sustituye el conteo/periodo con
+regex. `build_data.py --check` y `sync_texts.py --check` fallan si
+algún bloque no coincide con lo generado desde el CSV.
+
+El mismo módulo calcula el **historial walk-forward del boleto
+sugerido** (`historial_sugerido` en `stats.json`): para cada sorteo
+evaluado, el sugerido son los 6 números más frecuentes de los sorteos
+*anteriores* (desempate: el número menor), con el Más/Súper Más más
+frecuentes previos, empezando tras 52 sorteos previos. Es
+transparencia/backtest, no predicción: 6/6 = 1 en 3.838.380 para
+cualquier boleto.
+
+Coste: regenerar los bloques ejecuta el análisis avanzado completo
+(Monte Carlo), así que `build_data.py`/`--check` tardan ~25 s.
 
 ## Aviso
 

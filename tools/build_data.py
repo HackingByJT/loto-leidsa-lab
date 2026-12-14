@@ -14,12 +14,18 @@ fecha sale de los datos):
   web/feed.xml         Atom con los últimos 10 sorteos
   web/sitemap.xml      sitemap SEO (v1.6.0); <lastmod> = fecha del
                        último sorteo, determinista (nunca "ahora")
+  textos narrativos    bloques sync de README, skill (x2), data/README,
+                       tools/README, informe, web/index.html y el
+                       diccionario i18n de web/app.js, regenerados por
+                       tools/sync_texts.py (v1.9.0); stats.json incluye
+                       además historial_sugerido (walk-forward)
 
 Uso:
     python3 tools/build_data.py [ruta/al/csv] [--check] [--root DIR]
 
---check valida el CSV y que web/sitemap.xml coincide con el generado
-desde los datos, sin escribir nada (lo usa CI).
+--check valida el CSV, que web/sitemap.xml coincide con el generado
+desde los datos y que los bloques sync de textos están sincronizados,
+sin escribir nada (lo usa CI).
 --root es la raíz del proyecto (por defecto, la carpeta padre de tools/).
 
 Aviso de honestidad: esto es historia descriptiva, NO predicción. Cada
@@ -43,6 +49,9 @@ from collections import Counter
 from datetime import date
 from math import comb
 from xml.sax.saxutils import escape as xml_escape
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sync_texts  # noqa: E402
 
 SITE = "https://hackingbyjt.github.io/loto-leidsa-lab/"
 DISCLAIMER = (
@@ -360,6 +369,7 @@ def compute_stats(draws):
             "por_aciertos": probabilidades,
             "nota": "Hipergeométrica exacta: C(6,k)*C(34,6-k)/C(40,6).",
         },
+        "historial_sugerido": sync_texts.history_summary(draws),
         "mas": extra_stats(draws, "mas", 12, "Más"),
         "supermas": extra_stats(draws, "supermas", 15, "Súper Más"),
         "probabilidades_combinadas": {
@@ -456,7 +466,7 @@ def check_sitemap(root, draws):
 
 
 def build(root, csv_path):
-    """Valida el CSV y regenera data.js, api/*.json, feed.xml, sitemap."""
+    """Valida el CSV y regenera datos, feed, sitemap y textos sync."""
     draws = load_draws(csv_path)
     outputs = {
         os.path.join(root, "web", "data.js"):
@@ -474,6 +484,12 @@ def build(root, csv_path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(content)
+    # Textos narrativos sincronizados (v1.9.0): el PR de actualización
+    # incluye README/skill/informe/web ya con las cifras nuevas.
+    for relpath in sync_texts.apply_sync(root, draws):
+        path = os.path.join(root, relpath)
+        with open(path, encoding="utf-8") as f:
+            outputs[path] = f.read()
     return draws, outputs
 
 
@@ -491,13 +507,18 @@ def main(argv=None):
         if args.check:
             draws = load_draws(csv_path)
             check_sitemap(args.root, draws)
+            changed = sync_texts.apply_sync(args.root, draws, check=True)
+            if changed:
+                raise DataError(
+                    "textos desincronizados: " + ", ".join(changed)
+                    + "; ejecuta python3 tools/build_data.py")
             print(f"OK: {len(draws)} sorteos válidos en {csv_path} "
                   f"({draws[0]['fecha']} a {draws[-1]['fecha']}); "
                   f"web/sitemap.xml al día (lastmod "
-                  f"{draws[-1]['fecha']})")
+                  f"{draws[-1]['fecha']}); textos sync al día")
             return 0
         draws, outputs = build(args.root, csv_path)
-    except (DataError, OSError) as e:
+    except (DataError, sync_texts.SyncError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
     stats = compute_stats(draws)

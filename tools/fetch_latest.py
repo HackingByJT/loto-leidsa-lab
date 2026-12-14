@@ -152,10 +152,13 @@ Archivos regenerados por `tools/build_data.py`: CSV, `web/data.js`,
 `web/api/draws.json`, `web/api/stats.json`, `web/feed.xml`.
 
 ### ⚠️ Antes de fusionar
-Las estadísticas narrativas de `README.md`, `docs/INFORME_LOTO_2024_2026.md`
-y la salida avanzada (`tools/ejemplo-salida*.txt`, conteos, chi-cuadrado,
-boleto histórico) **deben refrescarse** con el nuevo sorteo; este PR solo
-actualiza datos y artefactos generados. Verificar además el resultado
+Las cifras de los bloques `sync` de `README.md`,
+`docs/INFORME_LOTO_2024_2026.md`, la skill, `data/README.md`,
+`tools/README.md`, `web/index.html`/`web/app.js` y el historial del
+boleto sugerido en `api/stats.json` **se regeneraron automáticamente**
+con este sorteo (`tools/sync_texts.py`, v1.9.0); revisar el diff antes
+de fusionar y refrescar a mano `tools/ejemplo-salida*.txt` si se
+quiere (salidas de ejemplo, no cifras de portada). Verificar además el resultado
 contra el oficial de LEIDSA, que siempre prevalece.
 
 _Historia descriptiva, no predicción: cada sorteo es independiente y
@@ -279,10 +282,11 @@ def main(argv=None):
                       newline="\n") as f:
                 f.write(pr_body(draw, second_url))
             print(f"PR body: {args.pr_body_file}")
-        print("Recordatorio: refrescar estadísticas narrativas "
-              "(README, informe, salida avanzada) antes de fusionar.")
+        print("Textos sync regenerados automáticamente (v1.9.0); "
+              "revisar el diff antes de fusionar.")
         return EXIT_OK
-    except (FetchError, build_data.DataError, OSError) as e:
+    except (FetchError, build_data.DataError,
+            build_data.sync_texts.SyncError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         print("No se cambió nada.", file=sys.stderr)
         return EXIT_VALIDATION

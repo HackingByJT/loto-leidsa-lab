@@ -22,8 +22,20 @@ from datetime import date
 
 DEFAULT_CSV = "data/loto_leidsa_2024-01-01_a_2026-12-09.csv"
 # Backtests: (etiqueta, fin del entrenamiento exclusivo, fin de la prueba exclusivo)
-BACKTESTS = [("entrenar 2024 -> probar 2025", "2025-01-01", "2026-01-01"),
-             ("entrenar 2024-2025 -> probar 2026", "2026-01-01", "9999-12-31")]
+def backtests(rows):
+    """Últimas dos divisiones por año: entrenar pasado -> probar año."""
+    years = sorted({int(r["fecha"][:4]) for r in rows})
+    out = []
+    for i in (len(years) - 2, len(years) - 1):
+        if i < 1:
+            continue
+        train, test = years[:i], years[i]
+        label = ("entrenar " + "-".join(map(str, train))
+                 + f" -> probar {test}")
+        out.append((label, f"{test}-01-01",
+                    f"{test + 1}-01-01" if i < len(years) - 1
+                    else "9999-12-31"))
+    return out
 
 
 def gammainc_reg(a, x):
@@ -144,7 +156,7 @@ def main():
               f"{n - 1 - last[k]} sorteos, {dias} días")
 
     # Backtests: elegir solo con el entrenamiento, probar en el futuro
-    for etiqueta, corte, fin in BACKTESTS:
+    for etiqueta, corte, fin in backtests(rows):
         first = [r for r in rows if r["fecha"] < corte]
         second = [r for r in rows if corte <= r["fecha"] < fin]
         if not first or not second:
