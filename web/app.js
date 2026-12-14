@@ -63,27 +63,21 @@
   ". Cada sorteo es independiente. Ningún número ni boleto tiene más probabilidad en el próximo sorteo por haber salido mucho o poco antes. Acertar los 6 números con un boleto es": ". Each draw is independent. No number or ticket is more likely in the next draw for having come up often or rarely before. Matching all 6 numbers with one ticket is",
   ". No hay fórmula que mejore eso: solo comprar más combinaciones.": ". No formula improves on that: only buying more combinations does.",
   "0,000026%": "0.000026%",
-  "0,76": "0.76",
   "0,87": "0.87",
   "0,89": "0.89",
   "0,90": "0.90",
   "0,92": "0.92",
   "0,94": "0.94",
-  "0,98": "0.98",
   "1 en 3.838.380 (0,000026%)": "1 in 3,838,380 (0.000026%)",
   "1 en {den} (1/{den})": "1 in {den} (1/{den})",
   "1,01": "1.01",
   "1,07": "1.07",
   "1.919.190": "1,919,190",
-  "1/p con p = 6/40 = 0,15 → 6,67 sorteos (observado: 6,54).": "1/p with p = 6/40 = 0.15 → 6.67 draws (observed: 6.54).",
-  "22: 20,6% observado → 19,2% con prior hacia 15%; 34: 11,0% → 12,0%": "22: 20.6% observed → 19.2% with a prior toward 15%; 34: 11.0% → 12.0%",
   "3.454.542": "3,454,542",
   "38.384": "38,384",
   "383.838": "383,838",
   "46.060.560": "46,060,560",
   "57.575.700": "57,575,700",
-  "6 × 6/40 = 0,90 números (observado: 0,843).": "6 × 6/40 = 0.90 numbers (observed: 0.843).",
-  "6 × 6/40 = 0,90 por sorteo.": "6 × 6/40 = 0.90 per draw.",
   "690.908.400": "690,908,400",
   ": cada sorteo es independiente y 6/6 = 0,000026% para cualquier boleto.": ": each draw is independent and 6/6 = 0.000026% for any ticket.",
   "; todos tienen 6/6 = 1 en 3.838.380 y 0,90 aciertos esperados por sorteo. No hay ranking de «calidad».": "; they all have 6/6 = 1 in 3,838,380 and 0.90 expected matches per draw. There is no “quality” ranking.",
@@ -129,10 +123,8 @@
   "Aciertos esperados/sorteo": "Expected matches/draw",
   "Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.": "When looking at 40 numbers, one standing out like this is expected by chance. It is not significant.",
   "Analizar mi boleto": "Analyze my ticket",
-  "Análisis avanzado calculado sobre 301 sorteos hasta 2026-12-09; no se recalcula automáticamente al ampliar el dataset.": "Advanced analysis computed over 301 draws through 2026-12-09; it is not recalculated automatically when the dataset grows.",
   "Atraso": "Overdue",
   "Atraso (sorteos)": "Overdue (draws)",
-  "Backtests calculados sobre 301 sorteos hasta 2026-12-09; no se recalculan automáticamente al ampliar el dataset.": "Backtests computed over 301 draws through 2026-12-09; they are not recalculated automatically when the dataset grows.",
   "Barra": "Bar",
   "Boleto cargado desde el enlace y analizado abajo. Historia, no pronóstico: 6/6 = 1 en 3.838.380.": "Ticket loaded from the link and analyzed below. History, not a forecast: 6/6 = 1 in 3,838,380.",
   "Boleto jugado: <strong>{nums}</strong> en {n} sorteos simulados.": "Ticket played: <strong>{nums}</strong> in {n} simulated draws.",
@@ -180,21 +172,16 @@
   "Datos reconstruidos sorteo por sorteo desde agregadores públicos (elnumerodehoy.com, deultimominuto.com, elboletoganador.com, loterianacional.com.do, lotodatard.com, entre otros), cruzados con al menos 2 fuentes cuando fue posible. El resultado que vale es siempre el oficial de Leidsa. Informe completo en el repositorio:": "Data reconstructed draw by draw from public aggregators (elnumerodehoy.com, deultimominuto.com, elboletoganador.com, loterianacional.com.do, lotodatard.com, among others), cross-checked with at least 2 sources where possible. The result that counts is always Leidsa's official one. Full report in the repository:",
   "Desviación": "Deviation",
   "Detalle histórico del número {n}": "Historical detail for number {n}",
-  "Diez pruebas estadísticas sobre los 301 sorteos (reproducibles con": "Ten statistical tests over the 301 draws (reproducible with",
   "Diferencia": "Difference",
   "Déjalos vacíos si no juegas Más/Súper Más. Cualquier valor tiene la misma probabilidad: Más 1/12 y Súper Más 1/15.": "Leave them empty if you don't play Más/Súper Más. Every value has the same probability: Más 1/12 and Súper Más 1/15.",
   "Ej.: Mi boleto": "E.g.: My ticket",
   "Ejemplo: 10, 35, 22, 29, 14, 2": "Example: 10, 35, 22, 29, 14, 2",
   "El boleto del enlace no es válido: deben ser 6 números distintos entre 1 y 40.": "The ticket in the link is not valid: it must be 6 distinct numbers between 1 and 40.",
   "El enlace no es válido: {error}": "The link is not valid: {error}",
-  "El número más caliente (22 = 62)": "The hottest number (22 = 62)",
   "El par más repetido es normal cuando hay 780 pares posibles.": "The most repeated pair is normal when there are 780 possible pairs.",
   "El {label} debe ser un entero entre 1 y {max} (o déjalo vacío).": "The {label} must be a whole number between 1 and {max} (or leave it empty).",
   "En ventana": "In window",
-  "Entrenar 2024 (103) → probar 2025 (100)": "Train 2024 (103) → test 2025 (100)",
-  "Entrenar 2024–2025 (203) → probar 2026 (98)": "Train 2024–2025 (203) → test 2026 (98)",
   "Entrenar con el pasado, probar en el futuro. Azar esperado:": "Train on the past, test on the future. Expected by chance:",
-  "Esperado 5,79 por par; máximo 20-22 = 15 (percentil Monte Carlo 79,7)": "Expected 5.79 per pair; maximum 20-22 = 15 (Monte Carlo percentile 79.7)",
   "Esperado por azar: {esperado} veces por pareja (780 parejas). La más repetida es {a}-{b} con {veces} veces (marcada en rojo), normal al mirar tantas parejas. Ninguna pareja tiene ventaja en el próximo sorteo.": "Expected by chance: {esperado} times per pair (780 pairs). The most repeated is {a}-{b} with {veces} times (outlined in red), normal when looking at so many pairs. No pair has an advantage in the next draw.",
   "Estabilidad por año": "Year-to-year stability",
   "Estadística histórica descriptiva del Loto de Leidsa. Boleto sugerido con probabilidad real y analizador de boleto. Historia, no pronóstico: 6/6 = 1 en 3.838.380 para cualquier boleto.": "Descriptive historical statistics for the Leidsa Loto. Suggested ticket with its real probability and a ticket analyzer. History, not a forecast: 6/6 = 1 in 3,838,380 for any ticket.",
@@ -229,7 +216,6 @@
   "Introduce tus 6 números (1–40, sin repetir) y mira su historia en": "Enter your 6 numbers (1–40, no repeats) and see their history across",
   "Introduce un entero entre 1 y 3.838.380 boletos distintos.": "Enter a whole number between 1 and 3,838,380 distinct tickets.",
   "Juego responsable:": "Responsible play:",
-  "La caliente quedó por debajo del azar en 2025 y apenas por encima en 2026; los controles fijos hicieron lo mismo o mejor. Ninguna estrategia llegó a 5 ni 6 aciertos.": "The hot strategy came in below chance in 2025 and barely above it in 2026; the fixed controls did the same or better. No strategy reached 5 or 6 matches.",
   "La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.": "The estimate moves toward the theoretical 15%; picking the maximum biases it upward.",
   "La tabla de frecuencia de arriba es la alternativa en texto de este gráfico. Ni la frecuencia ni el atraso cambian la probabilidad del próximo sorteo (15% por número).": "The frequency table above is the text alternative for this chart. Neither frequency nor overdue gap changes the next draw's probability (15% per number).",
   "Lo caliente un año no se mantiene caliente al siguiente.": "What is hot one year does not stay hot the next.",
@@ -245,8 +231,6 @@
   "Mapa de calor de pares: veces que cada pareja de números salió junta. Esperado por azar {esperado} por pareja; máximo {a}-{b} con {veces} veces": "Pair heat map: times each pair of numbers came up together. Expected by chance {esperado} per pair; maximum {a}-{b} with {veces} times",
   "Mapa de calor: cada celda es un número del 1 al 40; actívala para ver su detalle": "Heat map: each cell is a number from 1 to 40; activate it to see its detail",
   "Mapa de pares (qué números salen juntos)": "Pair map (which numbers come up together)",
-  "Media 0,843 (esperada 0,900); χ² p = 0,276": "Mean 0.843 (expected 0.900); χ² p = 0.276",
-  "Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,388; χ² p = 0,432": "Mean 6.54 draws (expected 6.67); KS p ≈ 0.388; χ² p = 0.432",
   "Media observada: {media} frente a 123,0 teórica en {total} sorteos. La forma es la campana esperada por azar; una suma «típica» no tiene más probabilidad de ganar.": "Observed mean: {media} vs. 123.0 theoretical in {total} draws. The shape is the bell curve expected by chance; a “typical” sum is no more likely to win.",
   "Media: <strong>{media} aciertos/sorteo</strong> (esperado por azar: 0,900) · Máximo: <strong>{max}</strong> · Al menos 3 aciertos: <strong>{pct}</strong> (teórico: 3,343%).": "Mean: <strong>{media} matches/draw</strong> (expected by chance: 0.900) · Maximum: <strong>{max}</strong> · At least 3 matches: <strong>{pct}</strong> (theoretical: 3.343%).",
   "Mejor coincidencia histórica": "Best historical match",
@@ -254,9 +238,7 @@
   "Menos frecuente(s). Es solo una descripción del pasado: estar «caliente», «frío» o atrasado no cambia la probabilidad del próximo sorteo.": "Least frequent. This is only a description of the past: being “hot”, “cold”, or overdue does not change the next draw's probability.",
   "Metodología y limitaciones": "Methodology and limitations",
   "Misma probabilidad exacta que el sugerido.": "Exactly the same probability as the suggested one.",
-  "Miércoles (149) vs. sábado (152)": "Wednesday (149) vs. Saturday (152)",
   "Modo del mapa de calor": "Heat map mode",
-  "Monte Carlo (10.000 periodos de 301 sorteos)": "Monte Carlo (10,000 periods of 301 draws)",
   "Muestra el último sorteo del Loto de Leidsa en tu sitio web o blog pegando este código donde quieras que aparezca. El widget incluye siempre, fijo y sin opción de quitarlo, el aviso de honestidad: es historia, no pronóstico, y 6/6 = 1 en 3.838.380 para cualquier boleto.": "Show the latest Leidsa Loto draw on your website or blog by pasting this code where you want it to appear. The widget always includes, fixed with no option to remove it, the honesty disclaimer: this is history, not a forecast, and 6/6 = 1 in 3,838,380 for any ticket.",
   "Más (1–12)": "Más (1–12)",
   "Más (1–12) y Súper Más (1–15)": "Más (1–12) and Súper Más (1–15)",
@@ -271,14 +253,12 @@
   "NO una predicción": "NOT a prediction",
   "Nada extremo: periodos puramente aleatorios producen lo mismo o más.": "Nothing extreme: purely random periods produce the same or more.",
   "No es una predicción:": "This is not a prediction:",
-  "No hay patrón predictivo, ni con 301 sorteos.": "There is no predictive pattern, not even with 301 draws.",
   "No hay sorteo registrado el {fecha} en este dataset{rango}": "There is no draw recorded on {fecha} in this dataset{rango}",
   "No se pudo copiar automáticamente en este navegador.": "Could not copy automatically in this browser.",
   "No tienen más probabilidad que cualquier otro boleto.": "They are no more likely than any other ticket.",
   "Nombre": "Name",
   "Nombre para guardar el boleto": "Name for saving the ticket",
   "Nombre:": "Name:",
-  "Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset, así que el Más tiene 300 valores registrados y el Súper Más 301. Los porcentajes y el valor esperado de cada tabla usan esos totales.": "Data note: the Más for the 2024-01-10 draw is missing from the dataset, so Más has 300 recorded values and Súper Más 301. Each table's percentages and expected value use those totals.",
   "Nota: el aviso de «historia, no pronóstico» va fijo dentro del widget y forma parte del código embebido; no se puede desactivar. Ningún boleto tiene ventaja: todas las combinaciones tienen la misma probabilidad (6/6 = 1 en 3.838.380).": "Note: the “history, not a forecast” disclaimer is fixed inside the widget and is part of the embedded code; it cannot be turned off. No ticket has an advantage: every combination has the same probability (6/6 = 1 in 3,838,380).",
   "Número": "Number",
   "Número 1": "Number 1",
@@ -331,7 +311,6 @@
   "Sorteos:": "Draws:",
   "Suma": "Sum",
   "Suma de los 6 números (rangos de 10)": "Sum of the 6 numbers (ranges of 10)",
-  "Suma media 120,8 (esperada 123,0; p = 0,141); pares χ² p = 0,461": "Mean sum 120.8 (expected 123.0; p = 0.141); even count χ² p = 0.461",
   "Suma y pares/impares": "Sum and even/odd",
   "Suma {desde}–{hasta}: {veces} sorteos": "Sum {desde}–{hasta}: {veces} draws",
   "Suma: {suma} · Pares: {pares}, impares: {impares}": "Sum: {suma} · Even: {pares}, odd: {impares}",
@@ -353,7 +332,6 @@
   "] en todos. Sirve para ver cómo se comporta el azar: la media debe rondar 0,90 aciertos por sorteo y pegar 6 es 0,000026% por sorteo, igual que con cualquier boleto.": "] in all of them. It shows how chance behaves: the mean should be around 0.90 matches per draw and matching 6 is 0.000026% per draw, the same as with any ticket.",
   "acierto ✅": "match ✅",
   "aciertos/sorteo.": "matches/draw.",
-  "al probar 40 números, el umbral es p < 0,05/40 = 0,00125. El 22 tiene p = 0,0065: no lo supera.": "when testing 40 numbers, the threshold is p < 0.05/40 = 0.00125. Number 22 has p = 0.0065: it does not pass it.",
   "boletos distintos, la probabilidad de pegar los 6 con al menos uno es exactamente": "distinct tickets, the probability of matching all 6 with at least one is exactly",
   "calculando…": "calculating…",
   "compatible con el azar (p &gt; 0,05); no hay patrón aprovechable.": "consistent with chance (p &gt; 0.05); there is no exploitable pattern.",
@@ -380,7 +358,6 @@
   "valores ÷ 12 para el Más y valores ÷ 15 para el Súper Más (": "values ÷ 12 for Más and values ÷ 15 for Súper Más (",
   "veces (15% de los sorteos).": "times (15% of draws).",
   "y el": "and the",
-  "z = +2,72; p = 0,0065, pero Bonferroni (40 números) p = 0,261": "z = +2.72; p = 0.0065, but Bonferroni (40 numbers) p = 0.261",
   "{atraso} sorteos sin salir": "{atraso} draws without coming up",
   "{a} a {b}": "{a} to {b}",
   "{chi} (p calculado con la gamma incompleta regularizada)": "{chi} (p computed with the regularized incomplete gamma function)",
@@ -407,9 +384,6 @@
   "χ² = 45,08; p permutación = 0,082": "χ² = 45.08; permutation p = 0.082",
   "χ² = {chi2}, {df} gl, p = {p}": "χ² = {chi2}, {df} df, p = {p}",
   "χ² = Σ (observado − esperado)² / esperado =": "χ² = Σ (observed − expected)² / expected =",
-  "χ² observado en percentil 68,1; frecuencia máxima 62 en percentil 87,0; backtest caliente en percentil 85,0": "Observed χ² at percentile 68.1; maximum frequency 62 at percentile 87.0; hot backtest at percentile 85.0",
-  "χ² p = 0,713 y p = 0,110": "χ² p = 0.713 and p = 0.110",
-  "χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,269. Correlaciones r = −0,28 / 0,05 / 0,07": "χ² p: 2024 = 0.320; 2025 = 0.534; 2026 = 0.269. Correlations r = −0.28 / 0.05 / 0.07",
   "— compatible con el azar. Al ampliar desde 2024 no apareció ningún patrón.": "— consistent with chance. Expanding back to 2024 revealed no pattern.",
   "∑ Fórmulas usadas (con los números puestos)": "∑ Formulas used (with the numbers plugged in)",
   "☀️ Tema claro": "☀️ Light theme",
@@ -555,6 +529,96 @@
   "Número ganador 5": "Winning number 5",
   "Número 6 de tu boleto": "Number 6 of your ticket",
   "Número ganador 6": "Winning number 6",
+  "📜 Historial del boleto sugerido (transparencia, no predicción)": "📜 Suggested-ticket history (transparency, not prediction)",
+  "Historial público": "Public",
+  "walk-forward": "walk-forward",
+  ": para cada sorteo evaluado, el boleto sugerido se calcula": " history: for each evaluated draw, the suggested ticket is computed",
+  "solo con los sorteos anteriores": "using only the previous draws",
+  "(los 6 números más frecuentes hasta ese momento, desempate por el número menor; Más y Súper Más más frecuentes previos), empezando tras 52 sorteos previos. Así se ve, sin sesgo de selección, cómo le habría ido al sugerido en el pasado. Es un backtest de transparencia,": "(the 6 most frequent numbers up to that point, ties broken by the smaller number; most frequent previous Más and Súper Más), starting after 52 previous draws. This shows, without selection bias, how the suggested ticket would have done in the past. It is a transparency backtest,",
+  "no una predicción ni una ventaja": "not a prediction or an advantage",
+  ": cada sorteo es independiente y 6/6 = 1 en 3.838.380 (0,000026%) para cualquier boleto.": ": each draw is independent and 6/6 = 1 in 3,838,380 (0.000026%) for any ticket.",
+  "Distribución de aciertos del sugerido frente a lo esperado por azar": "Distribution of suggested-ticket matches vs. chance expectation",
+  "Aciertos": "Matches",
+  "Veces": "Times",
+  "Esperado por azar": "Expected by chance",
+  "Últimos 20 sorteos evaluados": "Last 20 evaluated draws",
+  "Últimos 20 registros del historial walk-forward del boleto sugerido": "Last 20 records of the suggested ticket's walk-forward history",
+  "Fecha": "Date",
+  "Sugerido (solo pasado)": "Suggested (past only)",
+  "Ganador": "Winner",
+  "⚠️ Historia, no pronóstico: que la media pasada quede por encima o por debajo de 0,90 es ruido del azar; no cambia la probabilidad del próximo sorteo. Datos también en": "⚠️ History, not prediction: whether the past mean lands above or below 0.90 is chance noise; it does not change the next draw's probability. Data also in",
+  "(<code>historial_sugerido</code>).": "(<code>historial_sugerido</code>).",
+  "<strong>{evaluados} sorteos evaluados</strong> ({desde} a {hasta}; sugerido calculado solo con sorteos anteriores, desde {minimo} previos): <strong>{total} aciertos</strong> en total, media <strong>{media}</strong> por sorteo frente a 0,90 esperado por azar. Más acertado {mas} veces (esperado por azar {masEsp}; 1/12) y Súper Más {supermas} veces (esperado {supEsp}; 1/15). Es transparencia/backtest, no predicción: 6/6 = 1 en 3.838.380 para cualquier boleto.": "<strong>{evaluados} draws evaluated</strong> ({desde} to {hasta}; suggested ticket computed only from previous draws, starting after {minimo} previous draws): <strong>{total} matches</strong> in total, mean <strong>{media}</strong> per draw vs. 0.90 expected by chance. Más matched {mas} times (chance expectation {masEsp}; 1/12) and Súper Más {supermas} times (expected {supEsp}; 1/15). This is transparency/backtest, not prediction: 6/6 = 1 in 3,838,380 for any ticket.",
+  "{sugerido} + Más {sugMas} + Súper Más {sugSuper}": "{sugerido} + Más {sugMas} + Súper Más {sugSuper}",
+  "{ganador} + Más {mas} + Súper Más {supermas}": "{ganador} + Más {mas} + Súper Más {supermas}",
+  "✓ acierta": "✓ match",
+  "✗ no": "✗ miss",
+  // sync:i18n-generado
+  // Entradas generadas por tools/sync_texts.py para los textos
+  // con cifras de web/index.html (bloques sync). No editar.
+  "). Hacer el análisis más preciso": "). Making the analysis more precise",
+  "0,76": "0.76",
+  "0,86": "0.86",
+  "0,89": "0.89",
+  "0,91": "0.91",
+  "0,94": "0.94",
+  "0,97": "0.97",
+  "1,02": "1.02",
+  "1,07": "1.07",
+  "1/p con p = 6/40 = 0,15 → 6,67 sorteos (observado: 6,54).": "1/p with p = 6/40 = 0.15 → 6.67 draws (observed: 6.54).",
+  "22: 20,5% observado → 19,2% con prior hacia 15%; 34: 10,9% → 11,9%": "22: 20.5% observed → 19.2% with a prior toward 15%; 34: 10.9% → 11.9%",
+  "6 × 6/40 = 0,90 números (observado: 0,844).": "6 × 6/40 = 0.90 numbers (observed: 0.844).",
+  "Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.": "When looking at 40 numbers, one standing out like this is expected by chance. It is not significant.",
+  "Análisis avanzado calculado sobre 302 sorteos hasta 2026-12-12; se regenera automáticamente al ampliar el dataset (tools/sync_texts.py).": "Advanced analysis computed over 302 draws through 2026-12-12; it is regenerated automatically when the dataset grows (tools/sync_texts.py).",
+  "Backtests calculados sobre 302 sorteos hasta 2026-12-12; se regeneran automáticamente al ampliar el dataset (tools/sync_texts.py).": "Backtests computed over 302 draws through 2026-12-12; they are regenerated automatically when the dataset grows (tools/sync_texts.py).",
+  "Caliente": "Hot",
+  "Compatible con el azar.": "Consistent with chance.",
+  "Compatible con el azar: un sorteo no “hereda” números del anterior.": "Consistent with chance: a draw does not “inherit” numbers from the previous one.",
+  "Contracción bayesiana": "Bayesian shrinkage",
+  "Control 1–6": "Control 1–6",
+  "Control 5,10,…,30": "Control 5,10,…,30",
+  "Corrección de Bonferroni:": "Bonferroni correction:",
+  "Diez pruebas estadísticas sobre los 302 sorteos (reproducibles con": "Ten statistical tests over the 302 draws (reproducible with",
+  "El máximo en cualquier estrategia o control fue 4 aciertos. Jugar a los calientes no supera de forma consistente al azar esperado (0,90).": "The maximum for any strategy or control was 4 matches. Playing the hot numbers does not consistently beat the expected chance level (0.90).",
+  "El número más caliente (22 = 62)": "The hottest number (22 = 62)",
+  "El par más repetido es normal cuando hay 780 pares posibles.": "The most repeated pair is normal when there are 780 possible pairs.",
+  "Entrenar 2024 (103) → probar 2025 (100)": "Train 2024 (103) → test 2025 (100)",
+  "Entrenar 2024–2025 (203) → probar 2026 (99)": "Train 2024–2025 (203) → test 2026 (99)",
+  "Esperado 5,81 por par; máximo 20-22 = 15 (percentil Monte Carlo 77,9)": "Expected 5.81 per pair; maximum 20-22 = 15 (Monte Carlo percentile 77.9)",
+  "Estabilidad por año": "Year-to-year stability",
+  "Fría": "Cold",
+  "Hueco medio entre apariciones:": "Mean gap between appearances:",
+  "Huecos entre apariciones": "Gaps between appearances",
+  "Interpretación": "Interpretation",
+  "La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.": "The estimate moves toward the theoretical 15%; picking the maximum biases it upward.",
+  "Lo caliente un año no se mantiene caliente al siguiente.": "What is hot one year does not stay hot the next.",
+  "Los atrasos siguen la geométrica del azar. Estar atrasado no acerca la salida.": "Overdue gaps follow the geometric distribution of chance. Being overdue does not bring a number closer to coming up.",
+  "Media 0,844 (esperada 0,900); χ² p = 0,257": "Mean 0.844 (expected 0.900); χ² p = 0.257",
+  "Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,386; χ² p = 0,430": "Mean 6.54 draws (expected 6.67); KS p ≈ 0.386; χ² p = 0.430",
+  "Miércoles (149) vs. sábado (153)": "Wednesday (149) vs. Saturday (153)",
+  "Monte Carlo (10.000 periodos de 302 sorteos)": "Monte Carlo (10,000 periods of 302 draws)",
+  "Más (1–12) y Súper Más (1–15)": "Más (1–12) and Súper Más (1–15)",
+  "Nada extremo: periodos puramente aleatorios producen lo mismo o más.": "Nothing extreme: purely random periods produce the same or more.",
+  "No hay patrón predictivo, ni con 302 sorteos.": "There is no predictive pattern, not even with 302 draws.",
+  "Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset, así que el Más tiene 301 valores registrados y el Súper Más 302. Los porcentajes y el valor esperado de cada tabla usan esos totales.": "Data note: the Más for the 2024-01-10 draw is missing from the dataset, so Más has 301 recorded values and Súper Más 302. Each table's percentages and expected value use those totals.",
+  "Pares que salen juntos": "Pairs that come up together",
+  "Prueba": "Test",
+  "Resultado": "Result",
+  "Sin diferencia significativa entre días.": "No significant difference between days.",
+  "Solapamiento entre sorteos consecutivos": "Overlap between consecutive draws",
+  "Solapamiento esperado entre sorteos consecutivos:": "Expected overlap between consecutive draws:",
+  "Suma media 120,9 (esperada 123,0; p = 0,160); pares χ² p = 0,423": "Mean sum 120.9 (expected 123.0; p = 0.160); even count χ² p = 0.423",
+  "Suma y pares/impares": "Sum and even/odd",
+  "También compatibles con el azar.": "Also consistent with chance.",
+  "al probar 40 números, el umbral es p < 0,05/40 = 0,00125. El 22 tiene p = 0,0071: no lo supera.": "when testing 40 numbers, the threshold is p < 0.05/40 = 0.00125. Number 22 has p = 0.0071: it does not pass it.",
+  "cada sorteo es independiente y 6/6 = 0,000026% para cualquier boleto.": "each draw is independent and 6/6 = 0.000026% for any ticket.",
+  "no hace el próximo sorteo más predecible": "does not make the next draw more predictable",
+  "z = +2,69; p = 0,0071, pero Bonferroni (40 números) p = 0,285": "z = +2.69; p = 0.0071, but Bonferroni (40 numbers) p = 0.285",
+  "χ² = 45,08; p permutación = 0,081": "χ² = 45.08; permutation p = 0.081",
+  "χ² observado en percentil 65,2; frecuencia máxima 62 en percentil 85,2; backtest caliente en percentil 82,0": "Observed χ² at percentile 65.2; maximum frequency 62 at percentile 85.2; hot backtest at percentile 82.0",
+  "χ² p = 0,720 y p = 0,108": "χ² p = 0.720 and p = 0.108",
+  "χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,303. Correlaciones r = −0,28 / 0,05 / 0,06": "χ² p: 2024 = 0.320; 2025 = 0.534; 2026 = 0.303. Correlations r = −0.28 / 0.05 / 0.06",
+  // /sync:i18n-generado
 };
   function t(key, params) {
     var str = (currentLang === 'en' && EN[key]) ? EN[key] : key;
@@ -1007,6 +1071,95 @@
     }
   }
   renderMasSupermas();
+
+  // --- v1.9.0: historial público walk-forward del boleto sugerido -------
+  // Para cada sorteo evaluado, el sugerido se calcula SOLO con los sorteos
+  // anteriores (6 más frecuentes previos, desempate por el número menor;
+  // Más/Súper Más más frecuentes previos), empezando tras 52 sorteos
+  // previos. Transparencia/backtest, no predicción: 6/6 = 1 en 3.838.380.
+  var HISTORIAL_MIN_PREVIOS = 52;
+  function historialSugerido() {
+    var freq = {}, masFreq = {}, superFreq = {}, i, k;
+    for (k = 1; k <= 40; k++) freq[k] = 0;
+    for (k = 1; k <= 12; k++) masFreq[k] = 0;
+    for (k = 1; k <= 15; k++) superFreq[k] = 0;
+    function topNums(counts, max, howMany) {
+      var nums = [];
+      for (var n = 1; n <= max; n++) nums.push(n);
+      nums.sort(function (a, b) { return counts[b] - counts[a] || a - b; });
+      return nums.slice(0, howMany).sort(function (a, b) { return a - b; });
+    }
+    var records = [], dist = [0, 0, 0, 0, 0, 0, 0];
+    var totalHits = 0, masHits = 0, superHits = 0;
+    draws.forEach(function (d, idx) {
+      if (idx >= HISTORIAL_MIN_PREVIOS) {
+        var sug = topNums(freq, 40, 6);
+        var sugMas = topNums(masFreq, 12, 1)[0];
+        var sugSuper = topNums(superFreq, 15, 1)[0];
+        var hits = sug.filter(function (x) {
+          return d.numeros.indexOf(x) >= 0; }).length;
+        var masHit = d.mas !== null && d.mas !== undefined && sugMas === d.mas;
+        var superHit = sugSuper === d.supermas;
+        records.push({ fecha: d.fecha, sugerido: sug, sugeridoMas: sugMas,
+          sugeridoSupermas: sugSuper, ganador: d.numeros.slice(),
+          mas: (d.mas === undefined ? null : d.mas), supermas: d.supermas,
+          aciertos: hits, masAcierta: masHit, supermasAcierta: superHit });
+        dist[hits]++; totalHits += hits;
+        if (masHit) masHits++;
+        if (superHit) superHits++;
+      }
+      d.numeros.forEach(function (x) { freq[x]++; });
+      if (d.mas !== null && d.mas !== undefined) masFreq[d.mas]++;
+      if (d.supermas !== null && d.supermas !== undefined)
+        superFreq[d.supermas]++;
+    });
+    var evaluados = records.length;
+    return { minimoPrevios: HISTORIAL_MIN_PREVIOS, evaluados: evaluados,
+      desde: evaluados ? records[0].fecha : null,
+      hasta: evaluados ? records[evaluados - 1].fecha : null,
+      aciertosTotales: totalHits,
+      media: evaluados ? totalHits / evaluados : 0,
+      distribucion: dist, masAciertos: masHits, supermasAciertos: superHits,
+      masEsperados: evaluados / 12, supermasEsperados: evaluados / 15,
+      ultimos20: records.slice(-20) };
+  }
+  function renderHistorial() {
+    var resumen = el('historial-resumen');
+    if (!resumen) return;
+    var h = historialSugerido();
+    resumen.innerHTML = t(
+      '<strong>{evaluados} sorteos evaluados</strong> ({desde} a {hasta}; sugerido calculado solo con sorteos anteriores, desde {minimo} previos): <strong>{total} aciertos</strong> en total, media <strong>{media}</strong> por sorteo frente a 0,90 esperado por azar. Más acertado {mas} veces (esperado por azar {masEsp}; 1/12) y Súper Más {supermas} veces (esperado {supEsp}; 1/15). Es transparencia/backtest, no predicción: 6/6 = 1 en 3.838.380 para cualquier boleto.',
+      { evaluados: h.evaluados, desde: h.desde, hasta: h.hasta,
+        minimo: h.minimoPrevios, total: h.aciertosTotales,
+        media: fmtDec(h.media, 3), mas: h.masAciertos,
+        masEsp: fmtDec(h.masEsperados, 1), supermas: h.supermasAciertos,
+        supEsp: fmtDec(h.supermasEsperados, 1) });
+    var tablaDist = el('tabla-historial-distribucion');
+    if (tablaDist) {
+      var probs = probabilities();
+      tablaDist.querySelector('tbody').innerHTML =
+        h.distribucion.map(function (veces, hits) {
+          return '<tr><td>' + hits + '</td><td>' + veces + '</td><td>' +
+            fmtDec(h.evaluados * probs[hits] / 100, 1) + '</td></tr>';
+        }).join('');
+    }
+    var tabla = el('tabla-historial');
+    if (tabla) {
+      tabla.querySelector('tbody').innerHTML = h.ultimos20.map(function (r) {
+        return '<tr><td>' + r.fecha + '</td><td>' + t(
+          '{sugerido} + Más {sugMas} + Súper Más {sugSuper}',
+          { sugerido: r.sugerido.join(', '), sugMas: r.sugeridoMas,
+            sugSuper: r.sugeridoSupermas }) + '</td><td>' + t(
+          '{ganador} + Más {mas} + Súper Más {supermas}',
+          { ganador: r.ganador.join(', '),
+            mas: (r.mas === null ? '—' : r.mas), supermas: r.supermas }) +
+          '</td><td><strong>' + r.aciertos + '</strong></td><td>' +
+          t(r.masAcierta ? '✓ acierta' : '✗ no') + '</td><td>' +
+          t(r.supermasAcierta ? '✓ acierta' : '✗ no') + '</td></tr>';
+      }).join('');
+    }
+  }
+  renderHistorial();
   // Titulares derivados de data.js (nada de conteos fijos en el HTML)
   function fillHeadlines() {
     if (!total) return;
@@ -2509,6 +2662,7 @@
     applyStaticI18n();
     renderSuggested();
     renderMasSupermas();
+    renderHistorial();
     fillHeadlines();
     renderProbabilities();
     renderRankings();
@@ -2798,6 +2952,7 @@
       buildShareUrl: buildShareUrl, analysisSummaryText: analysisSummaryText,
       ticketSummary: ticketSummary, chiSquare: chiSquare, gammaincc: gammaincc,
       extraStats: extraStats, masStats: masStats, supermasStats: supermasStats,
+      historialSugerido: historialSugerido,
       extraProbabilities: extraProbabilities, validateExtra: validateExtra,
       normalizeExtras: normalizeExtras, renderAnalysis: renderAnalysis,
       loadSaved: loadSaved, STORAGE_KEY: STORAGE_KEY,

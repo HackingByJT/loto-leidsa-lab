@@ -1,5 +1,5 @@
 'use strict';
-/* LotoLeidsa Lab widget v1.8.0. Historia, no predicción. Apache 2.0.
+/* LotoLeidsa Lab widget v1.9.0. Historia, no predicción. Apache 2.0.
    Solo se leen ?lang y ?theme; cualquier otro parámetro se ignora y el
    disclaimer es fijo (no existe parámetro que lo oculte). */
 var WIDGET_TEXT = {
