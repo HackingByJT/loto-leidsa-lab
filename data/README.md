@@ -4,15 +4,17 @@
 
 `loto_leidsa_2024-01-01_a_2026-12-09.csv` — dataset histórico ampliado.
 
-- **Periodo:** 3 de enero de 2024 a 9 de diciembre de 2026.
-- **Sorteos:** 301 de 307 fechas miércoles/sábado esperadas (98,0%).
-  Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 98/98.
-  Sin sorteo: 25 dic 2024, 1 ene 2025, 22 y 25 oct 2025 (suspensión por lluvias), 24 y 31 dic 2025. No se inventó ningún sorteo.
+<!-- sync:datos-resumen -->
+- **Periodo:** 3 de enero de 2024 a 12 de diciembre de 2026.
+- **Sorteos:** 302 de 308 fechas miércoles/sábado esperadas (98,1%).
+  Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 99/99.
+  Sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025. No se inventó ningún sorteo.
 - **Columnas:** `fecha,n1,n2,n3,n4,n5,n6,mas,supermas,fuente`
   - `n1`–`n6`: 6 números principales 1–40, distintos por sorteo.
   - `mas` 1–12 (en blanco el 2024-01-10, no verificado), `supermas` 1–15.
   - `fuente`: agregador(es) consultado(s) para ese sorteo.
-- **Validación:** 1.806 números = 6 × 301, 0 sorteos inválidos, sin fechas duplicadas.
+- **Validación:** 1.812 números = 6 × 302, 0 sorteos inválidos, sin fechas duplicadas.
+<!-- /sync:datos-resumen -->
 
 ## Fuentes
 
@@ -44,15 +46,21 @@ semiautomático; **ningún sorteo entra en el CSV sin revisión humana**:
    validación o la segunda fuente fallan, el proceso termina con código
    distinto de cero y no se propone ningún cambio.
 4. `tools/build_data.py` regenera `web/data.js`,
-   `web/api/draws.json`, `web/api/stats.json` (desde v1.4.0 incluye secciones `mas`, `supermas` y `probabilidades_combinadas`) y `web/feed.xml` desde el
-   CSV, y el workflow abre una **pull request** para que una persona
+   `web/api/draws.json`, `web/api/stats.json` (desde v1.4.0 incluye
+   secciones `mas`, `supermas` y `probabilidades_combinadas`; desde
+   v1.9.0 también `historial_sugerido`, el historial walk-forward del
+   boleto sugerido), `web/feed.xml`, `web/sitemap.xml` y los bloques
+   `sync` de textos narrativos (README, skill, informe, este archivo,
+   `tools/README.md`, web) desde el CSV, y el workflow abre una
+   **pull request** para que una persona
    revise el sorteo contra las fuentes antes de publicarlo.
 5. **Nunca se hace scraping de leidsa.com.** Las fuentes son agregadores;
    ante cualquier discrepancia, **el resultado que vale es siempre el
    oficial de Leidsa**, y el CSV se corrige citando la fuente.
 
-Los 301 sorteos históricos (2024–2026) se recopilaron y cruzaron
-manualmente como se describe en «Fuentes», arriba.
+<!-- sync:datos-total -->
+Los 302 sorteos históricos (2024–2026) se recopilaron y cruzaron manualmente como se describe en «Fuentes», arriba (los incorporados por el pipeline llevan su fuente en el CSV).
+<!-- /sync:datos-total -->
 
 ## API pública y feed (v1.3.0)
 
