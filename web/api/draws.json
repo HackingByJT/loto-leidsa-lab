@@ -5,12 +5,12 @@
     "licencia": "Apache-2.0",
     "atribucion": "Sorteos recientes vía labanca.do (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) contrastados con elnumerodehoy.com; procedencia por sorteo en la columna fuente del CSV.",
     "fuente_oficial": "El resultado oficial de LEIDSA prevalece; este proyecto no está afiliado a LEIDSA.",
-    "sorteos": 302,
+    "sorteos": 303,
     "periodo": {
       "desde": "2024-01-03",
-      "hasta": "2026-12-12"
+      "hasta": "2026-12-16"
     },
-    "ultimo_sorteo": "2026-12-12",
+    "ultimo_sorteo": "2026-12-16",
     "sitio": "https://hackingbyjt.github.io/loto-leidsa-lab/"
   },
   "sorteos": [
@@ -4240,6 +4240,20 @@
       ],
       "mas": 6,
       "supermas": 12,
+      "fuente": "labanca.do (CC BY 4.0) + elnumerodehoy.com"
+    },
+    {
+      "fecha": "2026-12-16",
+      "numeros": [
+        8,
+        17,
+        20,
+        28,
+        31,
+        38
+      ],
+      "mas": 1,
+      "supermas": 2,
       "fuente": "labanca.do (CC BY 4.0) + elnumerodehoy.com"
     }
   ]

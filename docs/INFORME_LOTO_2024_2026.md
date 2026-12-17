@@ -3,9 +3,9 @@
 ## ¿Aparece un patrón al ampliar desde 2024? No.
 
 <!-- sync:informe-cabecera -->
-**Periodo:** 3 de enero de 2024 a 12 de diciembre de 2026.
-**Sorteos:** 302 de 308 fechas miércoles/sábado esperadas (**98,1% de cobertura**).
-Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 99/99.
+**Periodo:** 3 de enero de 2024 a 16 de diciembre de 2026.
+**Sorteos:** 303 de 309 fechas miércoles/sábado esperadas (**98,1% de cobertura**).
+Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 100/100.
 Sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025.
 No se inventó ningún sorteo. Dataset: `data/loto_leidsa_2024-01-01_a_2026-12-09.csv`.
 <!-- /sync:informe-cabecera -->
@@ -17,88 +17,88 @@ No se inventó ningún sorteo. Dataset: `data/loto_leidsa_2024-01-01_a_2026-12-0
 ## Conclusión
 
 <!-- sync:informe-conclusion -->
-- **Chi-cuadrado de uniformidad (302 sorteos): χ² = 36,48, 39 gl, p = 0,586.** La distribución es plenamente compatible con el azar. En el informe anterior de 12 meses (103 sorteos) p era 0,178; al casi triplicar los datos, la desviación se acercó más a lo esperado por azar, no apareció ningún patrón.
-- Por año también: 2024 χ² = 42,58, p = 0,320; 2025 χ² = 37,60, p = 0,534; 2026 χ² = 43,04, p = 0,303.
+- **Chi-cuadrado de uniformidad (303 sorteos): χ² = 36,30, 39 gl, p = 0,594.** La distribución es plenamente compatible con el azar. En el informe anterior de 12 meses (103 sorteos) p era 0,178; al casi triplicar los datos, la desviación se acercó más a lo esperado por azar, no apareció ningún patrón.
+- Por año también: 2024 χ² = 42,58, p = 0,320; 2025 χ² = 37,60, p = 0,534; 2026 χ² = 42,27, p = 0,332.
 - **Backtests** (elegir con el pasado, probar en el futuro; azar = 0,90 aciertos/sorteo):
   - Entrenar 2024 (103 sorteos), probar 2025 (100): caliente [7, 15, 20, 22, 25, 33] = **0,76**, fría [4, 16, 21, 26, 30, 34] = 0,94, control 1-2-3-4-5-6 = 1,07, control 5,10,15,20,25,30 = 0,89. **Azar esperado: 0,90.**
-  - Entrenar 2024–2025 (203 sorteos), probar 2026 (99): caliente [2, 3, 6, 7, 20, 22] = **0,97**, fría [4, 21, 26, 34, 37, 39] = 0,91, control 1-2-3-4-5-6 = 0,86, control 5,10,15,20,25,30 = 1,02. **Azar esperado: 0,90.**
+  - Entrenar 2024–2025 (203 sorteos), probar 2026 (100): caliente [2, 3, 6, 7, 20, 22] = **0,97**, fría [4, 21, 26, 34, 37, 39] = 0,90, control 1-2-3-4-5-6 = 0,85, control 5,10,15,20,25,30 = 1,02. **Azar esperado: 0,90.**
   - Máximo en cualquier estrategia/control: 4 aciertos, también alcanzado por controles fijos en el histórico.
-- El 10, aparentemente anómalo en 12 meses (29/103 = 28,2%), en 302 sorteos suma 56 (18,5%, esperado 45,30): la anomalía se diluyó, como predice el azar.
-- **Historial walk-forward del boleto sugerido (v1.9.0):** Historial *walk-forward* del boleto sugerido (transparencia, no predicción): para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. En 250 sorteos evaluados (2024-07-03 a 2026-12-12) acumuló 237 aciertos, media **0,948** por sorteo frente a 0,90 esperado por azar; distribución de aciertos 0/1/2/3/4/5/6 = 77/117/48/8/0/0/0. Más acertado 17 veces (esperado por azar 20,8; 1/12) y Súper Más 20 (esperado 16,7; 1/15). Último evaluado, 2026-12-12: sugerido [2, 3, 10, 20, 22, 35] + Más 5 + Súper Más 1 contra ganador [8, 25, 27, 28, 30, 36] + Más 6 + Súper Más 12 = **0 aciertos**. Es un backtest descriptivo: no da ventaja y 6/6 sigue siendo 1 en 3.838.380 para cualquier boleto. Detalle en la web (pestaña Análisis) y en `api/stats.json` (`historial_sugerido`).
+- El 10, aparentemente anómalo en 12 meses (29/103 = 28,2%), en 303 sorteos suma 56 (18,5%, esperado 45,45): la anomalía se diluyó, como predice el azar.
+- **Historial walk-forward del boleto sugerido (v1.9.0):** Historial *walk-forward* del boleto sugerido (transparencia, no predicción): para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. En 251 sorteos evaluados (2024-07-03 a 2026-12-16) acumuló 238 aciertos, media **0,948** por sorteo frente a 0,90 esperado por azar; distribución de aciertos 0/1/2/3/4/5/6 = 77/118/48/8/0/0/0. Más acertado 17 veces (esperado por azar 20,9; 1/12) y Súper Más 20 (esperado 16,7; 1/15). Último evaluado, 2026-12-16: sugerido [2, 3, 10, 20, 22, 35] + Más 5 + Súper Más 1 contra ganador [8, 17, 20, 28, 31, 38] + Más 1 + Súper Más 2 = **1 aciertos**. Es un backtest descriptivo: no da ventaja y 6/6 sigue siendo 1 en 3.838.380 para cualquier boleto. Detalle en la web (pestaña Análisis) y en `api/stats.json` (`historial_sugerido`).
 - **Veredicto:** ampliar desde 2024 no revela patrón predictivo alguno. "Afinar el predictor" con más historia confirma lo contrario: no hay señal que afinar. Lo único honesto es historia + probabilidades exactas.
 <!-- /sync:informe-conclusion -->
 
 <!-- sync:informe-frecuencias -->
-## Frecuencias (302 sorteos; esperado 45,30 por número, 15%)
+## Frecuencias (303 sorteos; esperado 45,45 por número, 15%)
 
-Más frecuentes: **22 = 62 (20,5%), 35 = 57, 10 = 56, 3 = 54, 2 = 53, 20 = 53**.
+Más frecuentes: **22 = 62 (20,5%), 35 = 57, 10 = 56, 3 = 54, 20 = 54, 2 = 53**.
 Menos frecuentes: **34 = 33 (10,9%), 16 = 34, 37 = 36, 5 = 37, 4 = 38, 18 = 38, 33 = 38**.
 
 | Nº | Veces | % sorteos | Desviación | Última vez | Atraso (sorteos) |
 |---:|---:|---:|---:|---|---:|
-| 1 | 47 | 15.6% | +1.7 | 2026-11-18 | 7 |
-| 2 | 53 | 17.5% | +7.7 | 2026-12-02 | 3 |
-| 3 | 54 | 17.9% | +8.7 | 2026-11-25 | 5 |
-| 4 | 38 | 12.6% | -7.3 | 2026-11-25 | 5 |
-| 5 | 37 | 12.3% | -8.3 | 2026-12-05 | 2 |
-| 6 | 48 | 15.9% | +2.7 | 2026-11-11 | 9 |
-| 7 | 51 | 16.9% | +5.7 | 2026-11-11 | 9 |
-| 8 | 41 | 13.6% | -4.3 | 2026-12-12 | 0 |
-| 9 | 47 | 15.6% | +1.7 | 2026-12-05 | 2 |
-| 10 | 56 | 18.5% | +10.7 | 2026-11-18 | 7 |
-| 11 | 45 | 14.9% | -0.3 | 2026-12-09 | 1 |
-| 12 | 42 | 13.9% | -3.3 | 2026-11-21 | 6 |
-| 13 | 50 | 16.6% | +4.7 | 2026-11-28 | 4 |
-| 14 | 51 | 16.9% | +5.7 | 2026-10-31 | 12 |
-| 15 | 50 | 16.6% | +4.7 | 2026-11-28 | 4 |
-| 16 | 34 | 11.3% | -11.3 | 2026-08-26 | 31 |
-| 17 | 42 | 13.9% | -3.3 | 2026-10-28 | 13 |
-| 18 | 38 | 12.6% | -7.3 | 2026-12-05 | 2 |
-| 19 | 46 | 15.2% | +0.7 | 2026-12-02 | 3 |
-| 20 | 53 | 17.5% | +7.7 | 2026-11-14 | 8 |
-| 21 | 39 | 12.9% | -6.3 | 2026-12-09 | 1 |
-| 22 | 62 | 20.5% | +16.7 | 2026-12-02 | 3 |
-| 23 | 44 | 14.6% | -1.3 | 2026-11-25 | 5 |
-| 24 | 49 | 16.2% | +3.7 | 2026-12-05 | 2 |
-| 25 | 47 | 15.6% | +1.7 | 2026-12-12 | 0 |
-| 26 | 40 | 13.2% | -5.3 | 2026-11-21 | 6 |
-| 27 | 45 | 14.9% | -0.3 | 2026-12-12 | 0 |
-| 28 | 41 | 13.6% | -4.3 | 2026-12-12 | 0 |
-| 29 | 46 | 15.2% | +0.7 | 2026-12-09 | 1 |
-| 30 | 46 | 15.2% | +0.7 | 2026-12-12 | 0 |
-| 31 | 44 | 14.6% | -1.3 | 2026-12-05 | 2 |
-| 32 | 49 | 16.2% | +3.7 | 2026-11-18 | 7 |
-| 33 | 38 | 12.6% | -7.3 | 2026-09-30 | 21 |
-| 34 | 33 | 10.9% | -12.3 | 2026-11-21 | 6 |
-| 35 | 57 | 18.9% | +11.7 | 2026-12-09 | 1 |
-| 36 | 44 | 14.6% | -1.3 | 2026-12-12 | 0 |
-| 37 | 36 | 11.9% | -9.3 | 2026-11-14 | 8 |
-| 38 | 47 | 15.6% | +1.7 | 2026-10-31 | 12 |
-| 39 | 43 | 14.2% | -2.3 | 2026-12-09 | 1 |
-| 40 | 39 | 12.9% | -6.3 | 2026-12-02 | 3 |
+| 1 | 47 | 15.5% | +1.5 | 2026-11-18 | 8 |
+| 2 | 53 | 17.5% | +7.5 | 2026-12-02 | 4 |
+| 3 | 54 | 17.8% | +8.5 | 2026-11-25 | 6 |
+| 4 | 38 | 12.5% | -7.5 | 2026-11-25 | 6 |
+| 5 | 37 | 12.2% | -8.5 | 2026-12-05 | 3 |
+| 6 | 48 | 15.8% | +2.5 | 2026-11-11 | 10 |
+| 7 | 51 | 16.8% | +5.5 | 2026-11-11 | 10 |
+| 8 | 42 | 13.9% | -3.5 | 2026-12-16 | 0 |
+| 9 | 47 | 15.5% | +1.5 | 2026-12-05 | 3 |
+| 10 | 56 | 18.5% | +10.5 | 2026-11-18 | 8 |
+| 11 | 45 | 14.9% | -0.5 | 2026-12-09 | 2 |
+| 12 | 42 | 13.9% | -3.5 | 2026-11-21 | 7 |
+| 13 | 50 | 16.5% | +4.5 | 2026-11-28 | 5 |
+| 14 | 51 | 16.8% | +5.5 | 2026-10-31 | 13 |
+| 15 | 50 | 16.5% | +4.5 | 2026-11-28 | 5 |
+| 16 | 34 | 11.2% | -11.5 | 2026-08-26 | 32 |
+| 17 | 43 | 14.2% | -2.5 | 2026-12-16 | 0 |
+| 18 | 38 | 12.5% | -7.5 | 2026-12-05 | 3 |
+| 19 | 46 | 15.2% | +0.5 | 2026-12-02 | 4 |
+| 20 | 54 | 17.8% | +8.5 | 2026-12-16 | 0 |
+| 21 | 39 | 12.9% | -6.5 | 2026-12-09 | 2 |
+| 22 | 62 | 20.5% | +16.5 | 2026-12-02 | 4 |
+| 23 | 44 | 14.5% | -1.5 | 2026-11-25 | 6 |
+| 24 | 49 | 16.2% | +3.5 | 2026-12-05 | 3 |
+| 25 | 47 | 15.5% | +1.5 | 2026-12-12 | 1 |
+| 26 | 40 | 13.2% | -5.5 | 2026-11-21 | 7 |
+| 27 | 45 | 14.9% | -0.5 | 2026-12-12 | 1 |
+| 28 | 42 | 13.9% | -3.5 | 2026-12-16 | 0 |
+| 29 | 46 | 15.2% | +0.5 | 2026-12-09 | 2 |
+| 30 | 46 | 15.2% | +0.5 | 2026-12-12 | 1 |
+| 31 | 45 | 14.9% | -0.5 | 2026-12-16 | 0 |
+| 32 | 49 | 16.2% | +3.5 | 2026-11-18 | 8 |
+| 33 | 38 | 12.5% | -7.5 | 2026-09-30 | 22 |
+| 34 | 33 | 10.9% | -12.5 | 2026-11-21 | 7 |
+| 35 | 57 | 18.8% | +11.5 | 2026-12-09 | 2 |
+| 36 | 44 | 14.5% | -1.5 | 2026-12-12 | 1 |
+| 37 | 36 | 11.9% | -9.5 | 2026-11-14 | 9 |
+| 38 | 48 | 15.8% | +2.5 | 2026-12-16 | 0 |
+| 39 | 43 | 14.2% | -2.5 | 2026-12-09 | 2 |
+| 40 | 39 | 12.9% | -6.5 | 2026-12-02 | 4 |
 
-## Más atrasados al 12 dic 2026 (atraso ≠ más probabilidad)
+## Más atrasados al 16 dic 2026 (atraso ≠ más probabilidad)
 
 | Nº | Última vez | Sorteos sin salir | Días |
 |---:|---|---:|---:|
-| 16 | 2026-08-26 | 31 | 108 |
-| 33 | 2026-09-30 | 21 | 73 |
-| 17 | 2026-10-28 | 13 | 45 |
-| 38 | 2026-10-31 | 12 | 42 |
-| 14 | 2026-10-31 | 12 | 42 |
-| 7 | 2026-11-11 | 9 | 31 |
-| 6 | 2026-11-11 | 9 | 31 |
-| 37 | 2026-11-14 | 8 | 28 |
-| 20 | 2026-11-14 | 8 | 28 |
-| 32 | 2026-11-18 | 7 | 24 |
+| 16 | 2026-08-26 | 32 | 112 |
+| 33 | 2026-09-30 | 22 | 77 |
+| 14 | 2026-10-31 | 13 | 46 |
+| 7 | 2026-11-11 | 10 | 35 |
+| 6 | 2026-11-11 | 10 | 35 |
+| 37 | 2026-11-14 | 9 | 32 |
+| 32 | 2026-11-18 | 8 | 28 |
+| 10 | 2026-11-18 | 8 | 28 |
+| 1 | 2026-11-18 | 8 | 28 |
+| 34 | 2026-11-21 | 7 | 25 |
 
 ## Otros patrones (compatibles con azar)
 
 - Suma media por sorteo: 120,9 (esperada 123,0), mín 51, máx 207.
-- Números pares por sorteo (0–6): [3, 24, 78, 90, 83, 22, 2]; esperado aprox. [3.0, 24.4, 72.4, 102.3, 72.4, 24.4, 3.0].
-- Pares más repetidos: 20-22 (15), 10-15 (14), 14-32 (13), 22-39 (13), 2-15 (12), 3-22 (12), 14-17 (12), 1-15 (11), 1-26 (11), 2-29 (11). Esperado por par: 5,81 veces; salieron 776 de 780 pares distintos.
-- Bola Más (301 sorteos con dato, esperado 25,1): [30, 20, 21, 26, 31, 25, 26, 25, 18, 31, 22, 26].
-- Bola Súper Más (302 sorteos, esperado 20,1): [31, 18, 22, 22, 30, 19, 14, 18, 13, 15, 15, 22, 23, 16, 24].
+- Números pares por sorteo (0–6): [3, 24, 78, 90, 84, 22, 2]; esperado aprox. [3.1, 24.5, 72.7, 102.6, 72.7, 24.5, 3.1].
+- Pares más repetidos: 20-22 (15), 10-15 (14), 14-32 (13), 22-39 (13), 2-15 (12), 3-22 (12), 14-17 (12), 20-28 (12), 1-15 (11), 1-26 (11). Esperado por par: 5,83 veces; salieron 776 de 780 pares distintos.
+- Bola Más (302 sorteos con dato, esperado 25,2): [31, 20, 21, 26, 31, 25, 26, 25, 18, 31, 22, 26].
+- Bola Súper Más (303 sorteos, esperado 20,2): [31, 19, 22, 22, 30, 19, 14, 18, 13, 15, 15, 22, 23, 16, 24].
 <!-- /sync:informe-frecuencias -->
 
 ## Boleto sugerido y probabilidad real de éxito
@@ -133,16 +133,16 @@ preciso no hace el próximo sorteo más predecible: 6/6 = 0,000026% por boleto.
 <!-- sync:informe-avanzado -->
 | Prueba | Resultado | Interpretación |
 |---|---|---|
-| Solapamiento consecutivo | Media 0,844 (esperada 0,900); χ² = 5,30, gl 4, p = 0,257 | Un sorteo no hereda números del anterior |
-| Huecos entre apariciones | 1.772 huecos, media 6,54 (esperada 6,67), máx 48; KS D = 0,0214, p ≈ 0,386; χ² p = 0,430 | Los atrasos siguen la geométrica(p=0,15) del azar |
-| Miércoles (149) vs. sábado (153) | χ² = 45,08, gl 39; p permutación = 0,081 | Sin diferencia significativa entre días |
-| Estabilidad por año | χ² p: 2024 = 0,320, 2025 = 0,534, 2026 = 0,303; r = −0,28 / 0,05 / 0,06 | Lo caliente no persiste |
-| Pares | Esperado 5,81/par; máximo 20-22 = 15, percentil Monte Carlo 77,9 | Normal con 780 pares posibles |
-| Suma / pares-impares | Suma media 120,9 (esperada 123,0; z = −1,40, p = 0,160; desv. 27,1 vs teórica 26,4); pares χ² p = 0,423 | Compatible con el azar |
-| Más / Súper Más | Más χ² = 7,93, gl 11, p = 0,720; Súper Más χ² = 20,75, gl 14, p = 0,108 | Compatibles con el azar |
-| Bonferroni (40 números) | 22: z = +2,69, p = 0,0071 → p corregido 0,285; 34: z = −1,98 → 1,000; umbral p < 0,00125 (|z| > 3,23) | Ningún número es significativo tras corregir |
-| Bayes | 22: 20,5% → 20,7% prior uniforme, 19,2% con contracción Beta(15,85); 34: 10,9% → 11,2% / 11,9% | La estimación se acerca al 15% teórico |
-| Monte Carlo (10.000 periodos) | χ² percentil 65,2; frec. máxima 62 percentil 85,2; mínima 33 percentil 65,5; backtest caliente 0,970 percentil 82,0; máx. pares 15 percentil 77,9 (2.000 periodos) | Nada extremo frente a periodos aleatorios |
+| Solapamiento consecutivo | Media 0,848 (esperada 0,900); χ² = 5,03, gl 4, p = 0,285 | Un sorteo no hereda números del anterior |
+| Huecos entre apariciones | 1.778 huecos, media 6,54 (esperada 6,67), máx 48; KS D = 0,0214, p ≈ 0,383; χ² p = 0,439 | Los atrasos siguen la geométrica(p=0,15) del azar |
+| Miércoles (150) vs. sábado (153) | χ² = 45,37, gl 39; p permutación = 0,087 | Sin diferencia significativa entre días |
+| Estabilidad por año | χ² p: 2024 = 0,320, 2025 = 0,534, 2026 = 0,332; r = −0,28 / 0,04 / 0,07 | Lo caliente no persiste |
+| Pares | Esperado 5,83/par; máximo 20-22 = 15, percentil Monte Carlo 76,5 | Normal con 780 pares posibles |
+| Suma / pares-impares | Suma media 120,9 (esperada 123,0; z = −1,36, p = 0,174; desv. 27,1 vs teórica 26,4); pares χ² p = 0,384 | Compatible con el azar |
+| Más / Súper Más | Más χ² = 8,33, gl 11, p = 0,683; Súper Más χ² = 20,51, gl 14, p = 0,115 | Compatibles con el azar |
+| Bonferroni (40 números) | 22: z = +2,66, p = 0,0078 → p corregido 0,310; 34: z = −2,00 → 1,000; umbral p < 0,00125 (|z| > 3,23) | Ningún número es significativo tras corregir |
+| Bayes | 22: 20,5% → 20,7% prior uniforme, 19,1% con contracción Beta(15,85); 34: 10,9% → 11,1% / 11,9% | La estimación se acerca al 15% teórico |
+| Monte Carlo (10.000 periodos) | χ² percentil 64,6; frec. máxima 62 percentil 84,2; mínima 33 percentil 64,0; backtest caliente 0,970 percentil 81,8; máx. pares 15 percentil 76,5 (2.000 periodos) | Nada extremo frente a periodos aleatorios |
 <!-- /sync:informe-avanzado -->
 
 La web añade además una **calculadora de probabilidad exacta**
@@ -203,21 +203,21 @@ Análisis reproducible con `python3 tools/mas_supermas.py` (salida en
 predicción: en el próximo sorteo cada Más tiene probabilidad 1/12
 (8,333%) y cada Súper Más 1/15 (6,667%), salga lo que haya salido antes.
 <!-- sync:informe-mas -->
-El Más de 2024-01-10 no pudo verificarse y sigue en blanco: Más tiene 301 valores, Súper Más 302. Nunca se inventa el dato que falta.
+El Más de 2024-01-10 no pudo verificarse y sigue en blanco: Más tiene 302 valores, Súper Más 303. Nunca se inventa el dato que falta.
 
 | Prueba | Más (1–12) | Súper Más (1–15) | Interpretación |
 |---|---|---|---|
-| Frecuencias | Esperado 25,08; calientes 5, 10 = 31 (10,30%), frío 9 = 18 (5,98%) | Esperado 20,13; caliente 1 = 31 (10,26%), frío 9 = 13 (4,30%) | Desviaciones normales para 302 sorteos |
-| Chi-cuadrado | χ² = 7,93, gl 11, p = 0,720 | χ² = 20,75, gl 14, p = 0,108 | Compatibles con el azar |
-| Bonferroni | Más extremo 9: z = −1,48, p corregido 1,000 | Más extremo 1: z = 2,51, p = 0,0122 → corregido 0,183 | Ningún número significativo tras corregir |
-| Atraso máximo (al 12 dic 2026) | 5: 23 sorteos; 7: 22 sorteos; 1: 18 sorteos | 8: 36 sorteos; 11: 28 sorteos; 2: 24 sorteos | Atraso ≠ más probabilidad |
-| Huecos vs. geométrica | 289 huecos, media 11,50 (esperada 12,0), máx 52; χ² p = 0,239 | 287 huecos, media 14,21 (esperada 15,0), máx 87; χ² p = 0,449 | Los atrasos siguen el azar |
-| Miércoles vs. sábado | χ² = 17,35, gl 11; p permutación = 0,094 | χ² = 5,97, gl 14; p permutación = 0,974 | Sin diferencia entre días |
-| Estabilidad anual | χ² p: 0,765 / 0,899 / 0,533; r = 0,39 / −0,16 / −0,10 | χ² p: 0,249 / 0,428 / 0,866; r = 0,35 / 0,30 / 0,19 | Sin persistencia aprovechable |
-| Backtest caliente | 2024→2025: núm. 5, 10,00%; 2024–2025→2026: núm. 5, 9,09% (azar 8,33%) | 2024→2025: núm. 5, 8,00%; 2024–2025→2026: núm. 5, 7,07% (azar 6,67%) | Dentro del ruido de ~100 sorteos |
-| Independencia | Más vs. suma principal r = 0,077 | Súper Más vs. suma r = 0,032; Más vs. Súper Más r = −0,002 | Sin relación detectable |
+| Frecuencias | Esperado 25,17; calientes 1, 5, 10 = 31 (10,26%), frío 9 = 18 (5,96%) | Esperado 20,20; caliente 1 = 31 (10,23%), frío 9 = 13 (4,29%) | Desviaciones normales para 303 sorteos |
+| Chi-cuadrado | χ² = 8,33, gl 11, p = 0,683 | χ² = 20,51, gl 14, p = 0,115 | Compatibles con el azar |
+| Bonferroni | Más extremo 9: z = −1,49, p corregido 1,000 | Más extremo 1: z = 2,49, p = 0,0129 → corregido 0,193 | Ningún número significativo tras corregir |
+| Atraso máximo (al 16 dic 2026) | 5: 24 sorteos; 7: 23 sorteos; 12: 17 sorteos | 8: 37 sorteos; 11: 29 sorteos; 6: 24 sorteos | Atraso ≠ más probabilidad |
+| Huecos vs. geométrica | 290 huecos, media 11,53 (esperada 12,0), máx 52; χ² p = 0,248 | 288 huecos, media 14,25 (esperada 15,0), máx 87; χ² p = 0,470 | Los atrasos siguen el azar |
+| Miércoles vs. sábado | χ² = 17,28, gl 11; p permutación = 0,096 | χ² = 6,04, gl 14; p permutación = 0,969 | Sin diferencia entre días |
+| Estabilidad anual | χ² p: 0,765 / 0,899 / 0,516; r = 0,39 / −0,10 / −0,10 | χ² p: 0,249 / 0,428 / 0,889; r = 0,35 / 0,29 / 0,21 | Sin persistencia aprovechable |
+| Backtest caliente | 2024→2025: núm. 5, 10,00%; 2024–2025→2026: núm. 5, 9,00% (azar 8,33%) | 2024→2025: núm. 5, 8,00%; 2024–2025→2026: núm. 5, 7,00% (azar 6,67%) | Dentro del ruido de ~100 sorteos |
+| Independencia | Más vs. suma principal r = 0,073 | Súper Más vs. suma r = 0,028; Más vs. Súper Más r = 0,005 | Sin relación detectable |
 
-**Parejas Más×Súper Más:** 301 parejas, 180 posibles, esperado 1,67 por pareja. Las más repetidas salieron 6 veces (Más 3+Súper 15, Más 5+Súper 13, Más 12+Súper 5), percentil Monte Carlo 73,7: normal por azar.
+**Parejas Más×Súper Más:** 302 parejas, 180 posibles, esperado 1,68 por pareja. Las más repetidas salieron 6 veces (Más 3+Súper 15, Más 5+Súper 13, Más 12+Súper 5), percentil Monte Carlo 74,1: normal por azar.
 <!-- /sync:informe-mas -->
 
 **Probabilidades exactas:** Más 1/12 = 8,333%; Súper Más 1/15 = 6,667%;
@@ -313,7 +313,7 @@ Apache 2.0. Copyright 2026 Enmanuel / HackingByJT. Ver `LICENSE`:
 licenciado bajo la Apache License, Version 2.0.
 
 <!-- sync:informe-apendice -->
-## Todos los sorteos (302)
+## Todos los sorteos (303)
 
 | Fecha | Números | Más | Súper Más | Fuente |
 |---|---|---:|---:|---|
@@ -619,4 +619,5 @@ licenciado bajo la Apache License, Version 2.0.
 | 2026-12-05 | 05, 09, 18, 21, 24, 31 | 6 | 13 | elnumerodehoy.com + loterianacional.com.do |
 | 2026-12-09 | 11, 21, 29, 35, 36, 39 | 9 | 1 | elnumerodehoy.com + loterianacional.com.do |
 | 2026-12-12 | 08, 25, 27, 28, 30, 36 | 6 | 12 | labanca.do (CC BY 4.0) + elnumerodehoy.com |
+| 2026-12-16 | 08, 17, 20, 28, 31, 38 | 1 | 2 | labanca.do (CC BY 4.0) + elnumerodehoy.com |
 <!-- /sync:informe-apendice -->
