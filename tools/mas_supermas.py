@@ -27,7 +27,21 @@ from collections import Counter
 from datetime import date
 from fractions import Fraction
 
-DEFAULT_CSV = "data/loto_leidsa_2024-01-01_a_2026-12-09.csv"
+def _default_csv():
+    """CSV más reciente en data/ (por nombre), relativo a la raíz del proyecto.
+
+    Antes era una ruta fija relativa al directorio actual: fallaba al
+    ejecutar la herramienta desde otra carpeta o tras renombrar el CSV.
+    """
+    import glob
+    import os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    found = sorted(glob.glob(os.path.join(root, "data", "loto_leidsa_*.csv")))
+    return found[-1] if found else os.path.join(
+        root, "data", "loto_leidsa_2024-01-01_a_2026-12-09.csv")
+
+
+DEFAULT_CSV = _default_csv()
 SEED = 20261211
 PERMUTATIONS = 5000   # permutaciones miércoles/sábado
 MC_SIMS = 5000        # simulaciones de co-ocurrencia Más x Súper Más

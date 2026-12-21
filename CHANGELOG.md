@@ -10,6 +10,45 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 > **1 en 3.838.380 (0,000026%)**, la misma probabilidad para cualquier
 > boleto. Ninguna versión de este proyecto predice números ganadores.
 
+## [1.10.0] - 2026-12-21
+
+### Corregido
+
+- **Premios: probabilidad de la categoría según la modalidad jugada.**
+  Al comprobar un boleto con Más o Súper Más, las categorías heredadas
+  de una modalidad menor (p. ej. `6` jugando con Más, o `5+1` jugando con
+  Súper Más) mostraban la probabilidad de la otra modalidad, sin los
+  factores de fallar el Más (× 11/12) o el Súper Más (× 14/15). Ejemplo:
+  `5+1` con Súper Más es 1 en 241.915, no 1 en 225.787; `6+1` con Súper
+  Más es 1 en 49.350.600, no 1 en 46.060.560. La probabilidad del patrón
+  de aciertos ya era correcta; ahora también lo es la de la categoría
+  alcanzada y la «siguiente».
+- **CLI:** `analyze.py`, `advanced.py` y `mas_supermas.py` buscan el CSV
+  más reciente de `data/` relativo a la raíz del proyecto (antes era una
+  ruta fija relativa a la carpeta actual y fallaba fuera de la raíz).
+
+### Añadido
+
+- **Portada del último sorteo** en Inicio: bolas 3D animadas, Más y
+  Súper Más, y KPIs con contador animado (sorteos, cobertura, p-valor χ²,
+  combinaciones posibles).
+- **Aviso de sorteos pendientes**: si ya se celebraron sorteos (mié/sáb
+  8:55 p. m. hora RD) que aún no están en el dataset, la web lo dice con
+  sus fechas, en lugar de presentar los datos como al día.
+- **Probabilidad de ganar alguna categoría** por modalidad en Premios:
+  Loto y Más 1 en 29,9 (3,343%); Súper Más 1 en 25,8 (3,880%), porque
+  también paga 0/1/2 aciertos + Más + Súper Más.
+
+### Cambiado
+
+- **Diseño modernizado**: tipografía del sistema, tarjetas con sombra y
+  aparición suave al hacer scroll, cabecera fija con desenfoque, banner
+  grande solo en Inicio, tablas y botones renovados, mapa de calor y
+  cuenta atrás animados. Todo respeta `prefers-reduced-motion` y la CSP
+  sin estilos ni scripts inline.
+- Service worker con caché `v1.10.0` para que los navegadores reciban
+  el nuevo diseño.
+
 ## [1.9.0] - 2026-12-14
 
 <!-- Esta sección sirve también como notas de la release v1.9.0 en GitHub. -->

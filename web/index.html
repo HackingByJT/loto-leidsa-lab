@@ -81,6 +81,21 @@
   <div class="tab-panel" id="panel-inicio" role="tabpanel" aria-labelledby="tab-inicio">
     <h2 class="panel-title" tabindex="-1">Inicio</h2>
 
+    <section class="card hero-draw" id="ultimo-hero" aria-labelledby="hero-titulo">
+      <div class="hero-draw-head">
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Último sorteo del dataset</span>
+        <h2 id="hero-titulo"><span id="hero-fecha">calculando…</span></h2>
+      </div>
+      <div class="hero-balls" id="hero-balls"></div>
+      <p class="stale-note" id="dataset-aviso" hidden></p>
+      <div class="kpi-grid">
+        <div class="kpi"><span class="kpi-value" id="kpi-sorteos">…</span><span class="kpi-label">sorteos analizados</span></div>
+        <div class="kpi"><span class="kpi-value" id="kpi-cobertura">…</span><span class="kpi-label">cobertura de fechas</span></div>
+        <div class="kpi"><span class="kpi-value" id="kpi-chi">…</span><span class="kpi-label">p-valor χ² (azar si &gt; 0,05)</span></div>
+        <div class="kpi kpi-accent"><span class="kpi-value" id="kpi-odds">…</span><span class="kpi-label">combinaciones posibles (6/6)</span></div>
+      </div>
+    </section>
+
     <section class="card" id="resumen">
       <h2>Resumen del periodo</h2>
       <p><strong>Periodo:</strong> <span id="periodo">calculando…</span>.</p>
