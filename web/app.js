@@ -495,6 +495,15 @@
   "acertado ✅": "matched ✅",
   "sin acertar": "missed",
   "Probabilidad exacta de este patrón de aciertos: 1 en {den} ({pct}), igual para cualquier boleto.": "Exact probability of this match pattern: 1 in {den} ({pct}), the same for any ticket.",
+  "⏳ Hay 1 sorteo celebrado que aún no está en el dataset ({fechas}). Las cifras se actualizan cuando se revisa y añade; consulta el resultado oficial en Leidsa.": "⏳ 1 draw has already taken place but is not in the dataset yet ({fechas}). Figures update once it is reviewed and added; check the official result with Leidsa.",
+  "⏳ Hay {n} sorteos celebrados que aún no están en el dataset ({fechas}). Las cifras se actualizan cuando se revisan y añaden; consulta el resultado oficial en Leidsa.": "⏳ {n} draws have already taken place but are not in the dataset yet ({fechas}). Figures update once they are reviewed and added; check the official result with Leidsa.",
+  "Números del último sorteo: {nums} · Más {mas} · Súper Más {supermas}": "Numbers of the latest draw: {nums} · Más {mas} · Súper Más {supermas}",
+  "Último sorteo del dataset": "Latest draw in the dataset",
+  "sorteos analizados": "draws analyzed",
+  "cobertura de fechas": "date coverage",
+  "p-valor χ² (azar si > 0,05)": "χ² p-value (chance if > 0.05)",
+  "combinaciones posibles (6/6)": "possible combinations (6/6)",
+  "Probabilidad de ganar alguna categoría por jugada: <strong>1 en {den}</strong> ({pct}).": "Probability of winning any category per play: <strong>1 in {den}</strong> ({pct}).",
   "La categoría siguiente habría sido {categoria} (1 en {den}).": "The next category up would have been {categoria} (1 in {den}).",
   "La categoría de premio más baja en tu modalidad es {categoria} (1 en {den}).": "The lowest prize category in your modality is {categoria} (1 in {den}).",
   "Es la categoría más alta de tu modalidad.": "It is the highest category in your modality.",
@@ -1208,6 +1217,128 @@
     }
   }
   fillHeadlines();
+
+  // --- v1.10.0: portada con el último sorteo, KPIs animados y aviso de
+  // sorteos pendientes de añadir (honestidad sobre la frescura del dataset).
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { return false; }
+  }
+  // Sorteos (mié/sáb 20:55 AST) ya celebrados después del último sorteo del
+  // dataset y antes de `now` (con 1 h de margen para publicar el resultado).
+  function pendingDraws(now) {
+    if (!total) return [];
+    var nowMs = now === undefined ? Date.now() : new Date(now).getTime();
+    var lastDay = parseIsoDate(draws[total - 1].fecha).getTime();
+    var out = [];
+    for (var day = lastDay + 86400000; day <= nowMs; day += 86400000) {
+      var dow = new Date(day).getUTCDay();
+      if (dow !== 3 && dow !== 6) continue;
+      var drawUtc = day + (20 * 60 + 55) * 60000 + AST_OFFSET_MS;
+      if (drawUtc + 3600000 <= nowMs) out.push(isoOf(new Date(day)));
+    }
+    return out;
+  }
+  function animateCount(node, target, format) {
+    if (!node) return;
+    if (prefersReducedMotion() || typeof requestAnimationFrame === 'undefined') {
+      node.textContent = format(target); return;
+    }
+    var start = null, dur = 1100;
+    node.textContent = format(0);
+    function step(ts) {
+      if (start === null) start = ts;
+      var k = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      node.textContent = format(k < 1 ? target * eased : target);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var heroAnimated = false;
+  function renderHero() {
+    if (!total || !el('ultimo-hero')) return;
+    var last = draws[total - 1];
+    el('hero-fecha').textContent = fechaLarga(last.fecha);
+    var balls = last.numeros.map(function (x, i) {
+      return '<span class="ball ball-lg" data-i="' + i + '">' + x + '</span>';
+    }).join('');
+    if (last.mas !== null && last.mas !== undefined)
+      balls += '<span class="ball-extra"><span class="ball ball-lg mas" data-i="6">' +
+        last.mas + '</span><small>Más</small></span>';
+    if (last.supermas !== null && last.supermas !== undefined)
+      balls += '<span class="ball-extra"><span class="ball ball-lg supermas" data-i="7">' +
+        last.supermas + '</span><small>Súper Más</small></span>';
+    el('hero-balls').innerHTML = balls;
+    el('hero-balls').setAttribute('aria-label', t(
+      'Números del último sorteo: {nums} · Más {mas} · Súper Más {supermas}',
+      { nums: last.numeros.join(', '),
+        mas: last.mas === null || last.mas === undefined ? '—' : last.mas,
+        supermas: last.supermas === null || last.supermas === undefined ? '—' : last.supermas }));
+    el('hero-balls').setAttribute('role', 'img');
+    var aviso = el('dataset-aviso'), pend = pendingDraws();
+    if (aviso) {
+      if (pend.length) {
+        aviso.hidden = false;
+        aviso.textContent = t(pend.length === 1
+          ? '⏳ Hay 1 sorteo celebrado que aún no está en el dataset ({fechas}). Las cifras se actualizan cuando se revisa y añade; consulta el resultado oficial en Leidsa.'
+          : '⏳ Hay {n} sorteos celebrados que aún no están en el dataset ({fechas}). Las cifras se actualizan cuando se revisan y añaden; consulta el resultado oficial en Leidsa.',
+          { n: pend.length, fechas: pend.map(fechaCorta).join(', ') });
+      } else {
+        aviso.hidden = true; aviso.textContent = '';
+      }
+    }
+    // Fechas esperadas (mié/sáb) entre el primer y el último sorteo.
+    var expectedCount = 0, cursor = parseIsoDate(draws[0].fecha),
+      end = parseIsoDate(last.fecha);
+    while (cursor <= end) {
+      var dow = cursor.getUTCDay();
+      if (dow === 3 || dow === 6) expectedCount++;
+      cursor = new Date(cursor.getTime() + 86400000);
+    }
+    var chi = chiSquare(), cov = total / expectedCount * 100;
+    var fmts = {
+      sorteos: function (v) { return fmtIntEs(v); },
+      cobertura: function (v) { return fmtDec(v, 1) + '%'; },
+      chi: function (v) { return fmtDec(v, 3); },
+      odds: function (v) { return fmtIntEs(v); }
+    };
+    if (heroAnimated) {
+      el('kpi-sorteos').textContent = fmts.sorteos(total);
+      el('kpi-cobertura').textContent = fmts.cobertura(cov);
+      el('kpi-chi').textContent = fmts.chi(chi.p);
+      el('kpi-odds').textContent = fmts.odds(comb(40, 6));
+      return;
+    }
+    heroAnimated = true;
+    animateCount(el('kpi-sorteos'), total, fmts.sorteos);
+    animateCount(el('kpi-cobertura'), cov, fmts.cobertura);
+    animateCount(el('kpi-chi'), chi.p, fmts.chi);
+    animateCount(el('kpi-odds'), comb(40, 6), fmts.odds);
+  }
+  renderHero();
+
+  // Aparición suave de las tarjetas al entrar en pantalla (solo con JS;
+  // sin IntersectionObserver o con movimiento reducido se muestran ya).
+  (function initReveal() {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var cards = document.querySelectorAll('main .card');
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    Array.prototype.forEach.call(cards, function (c) {
+      c.classList.add('reveal');
+      io.observe(c);
+    });
+  })();
 
   function randomTicket() {
     var pool = []; for (var i = 1; i <= 40; i++) pool.push(i);
@@ -2377,13 +2508,32 @@
       return t('{h} números + Más + Súper Más', { h: cat.h });
     return t('{h} números + Súper Más (sin el Más)', { h: cat.h });
   }
-  function findPrizeCategory(etiqueta) {
-    var cats = prizeCategories();
+  function findPrizeCategory(etiqueta, modalidad) {
+    var cats = prizeCategories(), base = null;
     for (var i = 0; i < cats.length; i++)
-      if (cats[i].etiqueta === etiqueta) return cats[i];
-    // Categorías de una modalidad menor (p. ej. '6' jugando con Más):
-    // ya están en la lista como filas de su grupo.
-    return null;
+      if (cats[i].etiqueta === etiqueta) { base = cats[i]; break; }
+    if (!base || !modalidad || base.modalidad === modalidad) return base;
+    // Categorías de una modalidad menor (p. ej. '6' jugando con Más, o
+    // '5+1' jugando con Súper Más): la probabilidad exacta del patrón
+    // depende de la modalidad jugada. Con Más, '6' significa 6 aciertos
+    // SIN el Más (× 11/12); con Súper Más, '5+1' significa Más acertado
+    // y Súper Más fallado (× 1/12 × 14/15). Antes se mostraba la
+    // probabilidad de la otra modalidad (sin esos factores).
+    var parts = etiqueta.split('+');
+    var masHit = modalidad === 'loto' ? null : parts[1] === '1';
+    var supermasHit = modalidad === 'supermas' ? parts[2] === '1' : null;
+    var copy = {};
+    Object.keys(base).forEach(function (k) { copy[k] = base[k]; });
+    copy.probabilidad = prizePatternProb(base.h, masHit, supermasHit);
+    return copy;
+  }
+  // Probabilidad exacta de ganar ALGUNA categoría en cada modalidad.
+  // Loto y Más: al menos 3 aciertos (3,343%). Súper Más: además gana con
+  // 0, 1 o 2 aciertos si acierta Más y Súper Más (× 1/180).
+  function prizeAnyProbability(modalidad) {
+    var pr = probabilities(), p3 = pr.atLeast3 / 100;
+    if (modalidad !== 'supermas') return p3;
+    return p3 + (1 - p3) / 180;
   }
   // ticket: {numeros, mas, supermas}; draw: {numeros, mas, supermas}
   function checkPrize(ticket, modalidad, draw) {
@@ -2418,14 +2568,14 @@
     else if (modalidad !== 'loto' && masHit && hits >= 3)
       etiqueta = hits + '+1';
     else if (hits >= 3) etiqueta = String(hits);
-    var categoria = etiqueta ? findPrizeCategory(etiqueta) : null;
+    var categoria = etiqueta ? findPrizeCategory(etiqueta, modalidad) : null;
     var order = PRIZE_ORDER[modalidad];
     var siguiente = null;
     if (categoria) {
       var idx = order.indexOf(etiqueta);
-      if (idx > 0) siguiente = findPrizeCategory(order[idx - 1]);
+      if (idx > 0) siguiente = findPrizeCategory(order[idx - 1], modalidad);
     } else {
-      siguiente = findPrizeCategory(order[order.length - 1]);
+      siguiente = findPrizeCategory(order[order.length - 1], modalidad);
     }
     return { modalidad: modalidad, numeros: res.numeros, mas: norm.mas,
       supermas: norm.supermas, hits: hits, masHit: masHit,
@@ -2451,7 +2601,11 @@
             '</td><td>' + fmtPctEs(c.probabilidad * 100) + '</td><td>' +
             t(c.tipo) + '</td></tr>';
         }).join('');
-      return '<h3>' + t(g[1]) + '</h3><div class="table-wrap"><table><thead><tr><th>' +
+      var anyP = prizeAnyProbability(g[0]);
+      return '<h3>' + t(g[1]) + '</h3><p class="prize-any">' +
+        t('Probabilidad de ganar alguna categoría por jugada: <strong>1 en {den}</strong> ({pct}).',
+          { den: fmtDec(1 / anyP, 1), pct: fmtPctEs(anyP * 100) }) +
+        '</p><div class="table-wrap"><table><thead><tr><th>' +
         t('Categoría') + '</th><th>' + t('Probabilidad exacta') + '</th><th>%</th><th>' +
         t('Tipo de premio') + '</th></tr></thead><tbody>' + rows +
         '</tbody></table></div>';
@@ -2664,6 +2818,7 @@
     renderMasSupermas();
     renderHistorial();
     fillHeadlines();
+    renderHero();
     renderProbabilities();
     renderRankings();
     renderFreqTable();
@@ -2788,6 +2943,7 @@
     opts = opts || {};
     if (TABS.indexOf(tab) < 0) tab = 'inicio';
     currentTab = tab;
+    try { document.documentElement.setAttribute('data-tab', tab); } catch (e) {}
     TABS.forEach(function (id) {
       var panel = el('panel-' + id), btn = el('tab-' + id);
       if (panel) panel.hidden = id !== tab;
@@ -2963,7 +3119,8 @@
       setLanguage: setLanguage, getLanguage: function () { return currentLang; },
       activateTab: activateTab, getTab: function () { return currentTab; },
       prizeCategories: prizeCategories, checkPrize: checkPrize,
-      prizePatternProb: prizePatternProb, escapeHtml: escapeHtml,
+      prizePatternProb: prizePatternProb, prizeAnyProbability: prizeAnyProbability,
+      findPrizeCategory: findPrizeCategory, pendingDraws: pendingDraws, escapeHtml: escapeHtml,
       tabs: TABS.slice(),
       t: t, widgetSnippet: widgetSnippet };
   }

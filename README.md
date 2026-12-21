@@ -19,7 +19,7 @@
 > (boleto base; con Más la jugada es RD$100 y con Súper Más RD$200,
 > según la ficha oficial de Leidsa consultada el 2026-12-12).
 
-**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.9.0) ·
+**Web en vivo:** https://hackingbyjt.github.io/loto-leidsa-lab/ (v1.10.0) ·
 **Comunidad:** [Discussions](https://github.com/HackingByJT/loto-leidsa-lab/discussions)
 
 **Datos públicos y feed (v1.3.0):**

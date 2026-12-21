@@ -20,7 +20,21 @@ import sys
 from collections import Counter
 from datetime import date
 
-DEFAULT_CSV = "data/loto_leidsa_2024-01-01_a_2026-12-09.csv"
+def _default_csv():
+    """CSV más reciente en data/ (por nombre), relativo a la raíz del proyecto.
+
+    Antes era una ruta fija relativa al directorio actual: fallaba al
+    ejecutar la herramienta desde otra carpeta o tras renombrar el CSV.
+    """
+    import glob
+    import os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    found = sorted(glob.glob(os.path.join(root, "data", "loto_leidsa_*.csv")))
+    return found[-1] if found else os.path.join(
+        root, "data", "loto_leidsa_2024-01-01_a_2026-12-09.csv")
+
+
+DEFAULT_CSV = _default_csv()
 # Backtests: (etiqueta, fin del entrenamiento exclusivo, fin de la prueba exclusivo)
 def backtests(rows):
     """Últimas dos divisiones por año: entrenar pasado -> probar año."""

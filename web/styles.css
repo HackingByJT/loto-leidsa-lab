@@ -175,3 +175,174 @@ html.js .drawer-backdrop:not([hidden]) { display:block; }
 .prize-win { font-size:1.15rem; font-weight:bold; }
 .prize-none { font-size:1.05rem; }
 #premio-fecha { max-width:min(420px, 100%); }
+
+/* ======================================================================
+   v1.10.0: modernización visual — tipografía del sistema, tarjetas con
+   profundidad, bolas 3D animadas, portada del último sorteo con KPIs,
+   cabecera fija con desenfoque y animaciones suaves. Todo respeta
+   prefers-reduced-motion (regla global de arriba) y la CSP sin inline.
+   ====================================================================== */
+:root { --radius:16px; --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.08);
+  --shadow-md:0 4px 12px rgba(15,23,42,.08), 0 12px 32px rgba(15,23,42,.06);
+  --shadow-lg:0 10px 30px rgba(15,23,42,.14), 0 24px 60px rgba(15,23,42,.10);
+  --grad-gold:linear-gradient(135deg,#fde047 0%,#facc15 45%,#f59e0b 100%);
+  --grad-ink:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#0c4a6e 100%);
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-spring:cubic-bezier(.34,1.56,.64,1); }
+html[data-theme="dark"] { --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 6px 18px rgba(0,0,0,.35);
+  --shadow-lg:0 14px 40px rgba(0,0,0,.5); }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing:antialiased; background:
+  radial-gradient(1200px 600px at 100% -10%, rgba(250,204,21,.10), transparent 60%),
+  radial-gradient(900px 500px at -10% 10%, rgba(56,189,248,.08), transparent 60%), var(--page);
+  background-attachment:fixed; }
+h1, h2, h3 { letter-spacing:-.01em; line-height:1.25; }
+.chart-svg text { font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+::selection { background:rgba(250,204,21,.45); }
+
+/* Cabecera: el banner grande solo en Inicio; en el resto, barra compacta. */
+.top { position:relative; overflow:hidden; background:var(--grad-ink); }
+html.js[data-tab]:not([data-tab="inicio"]) .banner { display:none; }
+.banner { animation:banner-in .8s var(--ease-out) both; }
+@keyframes banner-in { from { opacity:0; transform:scale(1.02); } to { opacity:1; transform:none; } }
+html.js .toolbar { position:sticky; top:0; z-index:30; background:rgba(15,23,42,.82);
+  -webkit-backdrop-filter:saturate(160%) blur(12px); backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid rgba(148,163,184,.18); }
+html.js .top { overflow:visible; }
+html.js .app-main > header.top { position:sticky; top:-1px; z-index:30; }
+html.js[data-tab="inicio"] .app-main > header.top { position:relative; }
+.toolbar button { border-radius:999px; padding:7px 14px; background:rgba(30,41,59,.85);
+  border:1px solid rgba(148,163,184,.35); transition:background .2s, transform .15s var(--ease-out), border-color .2s; }
+.toolbar button:hover { background:#334155; border-color:var(--gold); transform:translateY(-1px); }
+
+/* Aviso de honestidad: más limpio, con barra lateral dorada. */
+.warning { border:1px solid rgba(250,204,21,.65); border-left:6px solid var(--gold);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm); max-width:928px; }
+
+/* Tarjetas */
+main { max-width:1000px; }
+.card { border-radius:var(--radius); border-color:rgba(148,163,184,.28); box-shadow:var(--shadow-md);
+  padding:24px; transition:box-shadow .3s var(--ease-out), transform .3s var(--ease-out), border-color .3s; }
+.card:hover { box-shadow:var(--shadow-lg); border-color:rgba(250,204,21,.45); }
+.card > h2 { font-size:1.35rem; }
+.panel-title { font-size:1.9rem; font-weight:800; margin:22px 0 6px;
+  background:linear-gradient(90deg,var(--ink),var(--accent)); -webkit-background-clip:text;
+  background-clip:text; color:transparent; }
+html[data-theme="dark"] .panel-title { background:linear-gradient(90deg,#f8fafc,#facc15);
+  -webkit-background-clip:text; background-clip:text; }
+html.js .card.reveal { opacity:0; transform:translateY(18px); }
+html.js .card.reveal.in-view { opacity:1; transform:none;
+  transition:opacity .6s var(--ease-out), transform .6s var(--ease-out), box-shadow .3s; }
+html.js .tab-panel { animation:panel-in-v2 .35s var(--ease-out); }
+@keyframes panel-in-v2 { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* Botones y formularios */
+button { border-radius:10px; font-weight:600; letter-spacing:.01em;
+  transition:background .2s, transform .15s var(--ease-out), box-shadow .2s; }
+button:hover { transform:translateY(-1px); box-shadow:var(--shadow-sm); }
+button:active { transform:translateY(0) scale(.98); }
+.nav-tab:hover, .heat-cell:hover, .num-btn:hover { transform:none; box-shadow:none; }
+input, select { border-radius:10px; transition:border-color .2s, box-shadow .2s; }
+input:focus, select:focus { border-color:var(--focus); box-shadow:0 0 0 4px rgba(250,204,21,.25); outline:none; }
+.boleto-num, .extra-num { border-width:2px; font-weight:700; }
+
+/* Tablas */
+.table-wrap { border-radius:12px; }
+table { border-collapse:separate; border-spacing:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+th, td { border:0; border-bottom:1px solid var(--line); }
+tbody tr:last-child td { border-bottom:0; }
+th { font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+tbody tr { transition:background .15s; }
+tbody tr:hover td { background:rgba(250,204,21,.09); }
+
+/* Bolas 3D y su animación de entrada */
+.ball { min-width:34px; height:34px; line-height:30px; padding:2px 7px; border-radius:999px;
+  background:radial-gradient(circle at 32% 28%, #475569 0%, #1e293b 45%, #020617 100%);
+  box-shadow:inset -2px -3px 6px rgba(0,0,0,.35), inset 2px 2px 4px rgba(255,255,255,.18), 0 2px 4px rgba(2,6,23,.25);
+  font-variant-numeric:tabular-nums; }
+.ball.hit { background:radial-gradient(circle at 32% 28%, #4ade80 0%, #16a34a 45%, #14532d 100%); }
+.ball.mas { background:radial-gradient(circle at 32% 28%, #fdba74 0%, #ea580c 45%, #7c2d12 100%); }
+.ball.supermas { background:radial-gradient(circle at 32% 28%, #86efac 0%, #16a34a 45%, #14532d 100%); }
+.balls .ball, .hero-balls .ball { animation:ball-pop .55s var(--ease-spring) both; }
+.balls .ball:nth-child(2) { animation-delay:.06s; } .balls .ball:nth-child(3) { animation-delay:.12s; }
+.balls .ball:nth-child(4) { animation-delay:.18s; } .balls .ball:nth-child(5) { animation-delay:.24s; }
+.balls .ball:nth-child(6) { animation-delay:.30s; }
+@keyframes ball-pop { 0% { opacity:0; transform:translateY(-14px) scale(.4) rotate(-90deg); }
+  100% { opacity:1; transform:none; } }
+.bar, .rolling-bar { transition:width .9s var(--ease-out); background-image:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.35)); }
+.bar { background-color:var(--gold); }
+
+/* Portada: último sorteo + KPIs */
+.hero-draw { position:relative; overflow:hidden; color:#f8fafc; border:0;
+  background:radial-gradient(600px 260px at 90% 0%, rgba(250,204,21,.22), transparent 60%),
+  radial-gradient(500px 260px at 0% 100%, rgba(56,189,248,.20), transparent 60%), var(--grad-ink); }
+.hero-draw:hover { border:0; }
+.hero-draw h2 { margin:4px 0 0; font-size:1.55rem; color:#fff; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:.78rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:#7dd3fc; }
+.live-dot { width:9px; height:9px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 0 rgba(74,222,128,.7);
+  animation:pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(74,222,128,.7); } 70% { box-shadow:0 0 0 10px rgba(74,222,128,0); }
+  100% { box-shadow:0 0 0 0 rgba(74,222,128,0); } }
+.hero-balls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 8px; }
+.ball-lg { min-width:54px; height:54px; line-height:50px; font-size:1.35rem; margin:0;
+  background:radial-gradient(circle at 32% 28%, #fff7cc 0%, #facc15 40%, #b45309 100%); color:#1c1917;
+  box-shadow:inset -4px -5px 10px rgba(120,53,15,.45), inset 3px 3px 6px rgba(255,255,255,.6), 0 8px 18px rgba(0,0,0,.35); }
+.ball-lg.mas, .ball-lg.supermas { color:#fff; }
+.ball-extra { display:inline-flex; flex-direction:column; align-items:center; gap:2px; margin-left:6px; }
+.ball-extra small { font-size:.72rem; color:#cbd5e1; letter-spacing:.04em; }
+.hero-balls .ball[data-i="1"] { animation-delay:.08s; } .hero-balls .ball[data-i="2"] { animation-delay:.16s; }
+.hero-balls .ball[data-i="3"] { animation-delay:.24s; } .hero-balls .ball[data-i="4"] { animation-delay:.32s; }
+.hero-balls .ball[data-i="5"] { animation-delay:.40s; } .hero-balls .ball[data-i="6"] { animation-delay:.52s; }
+.hero-balls .ball[data-i="7"] { animation-delay:.64s; }
+.hero-balls .ball:hover { animation:ball-wobble .6s ease; }
+@keyframes ball-wobble { 0%,100% { transform:none; } 30% { transform:translateY(-6px) rotate(-8deg); } 60% { transform:translateY(0) rotate(6deg); } }
+.stale-note { margin:10px 0 0; padding:10px 14px; border-radius:12px; background:rgba(250,204,21,.14);
+  border:1px solid rgba(250,204,21,.45); color:#fde68a; font-size:.92rem; }
+.kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
+@media (max-width:720px) { .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:rgba(255,255,255,.06); border:1px solid rgba(148,163,184,.25); border-radius:14px;
+  padding:12px 14px; display:flex; flex-direction:column; gap:2px; transition:transform .25s var(--ease-out), background .25s; }
+.kpi:hover { transform:translateY(-3px); background:rgba(255,255,255,.1); }
+.kpi-value { font-size:1.6rem; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; line-height:1.15; }
+.kpi-accent .kpi-value { background:var(--grad-gold); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.kpi-label { font-size:.8rem; color:#cbd5e1; }
+
+/* Cuenta atrás */
+.countdown { background:var(--grad-ink); border:1px solid rgba(250,204,21,.35); border-radius:12px;
+  padding:14px 16px 14px 38px; position:relative; font-variant-numeric:tabular-nums; box-shadow:var(--shadow-sm); }
+.countdown::before { content:""; position:absolute; left:16px; top:50%; width:10px; height:10px; margin-top:-5px;
+  border-radius:50%; background:var(--gold); animation:pulse-gold 1.6s ease-out infinite; }
+@keyframes pulse-gold { 0% { box-shadow:0 0 0 0 rgba(250,204,21,.7); } 70% { box-shadow:0 0 0 10px rgba(250,204,21,0); }
+  100% { box-shadow:0 0 0 0 rgba(250,204,21,0); } }
+
+/* Mapa de calor y Premios */
+.heat-cell { transition:transform .18s var(--ease-out), box-shadow .18s, filter .18s; }
+.heat-cell:hover { transform:translateY(-2px) scale(1.04); box-shadow:var(--shadow-md); }
+.prize-any { margin:4px 0 8px; padding:8px 12px; border-radius:10px; background:var(--th); border:1px dashed var(--line); }
+.prize-win { animation:prize-glow 1.2s var(--ease-out) both; padding:10px 14px; border-radius:12px;
+  background:rgba(250,204,21,.16); border:1px solid rgba(250,204,21,.55); }
+@keyframes prize-glow { 0% { transform:scale(.96); box-shadow:0 0 0 0 rgba(250,204,21,.6); }
+  60% { transform:scale(1.01); box-shadow:0 0 0 14px rgba(250,204,21,0); } 100% { transform:none; } }
+
+/* Menú lateral */
+html.js .sidebar { background:var(--grad-ink); border-right:1px solid rgba(148,163,184,.15); }
+.nav-tab { transition:background .2s, color .2s, padding-left .2s var(--ease-out); }
+.nav-tab:hover { background:rgba(148,163,184,.14); padding-left:16px; }
+.nav-tab[aria-selected="true"] { background:linear-gradient(90deg,rgba(250,204,21,.18),rgba(250,204,21,.02)); }
+.sidebar-brand { background:var(--grad-gold); -webkit-background-clip:text; background-clip:text; color:transparent; font-size:1.15rem; font-weight:800; }
+
+footer { border-top:1px solid var(--line); margin-top:16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .card.reveal { opacity:1; transform:none; }
+}
+/* Banner de Inicio más compacto: el contenido aparece sin hacer scroll. */
+.banner { max-height:clamp(170px, 34vh, 330px); object-fit:contain; }
+@media (max-width:560px) {
+  .kpi-value { font-size:clamp(1.05rem, 5.4vw, 1.35rem); overflow-wrap:anywhere; }
+  .ball-lg { min-width:44px; height:44px; line-height:40px; font-size:1.1rem; }
+  .hero-balls { gap:7px; }
+  .card { padding:18px; }
+}
