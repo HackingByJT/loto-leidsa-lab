@@ -328,7 +328,7 @@
       sorteo cualquier valor del Más tiene exactamente la misma probabilidad (1/12 = 8,333%) y
       cualquier valor del Súper Más también (1/15 = 6,667%), haya salido mucho, poco o nada antes.</p>
 <!-- sync:mas-nota -->
-      <p class="small">Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset, así que el Más tiene 301 valores registrados y el Súper Más 302. Los porcentajes y el valor esperado de cada tabla usan esos totales.</p>
+      <p class="small">Nota de datos: falta el Más del sorteo del 2024-01-10 en el dataset, así que el Más tiene 302 valores registrados y el Súper Más 303. Los porcentajes y el valor esperado de cada tabla usan esos totales.</p>
 <!-- /sync:mas-nota -->
 
       <h3>Más (1–12)</h3>
@@ -370,15 +370,15 @@
       <h2>🧪 Backtests: ¿servía jugar a los calientes?</h2>
       <p>Entrenar con el pasado, probar en el futuro. Azar esperado: <strong>0,90</strong> aciertos/sorteo.</p>
 <!-- sync:backtests -->
-      <p class="small">Backtests calculados sobre 302 sorteos hasta 2026-12-12; se regeneran automáticamente al ampliar el dataset (tools/sync_texts.py).</p>
+      <p class="small">Backtests calculados sobre 303 sorteos hasta 2026-12-16; se regeneran automáticamente al ampliar el dataset (tools/sync_texts.py).</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Prueba</th><th>Caliente</th><th>Fría</th><th>Control 1–6</th><th>Control 5,10,…,30</th></tr></thead>
         <tbody>
           <tr><td>Entrenar 2024 (103) → probar 2025 (100)</td><td><strong>0,76</strong></td><td>0,94</td><td>1,07</td><td>0,89</td></tr>
-          <tr><td>Entrenar 2024–2025 (203) → probar 2026 (99)</td><td><strong>0,97</strong></td><td>0,91</td><td>0,86</td><td>1,02</td></tr>
+          <tr><td>Entrenar 2024–2025 (203) → probar 2026 (100)</td><td><strong>0,97</strong></td><td>0,90</td><td>0,85</td><td>1,02</td></tr>
         </tbody>
       </table></div>
-      <p>El máximo en cualquier estrategia o control fue 4 aciertos. Jugar a los calientes no supera de forma consistente al azar esperado (0,90). <strong>No hay patrón predictivo, ni con 302 sorteos.</strong></p>
+      <p>El máximo en cualquier estrategia o control fue 4 aciertos. Jugar a los calientes no supera de forma consistente al azar esperado (0,90). <strong>No hay patrón predictivo, ni con 303 sorteos.</strong></p>
 <!-- /sync:backtests -->
     </section>
 
@@ -413,21 +413,21 @@
     <section class="card" id="avanzado">
       <h2>📐 Análisis avanzado: ¿alguna fórmula encuentra un patrón?</h2>
 <!-- sync:avanzado -->
-      <p>Diez pruebas estadísticas sobre los 302 sorteos (reproducibles con <code>python3 tools/advanced.py</code>). Hacer el análisis más preciso <strong>no hace el próximo sorteo más predecible</strong>: cada sorteo es independiente y 6/6 = 0,000026% para cualquier boleto.</p>
-      <p class="small">Análisis avanzado calculado sobre 302 sorteos hasta 2026-12-12; se regenera automáticamente al ampliar el dataset (tools/sync_texts.py).</p>
+      <p>Diez pruebas estadísticas sobre los 303 sorteos (reproducibles con <code>python3 tools/advanced.py</code>). Hacer el análisis más preciso <strong>no hace el próximo sorteo más predecible</strong>: cada sorteo es independiente y 6/6 = 0,000026% para cualquier boleto.</p>
+      <p class="small">Análisis avanzado calculado sobre 303 sorteos hasta 2026-12-16; se regenera automáticamente al ampliar el dataset (tools/sync_texts.py).</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Prueba</th><th>Resultado</th><th>Interpretación</th></tr></thead>
         <tbody>
-          <tr><td>Solapamiento entre sorteos consecutivos</td><td>Media 0,844 (esperada 0,900); χ² p = 0,257</td><td>Compatible con el azar: un sorteo no “hereda” números del anterior.</td></tr>
-          <tr><td>Huecos entre apariciones</td><td>Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,386; χ² p = 0,430</td><td>Los atrasos siguen la geométrica del azar. Estar atrasado no acerca la salida.</td></tr>
-          <tr><td>Miércoles (149) vs. sábado (153)</td><td>χ² = 45,08; p permutación = 0,081</td><td>Sin diferencia significativa entre días.</td></tr>
-          <tr><td>Estabilidad por año</td><td>χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,303. Correlaciones r = −0,28 / 0,05 / 0,06</td><td>Lo caliente un año no se mantiene caliente al siguiente.</td></tr>
-          <tr><td>Pares que salen juntos</td><td>Esperado 5,81 por par; máximo 20-22 = 15 (percentil Monte Carlo 77,9)</td><td>El par más repetido es normal cuando hay 780 pares posibles.</td></tr>
-          <tr><td>Suma y pares/impares</td><td>Suma media 120,9 (esperada 123,0; p = 0,160); pares χ² p = 0,423</td><td>Compatible con el azar.</td></tr>
-          <tr><td>Más (1–12) y Súper Más (1–15)</td><td>χ² p = 0,720 y p = 0,108</td><td>También compatibles con el azar.</td></tr>
-          <tr><td>El número más caliente (22 = 62)</td><td>z = +2,69; p = 0,0071, pero Bonferroni (40 números) p = 0,285</td><td>Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.</td></tr>
-          <tr><td>Contracción bayesiana</td><td>22: 20,5% observado → 19,2% con prior hacia 15%; 34: 10,9% → 11,9%</td><td>La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.</td></tr>
-          <tr><td>Monte Carlo (10.000 periodos de 302 sorteos)</td><td>χ² observado en percentil 65,2; frecuencia máxima 62 en percentil 85,2; backtest caliente en percentil 82,0</td><td>Nada extremo: periodos puramente aleatorios producen lo mismo o más.</td></tr>
+          <tr><td>Solapamiento entre sorteos consecutivos</td><td>Media 0,848 (esperada 0,900); χ² p = 0,285</td><td>Compatible con el azar: un sorteo no “hereda” números del anterior.</td></tr>
+          <tr><td>Huecos entre apariciones</td><td>Media 6,54 sorteos (esperada 6,67); KS p ≈ 0,383; χ² p = 0,439</td><td>Los atrasos siguen la geométrica del azar. Estar atrasado no acerca la salida.</td></tr>
+          <tr><td>Miércoles (150) vs. sábado (153)</td><td>χ² = 45,37; p permutación = 0,087</td><td>Sin diferencia significativa entre días.</td></tr>
+          <tr><td>Estabilidad por año</td><td>χ² p: 2024 = 0,320; 2025 = 0,534; 2026 = 0,332. Correlaciones r = −0,28 / 0,04 / 0,07</td><td>Lo caliente un año no se mantiene caliente al siguiente.</td></tr>
+          <tr><td>Pares que salen juntos</td><td>Esperado 5,83 por par; máximo 20-22 = 15 (percentil Monte Carlo 76,5)</td><td>El par más repetido es normal cuando hay 780 pares posibles.</td></tr>
+          <tr><td>Suma y pares/impares</td><td>Suma media 120,9 (esperada 123,0; p = 0,174); pares χ² p = 0,384</td><td>Compatible con el azar.</td></tr>
+          <tr><td>Más (1–12) y Súper Más (1–15)</td><td>χ² p = 0,683 y p = 0,115</td><td>También compatibles con el azar.</td></tr>
+          <tr><td>El número más caliente (22 = 62)</td><td>z = +2,66; p = 0,0078, pero Bonferroni (40 números) p = 0,310</td><td>Al mirar 40 números, que uno destaque así es esperable por azar. No es significativo.</td></tr>
+          <tr><td>Contracción bayesiana</td><td>22: 20,5% observado → 19,1% con prior hacia 15%; 34: 10,9% → 11,9%</td><td>La estimación se acerca al 15% teórico; elegir el máximo sesga al alza.</td></tr>
+          <tr><td>Monte Carlo (10.000 periodos de 303 sorteos)</td><td>χ² observado en percentil 64,6; frecuencia máxima 62 en percentil 84,2; backtest caliente en percentil 81,8</td><td>Nada extremo: periodos puramente aleatorios producen lo mismo o más.</td></tr>
         </tbody>
       </table></div>
 <!-- /sync:avanzado -->
@@ -447,8 +447,8 @@
           = <span id="formula-chi">calculando…</span>.</li>
 <!-- sync:formulas-observadas -->
         <li><strong>Hueco medio entre apariciones:</strong> 1/p con p = 6/40 = 0,15 → 6,67 sorteos (observado: 6,54).</li>
-        <li><strong>Solapamiento esperado entre sorteos consecutivos:</strong> 6 × 6/40 = 0,90 números (observado: 0,844).</li>
-        <li><strong>Corrección de Bonferroni:</strong> al probar 40 números, el umbral es p &lt; 0,05/40 = 0,00125. El 22 tiene p = 0,0071: no lo supera.</li>
+        <li><strong>Solapamiento esperado entre sorteos consecutivos:</strong> 6 × 6/40 = 0,90 números (observado: 0,848).</li>
+        <li><strong>Corrección de Bonferroni:</strong> al probar 40 números, el umbral es p &lt; 0,05/40 = 0,00125. El 22 tiene p = 0,0078: no lo supera.</li>
 <!-- /sync:formulas-observadas -->
         <li><strong>Probabilidad con n boletos distintos:</strong> P = n / 3.838.380.
           Para 90%: n = 0,90 × 3.838.380 = 3.454.542 boletos × RD$50 = RD$172.727.100

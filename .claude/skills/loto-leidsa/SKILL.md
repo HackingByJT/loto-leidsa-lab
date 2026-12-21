@@ -1,6 +1,6 @@
 ---
 name: loto-leidsa
-description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 302 sorteos del 3 ene 2024 al 12 dic 2026 (v1.9.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce el historial público walk-forward del boleto sugerido (transparencia/backtest, pestaña Análisis y stats.json), los textos sincronizados automáticamente al añadir un sorteo, la web bilingüe ES/EN (cuenta atrás dinámica, boletos guardados, compartir por URL), el widget embebible con disclaimer fijo, la API pública JSON, el feed Atom, Discussions/plantillas de comunidad y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed, por embeber el widget, por Discussions o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
+description: Análisis histórico descriptivo del Loto de Leidsa (República Dominicana) a partir de los 303 sorteos del 3 ene 2024 al 16 dic 2026 (v1.9.0). Calcula frecuencias, atraso, chi-cuadrado, backtests, probabilidad exacta de un boleto y análisis histórico de un boleto dado; conoce el historial público walk-forward del boleto sugerido (transparencia/backtest, pestaña Análisis y stats.json), los textos sincronizados automáticamente al añadir un sorteo, la web bilingüe ES/EN (cuenta atrás dinámica, boletos guardados, compartir por URL), el widget embebible con disclaimer fijo, la API pública JSON, el feed Atom, Discussions/plantillas de comunidad y el pipeline semiautomático de actualización de sorteos con revisión por PR. Usa esta skill cuando el usuario pregunte por resultados, estadísticas, números frecuentes o atrasados del Loto de Leidsa, pida un boleto sugerido, quiera analizar, guardar, comparar o compartir su boleto, pregunte por la API/feed, por embeber el widget, por Discussions o por cómo se actualizan los datos, o pregunte si se puede predecir el boleto ganador. No predice números.
 ---
 
 # Loto Leidsa — Skill de análisis histórico
@@ -33,8 +33,8 @@ Esto es **estadística histórica descriptiva, NO predicción**.
 - Fuente: `data/loto_leidsa_2024-01-01_a_2026-12-09.csv` del repo
   `HackingByJT/loto-leidsa-lab`. Web: https://hackingbyjt.github.io/loto-leidsa-lab/
 <!-- sync:skill-datos -->
-- Periodo: 3 ene 2024 – 12 dic 2026. **302 sorteos**, 98,1% de cobertura (308 fechas mié/sáb esperadas; sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025).
-  1.812 números = 6 × 302.
+- Periodo: 3 ene 2024 – 16 dic 2026. **303 sorteos**, 98,1% de cobertura (309 fechas mié/sáb esperadas; sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025).
+  1.818 números = 6 × 303.
 <!-- /sync:skill-datos -->
 - Columnas: `fecha,n1,n2,n3,n4,n5,n6,mas,supermas,fuente`. Más 1–12,
   Súper Más 1–15 (el Más de 2024-01-10 está en blanco, no verificado).
@@ -53,7 +53,7 @@ Esto es **estadística histórica descriptiva, NO predicción**.
   segunda fuente, lo valida y abre una **pull request para revisión
   humana**; nada se publica sin revisar. Nunca se hace scraping de
   leidsa.com y el resultado que vale es el oficial de Leidsa. Si te
-  preguntan por un sorteo posterior al 12 dic 2026 y no está en el CSV/la
+  preguntan por un sorteo posterior al 16 dic 2026 y no está en el CSV/la
   API, dilo y no lo inventes.
 - **Web v1.3.0:** cuenta atrás dinámica al próximo sorteo (mié/sáb
   8:55 p. m. hora RD), boletos guardados en el navegador (`localStorage`)
@@ -107,17 +107,17 @@ Esto es **estadística histórica descriptiva, NO predicción**.
 ## Valores verificados (recalcúlalos si tienes el CSV)
 
 <!-- sync:skill-valores -->
-- Frecuencia esperada por número: **45,30 veces** (302 × 6 / 40).
-- Más frecuentes: **22 = 62 (20,5%), 35 = 57, 10 = 56, 3 = 54, 2 = 53, 20 = 53**.
+- Frecuencia esperada por número: **45,45 veces** (303 × 6 / 40).
+- Más frecuentes: **22 = 62 (20,5%), 35 = 57, 10 = 56, 3 = 54, 20 = 54, 2 = 53**.
 - Menos frecuentes: **34 = 33 (10,9%), 16 = 34, 37 = 36, 5 = 37, 4 = 38, 18 = 38, 33 = 38**.
-- Más atrasados al 12 dic 2026: 16 (31 sorteos, 108 días), 33 (21 sorteos, 73 días), 17 (13 sorteos, 45 días).
-- Chi-cuadrado: **χ² = 36,48, 39 gl, p = 0,586** — compatible con el azar. Por año: 2024 p = 0,320, 2025 p = 0,534, 2026 p = 0,303.
-- Backtests: entrenar 2024 → probar 2025: caliente 0,76, fría 0,94, controles 1,07 y 0,89 (azar 0,90). Entrenar 2024–2025 → probar 2026: caliente 0,97, fría 0,91, controles 0,86 y 1,02. Ninguna estrategia convierte la historia en ventaja.
+- Más atrasados al 16 dic 2026: 16 (32 sorteos, 112 días), 33 (22 sorteos, 77 días), 14 (13 sorteos, 46 días).
+- Chi-cuadrado: **χ² = 36,30, 39 gl, p = 0,594** — compatible con el azar. Por año: 2024 p = 0,320, 2025 p = 0,534, 2026 p = 0,332.
+- Backtests: entrenar 2024 → probar 2025: caliente 0,76, fría 0,94, controles 1,07 y 0,89 (azar 0,90). Entrenar 2024–2025 → probar 2026: caliente 0,97, fría 0,90, controles 0,85 y 1,02. Ninguna estrategia convierte la historia en ventaja.
 - Suma media por sorteo: 120,9 (esperada 123,0).
-- Análisis avanzado (`tools/advanced.py`, v1.2.0): solapamiento consecutivo media 0,844 (esperada 0,900; p = 0,257); huecos media 6,54 (esperada 6,67; KS p ≈ 0,386); miércoles vs. sábado p permutación = 0,081; correlaciones anuales r = −0,28 / 0,05 / 0,06; par máximo 20-22 = 15 (percentil Monte Carlo 77,9); Más p = 0,720, Súper Más p = 0,108; 22 z = +2,69 deja de ser significativo tras Bonferroni (p = 0,285); Monte Carlo 10.000 periodos: χ² percentil 65,2, backtest caliente percentil 82,0. Sin patrón.
+- Análisis avanzado (`tools/advanced.py`, v1.2.0): solapamiento consecutivo media 0,848 (esperada 0,900; p = 0,285); huecos media 6,54 (esperada 6,67; KS p ≈ 0,383); miércoles vs. sábado p permutación = 0,087; correlaciones anuales r = −0,28 / 0,04 / 0,07; par máximo 20-22 = 15 (percentil Monte Carlo 76,5); Más p = 0,683, Súper Más p = 0,115; 22 z = +2,66 deja de ser significativo tras Bonferroni (p = 0,310); Monte Carlo 10.000 periodos: χ² percentil 64,6, backtest caliente percentil 81,8. Sin patrón.
 - Probabilidad con n boletos distintos: P = n/3.838.380 (90% exige 3.454.542 boletos base, RD$172.727.100; precios oficiales por jugada Loto RD$50 / Más RD$100 / Súper Más RD$200).
-- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** Más 1–12, 301 valores (2024-01-10 en blanco, nunca inventarlo), esperado 25,08; calientes 5, 10 = 31 (10,30%), frío 9 = 18 (5,98%); χ² = 7,93, gl 11, p = 0,720; atraso mayor: 5 con 23 sorteos. Súper Más 1–15, 302 valores, esperado 20,13; caliente 1 = 31 (10,26%), frío 9 = 13 (4,30%); χ² = 20,75, gl 14, p = 0,108; atraso mayor: 8 con 36 sorteos. Ningún número significativo tras Bonferroni (Súper Más 1: z = 2,51, p corregido 0,183). Backtests calientes: Más 10,00% / 9,09% vs. 8,33% por azar; Súper Más 8,00% / 7,07% vs. 6,67%. Pareja Más×Súper Más máxima: 6 veces (percentil Monte Carlo 73,7). Sin correlación con la suma principal (r = 0,077 / 0,032). Probabilidades exactas: Más 1/12 = 8,333%, Súper Más 1/15 = 6,667%, ambos 1/180 = 0,556%; 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en 690.908.400. Cada número, la misma probabilidad en el próximo sorteo.
-- **Historial del boleto sugerido (v1.9.0, walk-forward):** Historial *walk-forward* del boleto sugerido (transparencia, no predicción): para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. En 250 sorteos evaluados (2024-07-03 a 2026-12-12) acumuló 237 aciertos, media **0,948** por sorteo frente a 0,90 esperado por azar; distribución de aciertos 0/1/2/3/4/5/6 = 77/117/48/8/0/0/0. Más acertado 17 veces (esperado por azar 20,8; 1/12) y Súper Más 20 (esperado 16,7; 1/15). Último evaluado, 2026-12-12: sugerido [2, 3, 10, 20, 22, 35] + Más 5 + Súper Más 1 contra ganador [8, 25, 27, 28, 30, 36] + Más 6 + Súper Más 12 = **0 aciertos**. Es un backtest descriptivo: no da ventaja y 6/6 sigue siendo 1 en 3.838.380 para cualquier boleto. Detalle en la web (pestaña Análisis) y en `api/stats.json` (`historial_sugerido`).
+- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** Más 1–12, 302 valores (2024-01-10 en blanco, nunca inventarlo), esperado 25,17; calientes 1, 5, 10 = 31 (10,26%), frío 9 = 18 (5,96%); χ² = 8,33, gl 11, p = 0,683; atraso mayor: 5 con 24 sorteos. Súper Más 1–15, 303 valores, esperado 20,20; caliente 1 = 31 (10,23%), frío 9 = 13 (4,29%); χ² = 20,51, gl 14, p = 0,115; atraso mayor: 8 con 37 sorteos. Ningún número significativo tras Bonferroni (Súper Más 1: z = 2,49, p corregido 0,193). Backtests calientes: Más 10,00% / 9,00% vs. 8,33% por azar; Súper Más 8,00% / 7,00% vs. 6,67%. Pareja Más×Súper Más máxima: 6 veces (percentil Monte Carlo 74,1). Sin correlación con la suma principal (r = 0,073 / 0,028). Probabilidades exactas: Más 1/12 = 8,333%, Súper Más 1/15 = 6,667%, ambos 1/180 = 0,556%; 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en 690.908.400. Cada número, la misma probabilidad en el próximo sorteo.
+- **Historial del boleto sugerido (v1.9.0, walk-forward):** Historial *walk-forward* del boleto sugerido (transparencia, no predicción): para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. En 251 sorteos evaluados (2024-07-03 a 2026-12-16) acumuló 238 aciertos, media **0,948** por sorteo frente a 0,90 esperado por azar; distribución de aciertos 0/1/2/3/4/5/6 = 77/118/48/8/0/0/0. Más acertado 17 veces (esperado por azar 20,9; 1/12) y Súper Más 20 (esperado 16,7; 1/15). Último evaluado, 2026-12-16: sugerido [2, 3, 10, 20, 22, 35] + Más 5 + Súper Más 1 contra ganador [8, 17, 20, 28, 31, 38] + Más 1 + Súper Más 2 = **1 aciertos**. Es un backtest descriptivo: no da ventaja y 6/6 sigue siendo 1 en 3.838.380 para cualquier boleto. Detalle en la web (pestaña Análisis) y en `api/stats.json` (`historial_sugerido`).
 <!-- /sync:skill-valores -->
 
 ## Procedimiento
@@ -161,11 +161,11 @@ Esto es **estadística histórica descriptiva, NO predicción**.
 
 <!-- sync:skill-ejemplos -->
 **Usuario:** "¿Qué números salieron más desde 2024?"
-**Respuesta:** "En 302 sorteos (3 ene 2024 – 12 dic 2026): 22 (62 veces, 20,5%), 35 (57), 10 (56), 3 (54). Lo esperado por azar era 45,30 por número y el chi-cuadrado da p = 0,586, compatible con el azar. ⚠️ Historia, no pronóstico: ningún número tiene más probabilidad en el próximo sorteo; 6/6 = 1 en 3.838.380 (0,000026%)."
+**Respuesta:** "En 303 sorteos (3 ene 2024 – 16 dic 2026): 22 (62 veces, 20,5%), 35 (57), 10 (56), 3 (54). Lo esperado por azar era 45,45 por número y el chi-cuadrado da p = 0,594, compatible con el azar. ⚠️ Historia, no pronóstico: ningún número tiene más probabilidad en el próximo sorteo; 6/6 = 1 en 3.838.380 (0,000026%)."
 
 **Usuario:** "Dame el boleto para el sábado."
-**Respuesta:** "No existe un boleto con más probabilidad: todos tienen 0,000026% de pegar 6/6. Si quieres uno de referencia histórica, los 6 más frecuentes de 2024–2026 son [2, 3, 10, 20, 22, 35], con exactamente la misma probabilidad que cualquier otro. En backtest, jugar a los calientes dio 0,76 y 0,97 aciertos/sorteo frente a 0,90 por azar, y el historial walk-forward del sugerido promedia 0,948 en 250 sorteos evaluados."
+**Respuesta:** "No existe un boleto con más probabilidad: todos tienen 0,000026% de pegar 6/6. Si quieres uno de referencia histórica, los 6 más frecuentes de 2024–2026 son [2, 3, 10, 20, 22, 35], con exactamente la misma probabilidad que cualquier otro. En backtest, jugar a los calientes dio 0,76 y 0,97 aciertos/sorteo frente a 0,90 por azar, y el historial walk-forward del sugerido promedia 0,948 en 251 sorteos evaluados."
 
 **Usuario:** "Analiza mi boleto: 10, 35, 22, 29, 14, 2."
-**Respuesta:** tabla histórica de esos 6 números + suma, pares/impares, co-ocurrencias, mejor coincidencia en 302 sorteos y probabilidades exactas, cerrando con: "su probabilidad de 6/6 es 0,000026%, igual que cualquier boleto."
+**Respuesta:** tabla histórica de esos 6 números + suma, pares/impares, co-ocurrencias, mejor coincidencia en 303 sorteos y probabilidades exactas, cerrando con: "su probabilidad de 6/6 es 0,000026%, igual que cualquier boleto."
 <!-- /sync:skill-ejemplos -->
