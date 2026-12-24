@@ -4,7 +4,7 @@
 [![CI](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/ci.yml/badge.svg?branch=project)](https://github.com/HackingByJT/loto-leidsa-lab/actions/workflows/ci.yml)
 [![Licencia Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 <!-- sync:badge -->
-![Sorteos analizados: 303](https://img.shields.io/badge/sorteos-303-blue.svg)
+![Sorteos analizados: 304](https://img.shields.io/badge/sorteos-304-blue.svg)
 <!-- /sync:badge -->
 
 # LotoLeidsa Lab — Análisis histórico honesto del Loto de Leidsa
@@ -29,9 +29,9 @@
 [historial de cambios](CHANGELOG.md)
 
 <!-- sync:periodo -->
-**Periodo analizado:** 3 de enero de 2024 a 16 de diciembre de 2026 ·
-**303 sorteos** de 309 fechas miércoles/sábado esperadas (**98,1% de cobertura**).
-Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 100/100. Sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025. No se inventó ningún sorteo.
+**Periodo analizado:** 3 de enero de 2024 a 23 de diciembre de 2026 ·
+**304 sorteos** de 311 fechas miércoles/sábado esperadas (**97,7% de cobertura**).
+Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 101/102. Sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025, 19 dic 2026. No se inventó ningún sorteo.
 <!-- /sync:periodo -->
 
 ## Qué es
@@ -122,31 +122,31 @@ Incluye:
   el próximo sorteo.
 
 <!-- sync:hallazgos -->
-## Hallazgos clave (303 sorteos, 2024–2026)
+## Hallazgos clave (304 sorteos, 2024–2026)
 
-Frecuencia esperada por número, por puro azar: **45,45 veces** (303 × 6 / 40),
+Frecuencia esperada por número, por puro azar: **45,60 veces** (304 × 6 / 40),
 es decir, salir en el 15% de los sorteos.
 
 | | Números |
 |---|---|
-| **Más frecuentes** | **22 = 62 (20,5%), 35 = 57, 10 = 56, 3 = 54, 20 = 54, 2 = 53** |
-| **Menos frecuentes** | **34 = 33 (10,9%), 16 = 34, 37 = 36, 5 = 37, 4 = 38, 18 = 38, 33 = 38** |
-| **Más atrasados al 16 dic 2026** | 16 (32 sorteos, 112 días), 33 (22 sorteos, 77 días), 14 (13 sorteos, 46 días) |
+| **Más frecuentes** | **22 = 63 (20,7%), 35 = 58, 10 = 56, 3 = 54, 20 = 54, 2 = 53** |
+| **Menos frecuentes** | **16 = 34 (11,2%), 34 = 34, 37 = 36, 5 = 37, 4 = 38, 18 = 38, 33 = 38** |
+| **Más atrasados al 23 dic 2026** | 16 (33 sorteos, 119 días), 33 (23 sorteos, 84 días), 14 (14 sorteos, 53 días) |
 
-- **Chi-cuadrado de uniformidad:** χ² = 36,30 con 39 grados de libertad, **p = 0,594**. La distribución es compatible con el azar: no apareció ningún patrón al ampliar desde 2024.
+- **Chi-cuadrado de uniformidad:** χ² = 37,36 con 39 grados de libertad, **p = 0,545**. La distribución es compatible con el azar: no apareció ningún patrón al ampliar desde 2024.
 - **Backtests (la prueba clave), entrenar con el pasado y probar en el futuro:**
   - Entrenar 2024 (103 sorteos), probar 2025 (100): caliente [7, 15, 20, 22, 25, 33] = **0,76**, fría [4, 16, 21, 26, 30, 34] = 0,94, control 1-2-3-4-5-6 = 1,07, control 5,10,15,20,25,30 = 0,89. **Azar esperado: 0,90.**
-  - Entrenar 2024–2025 (203 sorteos), probar 2026 (100): caliente [2, 3, 6, 7, 20, 22] = **0,97**, fría [4, 21, 26, 34, 37, 39] = 0,90, control 1-2-3-4-5-6 = 0,85, control 5,10,15,20,25,30 = 1,02. **Azar esperado: 0,90.**
+  - Entrenar 2024–2025 (203 sorteos), probar 2026 (101): caliente [2, 3, 6, 7, 20, 22] = **0,97**, fría [4, 21, 26, 34, 37, 39] = 0,90, control 1-2-3-4-5-6 = 0,84, control 5,10,15,20,25,30 = 1,01. **Azar esperado: 0,90.**
   - Máximo en cualquier estrategia/control: 4 aciertos; ningún backtest convierte la historia en ventaja.
-- El 10, que en 12 meses parecía anómalo (29 en 103), con 303 sorteos queda en 56 (esperado 45,45): la "anomalía" se diluyó al ampliar el periodo, justo lo que se espera del azar.
-- Suma media por sorteo: 120,9 (esperada: 123,0). Pares/impares y pares de números: compatibles con el azar.
+- El 10, que en 12 meses parecía anómalo (29 en 103), con 304 sorteos queda en 56 (esperado 45,60): la "anomalía" se diluyó al ampliar el periodo, justo lo que se espera del azar.
+- Suma media por sorteo: 121,0 (esperada: 123,0). Pares/impares y pares de números: compatibles con el azar.
 <!-- /sync:hallazgos -->
 <!-- sync:avanzado-resumen -->
-- **Análisis avanzado (v1.2.0, `tools/advanced.py`):** solapamiento entre sorteos consecutivos media 0,848 (esperada 0,900; p = 0,285); huecos entre apariciones media 6,54 (esperada 6,67; KS p ≈ 0,383); miércoles vs. sábado p permutación = 0,087; correlaciones anuales r = −0,28 / 0,04 / 0,07; par más repetido 20-22 = 15 (percentil Monte Carlo 76,5); Más p = 0,683, Súper Más p = 0,115; el 22 (z = +2,66, p = 0,0078) deja de ser significativo tras Bonferroni (p = 0,310); Monte Carlo de 10.000 periodos: χ² observado en percentil 64,6 y backtest caliente en percentil 81,8. **Ninguna fórmula encuentra un patrón aprovechable.**
+- **Análisis avanzado (v1.2.0, `tools/advanced.py`):** solapamiento entre sorteos consecutivos media 0,848 (esperada 0,900; p = 0,265); huecos entre apariciones media 6,53 (esperada 6,67; KS p ≈ 0,381); miércoles vs. sábado p permutación = 0,071; correlaciones anuales r = −0,28 / 0,06 / 0,07; par más repetido 20-22 = 15 (percentil Monte Carlo 77,2); Más p = 0,684, Súper Más p = 0,131; el 22 (z = +2,79, p = 0,0052) deja de ser significativo tras Bonferroni (p = 0,208); Monte Carlo de 10.000 periodos: χ² observado en percentil 69,8 y backtest caliente en percentil 83,1. **Ninguna fórmula encuentra un patrón aprovechable.**
 <!-- /sync:avanzado-resumen -->
 
 <!-- sync:mas-resumen -->
-- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** análisis completo de los números extra, con el mismo veredicto de azar. **Más** (1–12, 302 valores; falta el de 2024-01-10, nunca inventado): esperado 25,17 por número; calientes 1, 5, 10 = 31 veces (10,26%), frío 9 = 18 (5,96%); χ² = 8,33, gl 11, **p = 0,683**. **Súper Más** (1–15, 303 valores): esperado 20,20; caliente 1 = 31 (10,23%), frío 9 = 13 (4,29%); χ² = 20,51, gl 14, **p = 0,115**. Ningún número es significativo tras Bonferroni (el más extremo, Súper Más 1, z = 2,49 con signo, p corregido 0,193); huecos, miércoles vs. sábado (p permutación 0,096 / 0,969), estabilidad anual y backtests de calientes (Más 10,00% y 9,00% vs. 8,33% por azar; Súper Más 8,00% y 7,00% vs. 6,67%) son compatibles con el azar; la pareja Más×Súper Más más repetida salió 6 veces (percentil Monte Carlo 74,1) y no hay correlación con la suma principal (r = 0,073 / 0,028). Probabilidades exactas: Más **1/12 = 8,333%**, Súper Más **1/15 = 6,667%**, ambos **1/180 = 0,556%**; 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en 690.908.400. Cada número tiene la misma probabilidad en el próximo sorteo.
+- **Más y Súper Más (v1.4.0, `tools/mas_supermas.py`):** análisis completo de los números extra, con el mismo veredicto de azar. **Más** (1–12, 303 valores; falta el de 2024-01-10, nunca inventado): esperado 25,25 por número; calientes 1, 5, 10 = 31 veces (10,23%), frío 9 = 18 (5,94%); χ² = 8,33, gl 11, **p = 0,684**. **Súper Más** (1–15, 304 valores): esperado 20,27; caliente 1 = 31 (10,20%), frío 9 = 13 (4,28%); χ² = 19,98, gl 14, **p = 0,131**. Ningún número es significativo tras Bonferroni (el más extremo, Súper Más 1, z = 2,47 con signo, p corregido 0,204); huecos, miércoles vs. sábado (p permutación 0,110 / 0,965), estabilidad anual y backtests de calientes (Más 10,00% y 8,91% vs. 8,33% por azar; Súper Más 8,00% y 6,93% vs. 6,67%) son compatibles con el azar; la pareja Más×Súper Más más repetida salió 6 veces (percentil Monte Carlo 72,0) y no hay correlación con la suma principal (r = 0,072 / 0,030). Probabilidades exactas: Más **1/12 = 8,333%**, Súper Más **1/15 = 6,667%**, ambos **1/180 = 0,556%**; 6/6+Más = 1 en 46.060.560, 6/6+Súper Más = 1 en 57.575.700, 6/6+ambos = 1 en 690.908.400. Cada número tiene la misma probabilidad en el próximo sorteo.
 <!-- /sync:mas-resumen -->
 
 El informe completo, sorteo por sorteo, está en
@@ -160,7 +160,7 @@ El informe completo, sorteo por sorteo, está en
   boleto: 6/6 = **0,000026%** (1 en 3.838.380), 5/6 = 0,005315%,
   4/6 = 0,219%, 3/6 = 3,118%, al menos 3 aciertos = 3,343%.
   La web también genera un boleto al azar, con idéntica probabilidad.
-  Más más frecuente(s): 1, 5, 10 (31 veces en 302 valores; 1/12); Súper Más más frecuente(s): 1 (31 veces en 303 valores; 1/15). Descriptivos y sin ventaja.
+  Más más frecuente(s): 1, 5, 10 (31 veces en 303 valores; 1/12); Súper Más más frecuente(s): 1 (31 veces en 304 valores; 1/15). Descriptivos y sin ventaja.
 <!-- /sync:sugerido -->
 - **Analizador de boleto:** introduces tus 6 números y la web te muestra su
   frecuencia histórica, atraso, suma, pares/impares, co-ocurrencias,
@@ -181,7 +181,7 @@ El informe completo, sorteo por sorteo, está en
 <!-- sync:historial -->
 ## Historial del boleto sugerido (v1.9.0)
 
-Historial *walk-forward* del boleto sugerido (transparencia, no predicción): para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. En 251 sorteos evaluados (2024-07-03 a 2026-12-16) acumuló 238 aciertos, media **0,948** por sorteo frente a 0,90 esperado por azar; distribución de aciertos 0/1/2/3/4/5/6 = 77/118/48/8/0/0/0. Más acertado 17 veces (esperado por azar 20,9; 1/12) y Súper Más 20 (esperado 16,7; 1/15). Último evaluado, 2026-12-16: sugerido [2, 3, 10, 20, 22, 35] + Más 5 + Súper Más 1 contra ganador [8, 17, 20, 28, 31, 38] + Más 1 + Súper Más 2 = **1 aciertos**. Es un backtest descriptivo: no da ventaja y 6/6 sigue siendo 1 en 3.838.380 para cualquier boleto. Detalle en la web (pestaña Análisis) y en `api/stats.json` (`historial_sugerido`).
+Historial *walk-forward* del boleto sugerido (transparencia, no predicción): para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. En 252 sorteos evaluados (2024-07-03 a 2026-12-23) acumuló 240 aciertos, media **0,952** por sorteo frente a 0,90 esperado por azar; distribución de aciertos 0/1/2/3/4/5/6 = 77/118/49/8/0/0/0. Más acertado 17 veces (esperado por azar 21,0; 1/12) y Súper Más 20 (esperado 16,8; 1/15). Último evaluado, 2026-12-23: sugerido [2, 3, 10, 20, 22, 35] + Más 1 + Súper Más 1 contra ganador [9, 13, 22, 34, 35, 38] + Más 6 + Súper Más 10 = **2 aciertos**. Es un backtest descriptivo: no da ventaja y 6/6 sigue siendo 1 en 3.838.380 para cualquier boleto. Detalle en la web (pestaña Análisis) y en `api/stats.json` (`historial_sugerido`).
 <!-- /sync:historial -->
 
 ## Cómo usar la web

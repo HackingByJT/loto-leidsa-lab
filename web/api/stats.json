@@ -5,307 +5,307 @@
     "licencia": "Apache-2.0",
     "atribucion": "Sorteos recientes vía labanca.do (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) contrastados con elnumerodehoy.com; procedencia por sorteo en la columna fuente del CSV.",
     "fuente_oficial": "El resultado oficial de LEIDSA prevalece; este proyecto no está afiliado a LEIDSA.",
-    "sorteos": 303,
+    "sorteos": 304,
     "periodo": {
       "desde": "2024-01-03",
-      "hasta": "2026-12-16"
+      "hasta": "2026-12-23"
     },
-    "ultimo_sorteo": "2026-12-16",
+    "ultimo_sorteo": "2026-12-23",
     "sitio": "https://hackingbyjt.github.io/loto-leidsa-lab/"
   },
-  "sorteos": 303,
+  "sorteos": 304,
   "periodo": {
     "desde": "2024-01-03",
-    "hasta": "2026-12-16"
+    "hasta": "2026-12-23"
   },
-  "esperado_por_numero": 45.45,
+  "esperado_por_numero": 45.6,
   "esperado_porcentaje_sorteos": 15.0,
   "numeros": [
     {
       "numero": 1,
       "veces": 47,
-      "porcentaje_sorteos": 15.51155115511551,
+      "porcentaje_sorteos": 15.460526315789474,
       "ultima_vez": "2026-11-18",
-      "atraso_sorteos": 8
+      "atraso_sorteos": 9
     },
     {
       "numero": 2,
       "veces": 53,
-      "porcentaje_sorteos": 17.491749174917494,
+      "porcentaje_sorteos": 17.434210526315788,
       "ultima_vez": "2026-12-02",
-      "atraso_sorteos": 4
+      "atraso_sorteos": 5
     },
     {
       "numero": 3,
       "veces": 54,
-      "porcentaje_sorteos": 17.82178217821782,
+      "porcentaje_sorteos": 17.763157894736842,
       "ultima_vez": "2026-11-25",
-      "atraso_sorteos": 6
+      "atraso_sorteos": 7
     },
     {
       "numero": 4,
       "veces": 38,
-      "porcentaje_sorteos": 12.541254125412541,
+      "porcentaje_sorteos": 12.5,
       "ultima_vez": "2026-11-25",
-      "atraso_sorteos": 6
+      "atraso_sorteos": 7
     },
     {
       "numero": 5,
       "veces": 37,
-      "porcentaje_sorteos": 12.211221122112212,
+      "porcentaje_sorteos": 12.171052631578947,
       "ultima_vez": "2026-12-05",
-      "atraso_sorteos": 3
+      "atraso_sorteos": 4
     },
     {
       "numero": 6,
       "veces": 48,
-      "porcentaje_sorteos": 15.841584158415841,
+      "porcentaje_sorteos": 15.789473684210526,
       "ultima_vez": "2026-11-11",
-      "atraso_sorteos": 10
+      "atraso_sorteos": 11
     },
     {
       "numero": 7,
       "veces": 51,
-      "porcentaje_sorteos": 16.831683168316832,
+      "porcentaje_sorteos": 16.776315789473685,
       "ultima_vez": "2026-11-11",
-      "atraso_sorteos": 10
+      "atraso_sorteos": 11
     },
     {
       "numero": 8,
       "veces": 42,
-      "porcentaje_sorteos": 13.861386138613863,
+      "porcentaje_sorteos": 13.815789473684212,
       "ultima_vez": "2026-12-16",
-      "atraso_sorteos": 0
+      "atraso_sorteos": 1
     },
     {
       "numero": 9,
-      "veces": 47,
-      "porcentaje_sorteos": 15.51155115511551,
-      "ultima_vez": "2026-12-05",
-      "atraso_sorteos": 3
+      "veces": 48,
+      "porcentaje_sorteos": 15.789473684210526,
+      "ultima_vez": "2026-12-23",
+      "atraso_sorteos": 0
     },
     {
       "numero": 10,
       "veces": 56,
-      "porcentaje_sorteos": 18.48184818481848,
+      "porcentaje_sorteos": 18.421052631578945,
       "ultima_vez": "2026-11-18",
-      "atraso_sorteos": 8
+      "atraso_sorteos": 9
     },
     {
       "numero": 11,
       "veces": 45,
-      "porcentaje_sorteos": 14.85148514851485,
+      "porcentaje_sorteos": 14.802631578947366,
       "ultima_vez": "2026-12-09",
-      "atraso_sorteos": 2
+      "atraso_sorteos": 3
     },
     {
       "numero": 12,
       "veces": 42,
-      "porcentaje_sorteos": 13.861386138613863,
+      "porcentaje_sorteos": 13.815789473684212,
       "ultima_vez": "2026-11-21",
-      "atraso_sorteos": 7
+      "atraso_sorteos": 8
     },
     {
       "numero": 13,
-      "veces": 50,
-      "porcentaje_sorteos": 16.5016501650165,
-      "ultima_vez": "2026-11-28",
-      "atraso_sorteos": 5
+      "veces": 51,
+      "porcentaje_sorteos": 16.776315789473685,
+      "ultima_vez": "2026-12-23",
+      "atraso_sorteos": 0
     },
     {
       "numero": 14,
       "veces": 51,
-      "porcentaje_sorteos": 16.831683168316832,
+      "porcentaje_sorteos": 16.776315789473685,
       "ultima_vez": "2026-10-31",
-      "atraso_sorteos": 13
+      "atraso_sorteos": 14
     },
     {
       "numero": 15,
       "veces": 50,
-      "porcentaje_sorteos": 16.5016501650165,
+      "porcentaje_sorteos": 16.447368421052634,
       "ultima_vez": "2026-11-28",
-      "atraso_sorteos": 5
+      "atraso_sorteos": 6
     },
     {
       "numero": 16,
       "veces": 34,
-      "porcentaje_sorteos": 11.221122112211221,
+      "porcentaje_sorteos": 11.18421052631579,
       "ultima_vez": "2026-08-26",
-      "atraso_sorteos": 32
+      "atraso_sorteos": 33
     },
     {
       "numero": 17,
       "veces": 43,
-      "porcentaje_sorteos": 14.19141914191419,
+      "porcentaje_sorteos": 14.144736842105262,
       "ultima_vez": "2026-12-16",
-      "atraso_sorteos": 0
+      "atraso_sorteos": 1
     },
     {
       "numero": 18,
       "veces": 38,
-      "porcentaje_sorteos": 12.541254125412541,
+      "porcentaje_sorteos": 12.5,
       "ultima_vez": "2026-12-05",
-      "atraso_sorteos": 3
+      "atraso_sorteos": 4
     },
     {
       "numero": 19,
       "veces": 46,
-      "porcentaje_sorteos": 15.181518151815181,
+      "porcentaje_sorteos": 15.131578947368421,
       "ultima_vez": "2026-12-02",
-      "atraso_sorteos": 4
+      "atraso_sorteos": 5
     },
     {
       "numero": 20,
       "veces": 54,
-      "porcentaje_sorteos": 17.82178217821782,
+      "porcentaje_sorteos": 17.763157894736842,
       "ultima_vez": "2026-12-16",
-      "atraso_sorteos": 0
+      "atraso_sorteos": 1
     },
     {
       "numero": 21,
       "veces": 39,
-      "porcentaje_sorteos": 12.871287128712872,
+      "porcentaje_sorteos": 12.828947368421053,
       "ultima_vez": "2026-12-09",
-      "atraso_sorteos": 2
+      "atraso_sorteos": 3
     },
     {
       "numero": 22,
-      "veces": 62,
-      "porcentaje_sorteos": 20.462046204620464,
-      "ultima_vez": "2026-12-02",
-      "atraso_sorteos": 4
+      "veces": 63,
+      "porcentaje_sorteos": 20.723684210526315,
+      "ultima_vez": "2026-12-23",
+      "atraso_sorteos": 0
     },
     {
       "numero": 23,
       "veces": 44,
-      "porcentaje_sorteos": 14.521452145214523,
+      "porcentaje_sorteos": 14.473684210526317,
       "ultima_vez": "2026-11-25",
-      "atraso_sorteos": 6
+      "atraso_sorteos": 7
     },
     {
       "numero": 24,
       "veces": 49,
-      "porcentaje_sorteos": 16.17161716171617,
+      "porcentaje_sorteos": 16.11842105263158,
       "ultima_vez": "2026-12-05",
-      "atraso_sorteos": 3
+      "atraso_sorteos": 4
     },
     {
       "numero": 25,
       "veces": 47,
-      "porcentaje_sorteos": 15.51155115511551,
+      "porcentaje_sorteos": 15.460526315789474,
       "ultima_vez": "2026-12-12",
-      "atraso_sorteos": 1
+      "atraso_sorteos": 2
     },
     {
       "numero": 26,
       "veces": 40,
-      "porcentaje_sorteos": 13.2013201320132,
+      "porcentaje_sorteos": 13.157894736842104,
       "ultima_vez": "2026-11-21",
-      "atraso_sorteos": 7
+      "atraso_sorteos": 8
     },
     {
       "numero": 27,
       "veces": 45,
-      "porcentaje_sorteos": 14.85148514851485,
+      "porcentaje_sorteos": 14.802631578947366,
       "ultima_vez": "2026-12-12",
-      "atraso_sorteos": 1
+      "atraso_sorteos": 2
     },
     {
       "numero": 28,
       "veces": 42,
-      "porcentaje_sorteos": 13.861386138613863,
+      "porcentaje_sorteos": 13.815789473684212,
       "ultima_vez": "2026-12-16",
-      "atraso_sorteos": 0
+      "atraso_sorteos": 1
     },
     {
       "numero": 29,
       "veces": 46,
-      "porcentaje_sorteos": 15.181518151815181,
+      "porcentaje_sorteos": 15.131578947368421,
       "ultima_vez": "2026-12-09",
-      "atraso_sorteos": 2
+      "atraso_sorteos": 3
     },
     {
       "numero": 30,
       "veces": 46,
-      "porcentaje_sorteos": 15.181518151815181,
+      "porcentaje_sorteos": 15.131578947368421,
       "ultima_vez": "2026-12-12",
-      "atraso_sorteos": 1
+      "atraso_sorteos": 2
     },
     {
       "numero": 31,
       "veces": 45,
-      "porcentaje_sorteos": 14.85148514851485,
+      "porcentaje_sorteos": 14.802631578947366,
       "ultima_vez": "2026-12-16",
-      "atraso_sorteos": 0
+      "atraso_sorteos": 1
     },
     {
       "numero": 32,
       "veces": 49,
-      "porcentaje_sorteos": 16.17161716171617,
+      "porcentaje_sorteos": 16.11842105263158,
       "ultima_vez": "2026-11-18",
-      "atraso_sorteos": 8
+      "atraso_sorteos": 9
     },
     {
       "numero": 33,
       "veces": 38,
-      "porcentaje_sorteos": 12.541254125412541,
+      "porcentaje_sorteos": 12.5,
       "ultima_vez": "2026-09-30",
-      "atraso_sorteos": 22
+      "atraso_sorteos": 23
     },
     {
       "numero": 34,
-      "veces": 33,
-      "porcentaje_sorteos": 10.891089108910892,
-      "ultima_vez": "2026-11-21",
-      "atraso_sorteos": 7
+      "veces": 34,
+      "porcentaje_sorteos": 11.18421052631579,
+      "ultima_vez": "2026-12-23",
+      "atraso_sorteos": 0
     },
     {
       "numero": 35,
-      "veces": 57,
-      "porcentaje_sorteos": 18.81188118811881,
-      "ultima_vez": "2026-12-09",
-      "atraso_sorteos": 2
+      "veces": 58,
+      "porcentaje_sorteos": 19.078947368421055,
+      "ultima_vez": "2026-12-23",
+      "atraso_sorteos": 0
     },
     {
       "numero": 36,
       "veces": 44,
-      "porcentaje_sorteos": 14.521452145214523,
+      "porcentaje_sorteos": 14.473684210526317,
       "ultima_vez": "2026-12-12",
-      "atraso_sorteos": 1
+      "atraso_sorteos": 2
     },
     {
       "numero": 37,
       "veces": 36,
-      "porcentaje_sorteos": 11.881188118811881,
+      "porcentaje_sorteos": 11.842105263157894,
       "ultima_vez": "2026-11-14",
-      "atraso_sorteos": 9
+      "atraso_sorteos": 10
     },
     {
       "numero": 38,
-      "veces": 48,
-      "porcentaje_sorteos": 15.841584158415841,
-      "ultima_vez": "2026-12-16",
+      "veces": 49,
+      "porcentaje_sorteos": 16.11842105263158,
+      "ultima_vez": "2026-12-23",
       "atraso_sorteos": 0
     },
     {
       "numero": 39,
       "veces": 43,
-      "porcentaje_sorteos": 14.19141914191419,
+      "porcentaje_sorteos": 14.144736842105262,
       "ultima_vez": "2026-12-09",
-      "atraso_sorteos": 2
+      "atraso_sorteos": 3
     },
     {
       "numero": 40,
       "veces": 39,
-      "porcentaje_sorteos": 12.871287128712872,
+      "porcentaje_sorteos": 12.828947368421053,
       "ultima_vez": "2026-12-02",
-      "atraso_sorteos": 4
+      "atraso_sorteos": 5
     }
   ],
   "chi_cuadrado": {
-    "chi2": 36.3014301430143,
+    "chi2": 37.359649122807014,
     "grados_libertad": 39,
-    "p_valor": 0.593625423623982,
+    "p_valor": 0.544810463878705,
     "interpretacion": "p > 0.05: la distribución histórica es compatible con el azar; no predice nada."
   },
   "boleto_sugerido_historico": {
@@ -371,16 +371,16 @@
   "historial_sugerido": {
     "descripcion": "Historial walk-forward del boleto sugerido: para cada sorteo evaluado, el sugerido se calcula solo con los sorteos anteriores (6 más frecuentes previos, desempate por el número menor; Más/Súper Más más frecuentes previos), empezando tras 52 sorteos previos. Transparencia/backtest descriptivo, NO predicción: el azar esperado es 0,90 aciertos/sorteo, Más 1/12 y Súper Más 1/15, igual para cualquier boleto; 6/6 = 1 en 3.838.380.",
     "minimo_sorteos_previos": 52,
-    "evaluados": 251,
+    "evaluados": 252,
     "desde": "2024-07-03",
-    "hasta": "2026-12-16",
-    "aciertos_totales": 238,
-    "media_aciertos": 0.9482071713147411,
+    "hasta": "2026-12-23",
+    "aciertos_totales": 240,
+    "media_aciertos": 0.9523809523809523,
     "media_esperada_azar": 0.9,
     "distribucion_aciertos": {
       "0": 77,
       "1": 118,
-      "2": 48,
+      "2": 49,
       "3": 8,
       "4": 0,
       "5": 0,
@@ -388,43 +388,17 @@
     },
     "mas": {
       "aciertos": 17,
-      "evaluados": 251,
-      "esperados_azar": 20.916666666666668,
+      "evaluados": 252,
+      "esperados_azar": 21.0,
       "probabilidad": "1/12"
     },
     "supermas": {
       "aciertos": 20,
-      "evaluados": 251,
-      "esperados_azar": 16.733333333333334,
+      "evaluados": 252,
+      "esperados_azar": 16.8,
       "probabilidad": "1/15"
     },
     "ultimos_20": [
-      {
-        "fecha": "2026-10-10",
-        "sugerido": [
-          2,
-          3,
-          10,
-          14,
-          22,
-          35
-        ],
-        "ganador": [
-          12,
-          20,
-          22,
-          26,
-          30,
-          40
-        ],
-        "aciertos": 1,
-        "sugerido_mas": 5,
-        "mas": 1,
-        "acierto_mas": false,
-        "sugerido_supermas": 1,
-        "supermas": 7,
-        "acierto_supermas": false
-      },
       {
         "fecha": "2026-10-14",
         "sugerido": [
@@ -918,6 +892,32 @@
         "sugerido_supermas": 1,
         "supermas": 2,
         "acierto_supermas": false
+      },
+      {
+        "fecha": "2026-12-23",
+        "sugerido": [
+          2,
+          3,
+          10,
+          20,
+          22,
+          35
+        ],
+        "ganador": [
+          9,
+          13,
+          22,
+          34,
+          35,
+          38
+        ],
+        "aciertos": 2,
+        "sugerido_mas": 1,
+        "mas": 6,
+        "acierto_mas": false,
+        "sugerido_supermas": 1,
+        "supermas": 10,
+        "acierto_supermas": false
       }
     ]
   },
@@ -927,110 +927,110 @@
       1,
       12
     ],
-    "valores": 302,
+    "valores": 303,
     "fechas_sin_valor": [
       "2024-01-10"
     ],
-    "esperado": 25.166666666666668,
+    "esperado": 25.25,
     "esperado_porcentaje": 8.333333333333334,
     "numeros": [
       {
         "numero": 1,
         "veces": 31,
-        "porcentaje": 10.264900662251655,
+        "porcentaje": 10.231023102310232,
         "ultima_vez": "2026-12-16",
-        "atraso_sorteos": 0
+        "atraso_sorteos": 1
       },
       {
         "numero": 2,
         "veces": 20,
-        "porcentaje": 6.622516556291391,
+        "porcentaje": 6.6006600660066,
         "ultima_vez": "2026-10-31",
-        "atraso_sorteos": 13
+        "atraso_sorteos": 14
       },
       {
         "numero": 3,
         "veces": 21,
-        "porcentaje": 6.95364238410596,
+        "porcentaje": 6.9306930693069315,
         "ultima_vez": "2026-11-28",
-        "atraso_sorteos": 5
+        "atraso_sorteos": 6
       },
       {
         "numero": 4,
         "veces": 26,
-        "porcentaje": 8.609271523178808,
+        "porcentaje": 8.58085808580858,
         "ultima_vez": "2026-12-02",
-        "atraso_sorteos": 4
+        "atraso_sorteos": 5
       },
       {
         "numero": 5,
         "veces": 31,
-        "porcentaje": 10.264900662251655,
+        "porcentaje": 10.231023102310232,
         "ultima_vez": "2026-09-23",
-        "atraso_sorteos": 24
+        "atraso_sorteos": 25
       },
       {
         "numero": 6,
-        "veces": 25,
-        "porcentaje": 8.27814569536424,
-        "ultima_vez": "2026-12-12",
-        "atraso_sorteos": 1
+        "veces": 26,
+        "porcentaje": 8.58085808580858,
+        "ultima_vez": "2026-12-23",
+        "atraso_sorteos": 0
       },
       {
         "numero": 7,
         "veces": 26,
-        "porcentaje": 8.609271523178808,
+        "porcentaje": 8.58085808580858,
         "ultima_vez": "2026-09-26",
-        "atraso_sorteos": 23
+        "atraso_sorteos": 24
       },
       {
         "numero": 8,
         "veces": 25,
-        "porcentaje": 8.27814569536424,
+        "porcentaje": 8.25082508250825,
         "ultima_vez": "2026-11-21",
-        "atraso_sorteos": 7
+        "atraso_sorteos": 8
       },
       {
         "numero": 9,
         "veces": 18,
-        "porcentaje": 5.960264900662252,
+        "porcentaje": 5.9405940594059405,
         "ultima_vez": "2026-12-09",
-        "atraso_sorteos": 2
+        "atraso_sorteos": 3
       },
       {
         "numero": 10,
         "veces": 31,
-        "porcentaje": 10.264900662251655,
+        "porcentaje": 10.231023102310232,
         "ultima_vez": "2026-10-24",
-        "atraso_sorteos": 15
+        "atraso_sorteos": 16
       },
       {
         "numero": 11,
         "veces": 22,
-        "porcentaje": 7.28476821192053,
+        "porcentaje": 7.2607260726072615,
         "ultima_vez": "2026-11-25",
-        "atraso_sorteos": 6
+        "atraso_sorteos": 7
       },
       {
         "numero": 12,
         "veces": 26,
-        "porcentaje": 8.609271523178808,
+        "porcentaje": 8.58085808580858,
         "ultima_vez": "2026-10-17",
-        "atraso_sorteos": 17
+        "atraso_sorteos": 18
       }
     ],
     "chi_cuadrado": {
-      "chi2": 8.331125827814569,
+      "chi2": 8.326732673267326,
       "df": 11,
       "grados_libertad": 11,
-      "p": 0.683370796900782,
-      "p_valor": 0.683370796900782,
+      "p": 0.6837710198506144,
+      "p_valor": 0.6837710198506144,
       "interpretacion": "p > 0.05: la distribución histórica es compatible con el azar; no predice nada."
     },
     "sugerido_historico": {
       "numero": 1,
       "veces": 31,
-      "porcentaje": 10.264900662251655,
+      "porcentaje": 10.231023102310232,
       "empatados": [
         1,
         5,
@@ -1060,129 +1060,129 @@
       1,
       15
     ],
-    "valores": 303,
+    "valores": 304,
     "fechas_sin_valor": [],
-    "esperado": 20.2,
+    "esperado": 20.266666666666666,
     "esperado_porcentaje": 6.666666666666667,
     "numeros": [
       {
         "numero": 1,
         "veces": 31,
-        "porcentaje": 10.231023102310232,
+        "porcentaje": 10.197368421052632,
         "ultima_vez": "2026-12-09",
-        "atraso_sorteos": 2
+        "atraso_sorteos": 3
       },
       {
         "numero": 2,
         "veces": 19,
-        "porcentaje": 6.270627062706271,
+        "porcentaje": 6.25,
         "ultima_vez": "2026-12-16",
-        "atraso_sorteos": 0
+        "atraso_sorteos": 1
       },
       {
         "numero": 3,
         "veces": 22,
-        "porcentaje": 7.2607260726072615,
+        "porcentaje": 7.236842105263158,
         "ultima_vez": "2026-12-02",
-        "atraso_sorteos": 4
+        "atraso_sorteos": 5
       },
       {
         "numero": 4,
         "veces": 22,
-        "porcentaje": 7.2607260726072615,
+        "porcentaje": 7.236842105263158,
         "ultima_vez": "2026-11-14",
-        "atraso_sorteos": 9
+        "atraso_sorteos": 10
       },
       {
         "numero": 5,
         "veces": 30,
-        "porcentaje": 9.900990099009901,
+        "porcentaje": 9.868421052631579,
         "ultima_vez": "2026-11-21",
-        "atraso_sorteos": 7
+        "atraso_sorteos": 8
       },
       {
         "numero": 6,
         "veces": 19,
-        "porcentaje": 6.270627062706271,
+        "porcentaje": 6.25,
         "ultima_vez": "2026-09-23",
-        "atraso_sorteos": 24
+        "atraso_sorteos": 25
       },
       {
         "numero": 7,
         "veces": 14,
-        "porcentaje": 4.62046204620462,
+        "porcentaje": 4.605263157894736,
         "ultima_vez": "2026-11-04",
-        "atraso_sorteos": 12
+        "atraso_sorteos": 13
       },
       {
         "numero": 8,
         "veces": 18,
-        "porcentaje": 5.9405940594059405,
+        "porcentaje": 5.921052631578947,
         "ultima_vez": "2026-08-08",
-        "atraso_sorteos": 37
+        "atraso_sorteos": 38
       },
       {
         "numero": 9,
         "veces": 13,
-        "porcentaje": 4.29042904290429,
+        "porcentaje": 4.276315789473684,
         "ultima_vez": "2026-11-11",
-        "atraso_sorteos": 10
+        "atraso_sorteos": 11
       },
       {
         "numero": 10,
-        "veces": 15,
-        "porcentaje": 4.9504950495049505,
-        "ultima_vez": "2026-10-14",
-        "atraso_sorteos": 18
+        "veces": 16,
+        "porcentaje": 5.263157894736842,
+        "ultima_vez": "2026-12-23",
+        "atraso_sorteos": 0
       },
       {
         "numero": 11,
         "veces": 15,
-        "porcentaje": 4.9504950495049505,
+        "porcentaje": 4.934210526315789,
         "ultima_vez": "2026-09-05",
-        "atraso_sorteos": 29
+        "atraso_sorteos": 30
       },
       {
         "numero": 12,
         "veces": 22,
-        "porcentaje": 7.2607260726072615,
+        "porcentaje": 7.236842105263158,
         "ultima_vez": "2026-12-12",
-        "atraso_sorteos": 1
+        "atraso_sorteos": 2
       },
       {
         "numero": 13,
         "veces": 23,
-        "porcentaje": 7.590759075907591,
+        "porcentaje": 7.565789473684211,
         "ultima_vez": "2026-12-05",
-        "atraso_sorteos": 3
+        "atraso_sorteos": 4
       },
       {
         "numero": 14,
         "veces": 16,
-        "porcentaje": 5.2805280528052805,
+        "porcentaje": 5.263157894736842,
         "ultima_vez": "2026-11-18",
-        "atraso_sorteos": 8
+        "atraso_sorteos": 9
       },
       {
         "numero": 15,
         "veces": 24,
-        "porcentaje": 7.920792079207921,
+        "porcentaje": 7.894736842105263,
         "ultima_vez": "2026-11-28",
-        "atraso_sorteos": 5
+        "atraso_sorteos": 6
       }
     ],
     "chi_cuadrado": {
-      "chi2": 20.514851485148515,
+      "chi2": 19.980263157894736,
       "df": 14,
       "grados_libertad": 14,
-      "p": 0.11472690164153376,
-      "p_valor": 0.11472690164153376,
+      "p": 0.13076490784162353,
+      "p_valor": 0.13076490784162353,
       "interpretacion": "p > 0.05: la distribución histórica es compatible con el azar; no predice nada."
     },
     "sugerido_historico": {
       "numero": 1,
       "veces": 31,
-      "porcentaje": 10.231023102310232,
+      "porcentaje": 10.197368421052632,
       "empatados": [
         1
       ],

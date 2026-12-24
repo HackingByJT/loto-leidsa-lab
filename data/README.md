@@ -5,15 +5,15 @@
 `loto_leidsa_2024-01-01_a_2026-12-09.csv` — dataset histórico ampliado.
 
 <!-- sync:datos-resumen -->
-- **Periodo:** 3 de enero de 2024 a 16 de diciembre de 2026.
-- **Sorteos:** 303 de 309 fechas miércoles/sábado esperadas (98,1%).
-  Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 100/100.
-  Sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025. No se inventó ningún sorteo.
+- **Periodo:** 3 de enero de 2024 a 23 de diciembre de 2026.
+- **Sorteos:** 304 de 311 fechas miércoles/sábado esperadas (97,7%).
+  Por año: 2024 = 103/104, 2025 = 100/105, 2026 = 101/102.
+  Sin sorteo: 25 dic 2024, 1 ene 2025, 22 oct 2025, 25 oct 2025, 24 dic 2025, 31 dic 2025, 19 dic 2026. No se inventó ningún sorteo.
 - **Columnas:** `fecha,n1,n2,n3,n4,n5,n6,mas,supermas,fuente`
   - `n1`–`n6`: 6 números principales 1–40, distintos por sorteo.
   - `mas` 1–12 (en blanco el 2024-01-10, no verificado), `supermas` 1–15.
   - `fuente`: agregador(es) consultado(s) para ese sorteo.
-- **Validación:** 1.818 números = 6 × 303, 0 sorteos inválidos, sin fechas duplicadas.
+- **Validación:** 1.824 números = 6 × 304, 0 sorteos inválidos, sin fechas duplicadas.
 <!-- /sync:datos-resumen -->
 
 ## Fuentes
@@ -59,7 +59,7 @@ semiautomático; **ningún sorteo entra en el CSV sin revisión humana**:
    oficial de Leidsa**, y el CSV se corrige citando la fuente.
 
 <!-- sync:datos-total -->
-Los 303 sorteos históricos (2024–2026) se recopilaron y cruzaron manualmente como se describe en «Fuentes», arriba (los incorporados por el pipeline llevan su fuente en el CSV).
+Los 304 sorteos históricos (2024–2026) se recopilaron y cruzaron manualmente como se describe en «Fuentes», arriba (los incorporados por el pipeline llevan su fuente en el CSV).
 <!-- /sync:datos-total -->
 
 ## API pública y feed (v1.3.0)
