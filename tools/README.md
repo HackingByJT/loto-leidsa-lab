@@ -28,13 +28,13 @@ python3 tools/sync_texts.py --check   # verifica textos sync (v1.9.0)
 5. Suma media por sorteo y distribución par/impar.
 
 <!-- sync:tools-analyze -->
-Salida de ejemplo en `ejemplo-salida.txt` (303 sorteos). Debe coincidir con el informe: 22 = 62 veces, 34 = 33 veces, χ² ≈ 36,30, p ≈ 0,594.
+Salida de ejemplo en `ejemplo-salida.txt` (304 sorteos). Debe coincidir con el informe: 22 = 63 veces, 16 = 34 veces, χ² ≈ 37,36, p ≈ 0,545.
 <!-- /sync:tools-analyze -->
 
 ## advanced.py — análisis estadístico avanzado
 
 <!-- sync:tools-advanced -->
-Diez pruebas reproducibles (semilla fija) sobre los 303 sorteos: solapamiento entre sorteos consecutivos, huecos entre apariciones vs. geométrica, miércoles vs. sábado (permutación), estabilidad por año, co-ocurrencia de pares, suma y pares/impares, Más y Súper Más, z por número con corrección de Bonferroni, contracción bayesiana y Monte Carlo (10.000 periodos de 303 sorteos). Tarda ~25 s.
+Diez pruebas reproducibles (semilla fija) sobre los 304 sorteos: solapamiento entre sorteos consecutivos, huecos entre apariciones vs. geométrica, miércoles vs. sábado (permutación), estabilidad por año, co-ocurrencia de pares, suma y pares/impares, Más y Súper Más, z por número con corrección de Bonferroni, contracción bayesiana y Monte Carlo (10.000 periodos de 304 sorteos). Tarda ~25 s.
 <!-- /sync:tools-advanced -->
 Salida de ejemplo en `ejemplo-salida-avanzada.txt`. Veredicto: todo
 compatible con el azar; ninguna prueba predice el próximo sorteo.
@@ -47,7 +47,7 @@ python3 tools/mas_supermas.py data/loto_leidsa_2024-01-01_a_2026-12-09.csv
 ```
 
 <!-- sync:tools-mas -->
-Solo biblioteca estándar, semilla fija 20261211. Analiza Más (1–12, 302 valores; el de 2024-01-10 está en blanco y se excluye, nunca se inventa) y Súper Más (1–15, 303 valores): frecuencias y atrasos, chi-cuadrado de uniformidad (Más p = 0,683; Súper Más p = 0,115), Bonferroni, huecos vs. geométrica, miércoles vs. sábado, estabilidad anual, backtests de calientes/fríos, parejas Más×Súper Más con Monte Carlo, independencia frente a la suma principal y probabilidades exactas combinadas (6/6+Más = 1 en 46.060.560; 6/6+ambos = 1 en 690.908.400). Historia descriptiva, no predicción: cada Más 1/12 y cada Súper Más 1/15.
+Solo biblioteca estándar, semilla fija 20261211. Analiza Más (1–12, 303 valores; el de 2024-01-10 está en blanco y se excluye, nunca se inventa) y Súper Más (1–15, 304 valores): frecuencias y atrasos, chi-cuadrado de uniformidad (Más p = 0,684; Súper Más p = 0,131), Bonferroni, huecos vs. geométrica, miércoles vs. sábado, estabilidad anual, backtests de calientes/fríos, parejas Más×Súper Más con Monte Carlo, independencia frente a la suma principal y probabilidades exactas combinadas (6/6+Más = 1 en 46.060.560; 6/6+ambos = 1 en 690.908.400). Historia descriptiva, no predicción: cada Más 1/12 y cada Súper Más 1/15.
 <!-- /sync:tools-mas -->
 Salida de ejemplo: `ejemplo-salida-mas-supermas.txt`.
 

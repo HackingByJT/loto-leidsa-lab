@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "description": "Análisis histórico honesto del Loto de Leidsa (v1.9.0; 303 sorteos, 2024–2026). Frecuencias, atraso, chi-cuadrado, backtest, analizador de boleto, boletos guardados, compartir por URL, widget embebible ES/EN con disclaimer fijo, API JSON + feed Atom, historial walk-forward del sugerido, textos sincronizados automáticamente y datos actualizados con revisión humana. No predice números: 6/6 = 1 en 3.838.380.",
+      "description": "Análisis histórico honesto del Loto de Leidsa (v1.9.0; 304 sorteos, 2024–2026). Frecuencias, atraso, chi-cuadrado, backtest, analizador de boleto, boletos guardados, compartir por URL, widget embebible ES/EN con disclaimer fijo, API JSON + feed Atom, historial walk-forward del sugerido, textos sincronizados automáticamente y datos actualizados con revisión humana. No predice números: 6/6 = 1 en 3.838.380.",
       "name": "loto-leidsa-lab",
       "source": "./",
       "version": "1.9.0"
